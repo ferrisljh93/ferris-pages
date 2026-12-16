@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ISO 50001 First Principles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #eef3f0;
+        --panel: #ffffff;
+        --panel2: #e4ede7;
+        --ink: #12211a;
+        --muted: #54675c;
+        --line: #cfdcd2;
+        --acc: #0c7a4a;
+        --onacc: #ffffff;
+        --blue: #1d6fb8;
+        --amb: #b97a0c;
+        --red: #bf3a2c;
+        --violet: #6d4fc2;
+        --shadow: 0 2px 10px rgba(18, 40, 28, .08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b120e;
+          --panel: #15211a;
+          --panel2: #1b2a21;
+          --ink: #e9f2ec;
+          --muted: #9db3a5;
+          --line: #2b3d32;
+          --acc: #35cf8b;
+          --onacc: #06281a;
+          --blue: #5fadf0;
+          --amb: #eda93c;
+          --red: #f07a6c;
+          --violet: #a68bf0;
+          --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3, .g-letter, .num { font-family: "Archivo", "IBM Plex Sans", sans-serif; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 34px 0 8px; }
+      .hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.04; margin: 0 0 10px; font-weight: 900; letter-spacing: -.01em; }
+      .hero h1 .hl { color: var(--acc); }
+      .hero .one-line { font-size: clamp(1.05rem, 2.6vw, 1.35rem); max-width: 46em; margin: 0 0 6px; }
+      .hero .one-line strong { color: var(--acc); }
+      .hero .sub { color: var(--muted); margin: 0 0 22px; font-size: 1rem; }
+
+      .map-title { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; margin: 26px 0 4px; }
+      .map-sub { color: var(--muted); margin: 0 0 16px; max-width: 52em; }
+      .map-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+      @media (min-width: 900px) { .map-grid { grid-template-columns: 5fr 6fr; } }
+      .map-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+      .map-panel h3 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; }
+      .map-panel p.cap { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+      .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; font-size: .92rem; font-weight: 600; }
+      .legend span { display: inline-flex; align-items: center; gap: 7px; }
+      .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: none; }
+      .dot.plan { background: var(--acc); } .dot.do { background: var(--blue); }
+      .dot.check { background: var(--amb); } .dot.act { background: var(--red); }
+
+      /* measurement chain flow */
+      .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 6px; }
+      .step { background: var(--panel2); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; font-weight: 600; font-size: .95rem; display: flex; align-items: center; gap: 8px; }
+      .step .cl { font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: var(--muted); font-weight: 600; }
+      .step.key { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, var(--panel)); }
+      .arr { align-self: center; font-weight: 900; color: var(--acc); font-size: 1.15rem; }
+      .outcomes { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+      @media (min-width: 560px) { .outcomes { grid-template-columns: 1fr 1fr; } }
+      .outcome { border-radius: 12px; padding: 12px 14px; font-size: .95rem; border: 1.5px solid; }
+      .outcome.good { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--panel)); }
+      .outcome.bad { border-color: var(--red); background: color-mix(in srgb, var(--red) 8%, var(--panel)); }
+      .outcome strong { display: block; font-size: 1.02rem; margin-bottom: 2px; }
+      .loop-note { margin-top: 12px; font-size: .92rem; color: var(--muted); }
+      .loop-note strong { color: var(--ink); }
+
+      /* ---------- Group nav ---------- */
+      .gnav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); margin-top: 26px; }
+      .gnav .wrap { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+      .gnav a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none; font-weight: 700; font-size: .92rem; }
+      .gnav a:hover, .gnav a:focus-visible { border-color: var(--acc); color: var(--acc); }
+
+      /* ---------- Groups & cards ---------- */
+      .group { padding: 34px 0 6px; scroll-margin-top: 70px; }
+      .group-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+      .g-letter { flex: none; width: 58px; height: 58px; border-radius: 16px; background: var(--acc); color: var(--onacc); display: flex; align-items: center; justify-content: center; font-size: 1.9rem; font-weight: 900; }
+      .group-head h2 { margin: 2px 0 4px; font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 900; line-height: 1.1; }
+      .group-head p { margin: 0; color: var(--muted); max-width: 52em; }
+      .cards { display: grid; grid-template-columns: 1fr; gap: 18px; }
+      @media (min-width: 860px) { .cards { grid-template-columns: 1fr 1fr; } }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; scroll-margin-top: 76px; }
+      .dia { background: var(--panel2); border-bottom: 1px solid var(--line); padding: 10px 12px 4px; }
+      .dia svg { display: block; width: 100%; height: auto; }
+      .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+      .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .num { font-size: 1.55rem; font-weight: 900; color: var(--acc); line-height: 1; }
+      .clause { font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600; background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--muted); text-align: right; }
+      .card h3 { margin: 0; font-size: 1.28rem; font-weight: 800; line-height: 1.2; }
+      .plain { margin: 0; font-size: 1.06rem; }
+      .formula { margin-top: auto; background: color-mix(in srgb, var(--acc) 8%, var(--panel)); border: 1.5px solid color-mix(in srgb, var(--acc) 45%, var(--line)); border-radius: 12px; padding: 10px 13px; font-size: .95rem; }
+      .formula .flabel { display: block; font-family: "IBM Plex Mono", monospace; font-size: .72rem; font-weight: 600; letter-spacing: .08em; color: var(--acc); margin-bottom: 3px; }
+      .formula code { font-family: "IBM Plex Mono", monospace; font-size: .92rem; font-weight: 600; }
+      .src { font-size: .85rem; color: var(--muted); margin: 0; }
+
+      /* ---------- SVG diagram helpers ---------- */
+      .dia text, .map-panel text { font-family: "IBM Plex Sans", sans-serif; fill: var(--ink); font-size: 12.5px; }
+      .dia .sm, .map-panel .sm { font-size: 10.5px; fill: var(--muted); }
+      .dia .bold, .map-panel .bold { font-weight: 700; }
+      .dia .wt, .map-panel .wt { fill: #fff; font-weight: 700; }
+      .dia .ta { fill: var(--onacc); font-weight: 700; }
+      .ln { stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .lnt { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+      .fa { fill: var(--acc); } .fb { fill: var(--blue); } .fw { fill: var(--amb); }
+      .fr { fill: var(--red); } .fv { fill: var(--violet); } .fp { fill: var(--panel); }
+      .fs { fill: var(--panel2); } .fm { fill: var(--muted); }
+      .sa { stroke: var(--acc); } .sb { stroke: var(--blue); } .sw { stroke: var(--amb); }
+      .sr { stroke: var(--red); } .sv { stroke: var(--violet); }
+      .boxa { fill: color-mix(in srgb, var(--acc) 16%, var(--panel)); stroke: var(--acc); stroke-width: 1.8; }
+      .boxb { fill: color-mix(in srgb, var(--blue) 14%, var(--panel)); stroke: var(--blue); stroke-width: 1.8; }
+      .boxw { fill: color-mix(in srgb, var(--amb) 16%, var(--panel)); stroke: var(--amb); stroke-width: 1.8; }
+      .boxr { fill: color-mix(in srgb, var(--red) 12%, var(--panel)); stroke: var(--red); stroke-width: 1.8; }
+      .boxn { fill: var(--panel); stroke: var(--line); stroke-width: 1.8; }
+
+      /* ---------- Cross-links ---------- */
+      .links { padding: 38px 0 10px; scroll-margin-top: 70px; }
+      .links h2 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); font-weight: 900; margin: 0 0 6px; }
+      .links .intro { color: var(--muted); margin: 0 0 18px; max-width: 52em; }
+      .link-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 860px) { .link-list { grid-template-columns: 1fr 1fr; } }
+      .link-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .link-card .chain { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: .98rem; color: var(--acc); margin-bottom: 6px; }
+      .link-card h3 { margin: 0 0 5px; font-size: 1.15rem; font-weight: 800; }
+      .link-card p { margin: 0; font-size: .98rem; }
+      .link-card.wide { grid-column: 1 / -1; }
+      .bottom-line { margin-top: 18px; border-radius: 16px; background: var(--acc); color: var(--onacc); padding: 20px 22px; }
+      .bottom-line h3 { margin: 0 0 5px; font-size: 1.3rem; font-weight: 900; color: var(--onacc); }
+      .bottom-line p { margin: 0; font-size: 1.02rem; }
+      footer { padding: 30px 0 40px; color: var(--muted); font-size: .9rem; }
+      footer p { max-width: 56em; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <h1>ISO 50001<br /><span class="hl">First Principles</span></h1>
+        <p class="one-line">The whole standard in one sentence: decide what <strong>“good energy performance”</strong> means for your site, measure it fairly against a fixed starting point, keep improving it — and be able to <strong>prove the improvement with data</strong>.</p>
+        <p class="sub">30 first principles, in plain words, each with its clause and a diagram — plus the maps that show how they all link together. Built for the Lead Auditor course: ISO 50001 (the energy system), ISO 19011 (how to audit), ISO 50006 (how to measure).</p>
+
+        <h2 class="map-title">THE BIG LINK MAP</h2>
+        <p class="map-sub">Two pictures explain almost everything. The <strong>wheel</strong> shows how the clauses form one never-ending loop. The <strong>chain</strong> shows how improvement is proven — break any link, and the proof falls apart.</p>
+
+        <div class="map-grid">
+          <!-- (a) PDCA wheel -->
+          <section class="map-panel" aria-label="PDCA wheel mapped onto clauses 4 to 10">
+            <h3>A · The PDCA wheel — Clauses 4–10</h3>
+            <p class="cap">One loop: Context → Leadership → Planning → Support → Operation → Check → Improve → back to Context. Each pass should start from better performance than the last — a spiral, not a circle.</p>
+            <svg viewBox="0 0 420 330" role="img" aria-label="Circular diagram of clauses 4 to 10 arranged as a PDCA loop">
+              <defs>
+                <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="var(--acc)"></path>
+                </marker>
+              </defs>
+              <circle cx="210" cy="160" r="118" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 6"></circle>
+              <path d="M250,49 A118 118 0 0 1 271,59" fill="none" stroke="var(--acc)" stroke-width="3" marker-end="url(#ah)"></path>
+              <path d="M322,122 A118 118 0 0 1 327,145" fill="none" stroke="var(--acc)" stroke-width="3" marker-end="url(#ah)"></path>
+              <path d="M309,224 A118 118 0 0 1 294,242" fill="none" stroke="var(--blue)" stroke-width="3" marker-end="url(#ah)"></path>
+              <path d="M222,277 A118 118 0 0 1 198,277" fill="none" stroke="var(--blue)" stroke-width="3" marker-end="url(#ah)"></path>
+              <path d="M126,242 A118 118 0 0 1 111,224" fill="none" stroke="var(--amb)" stroke-width="3" marker-end="url(#ah)"></path>
+              <path d="M93,145 A118 118 0 0 1 98,122" fill="none" stroke="var(--red)" stroke-width="3" marker-end="url(#ah)"></path>
+              <path d="M149,59 A118 118 0 0 1 170,49" fill="none" stroke="var(--red)" stroke-width="3" marker-end="url(#ah)"></path>
+              <!-- nodes -->
+              <g>
+                <circle cx="210" cy="42" r="37" class="fa"></circle>
+                <text x="210" y="38" text-anchor="middle" class="ta" font-size="17">4</text>
+                <text x="210" y="55" text-anchor="middle" class="ta" font-size="10.5">Context</text>
+              </g>
+              <g>
+                <circle cx="302" cy="86" r="37" class="fa"></circle>
+                <text x="302" y="82" text-anchor="middle" class="ta" font-size="17">5</text>
+                <text x="302" y="99" text-anchor="middle" class="ta" font-size="10.5">Leadership</text>
+              </g>
+              <g>
+                <circle cx="325" cy="186" r="37" class="fa"></circle>
+                <text x="325" y="182" text-anchor="middle" class="ta" font-size="17">6</text>
+                <text x="325" y="199" text-anchor="middle" class="ta" font-size="10.5">Planning</text>
+              </g>
+              <g>
+                <circle cx="261" cy="266" r="37" class="fb"></circle>
+                <text x="261" y="262" text-anchor="middle" class="wt" font-size="17">7</text>
+                <text x="261" y="279" text-anchor="middle" class="wt" font-size="10.5">Support</text>
+              </g>
+              <g>
+                <circle cx="159" cy="266" r="37" class="fb"></circle>
+                <text x="159" y="262" text-anchor="middle" class="wt" font-size="17">8</text>
+                <text x="159" y="279" text-anchor="middle" class="wt" font-size="10.5">Operation</text>
+              </g>
+              <g>
+                <circle cx="95" cy="186" r="37" class="fw"></circle>
+                <text x="95" y="182" text-anchor="middle" class="wt" font-size="17">9</text>
+                <text x="95" y="199" text-anchor="middle" class="wt" font-size="8.5">Performance</text>
+              </g>
+              <g>
+                <circle cx="118" cy="86" r="37" class="fr"></circle>
+                <text x="118" y="82" text-anchor="middle" class="wt" font-size="17">10</text>
+                <text x="118" y="99" text-anchor="middle" class="wt" font-size="8.5">Improvement</text>
+              </g>
+              <text x="210" y="152" text-anchor="middle" font-size="30" font-weight="900" font-family="Archivo, sans-serif">PDCA</text>
+              <text x="210" y="176" text-anchor="middle" class="sm">Plan · Do · Check · Act</text>
+              <text x="210" y="193" text-anchor="middle" class="sm">…then plan again, better</text>
+            </svg>
+            <div class="legend">
+              <span><i class="dot plan"></i> PLAN — Clauses 4, 5, 6</span>
+              <span><i class="dot do"></i> DO — Clauses 7, 8</span>
+              <span><i class="dot check"></i> CHECK — Clause 9</span>
+              <span><i class="dot act"></i> ACT — Clause 10</span>
+            </div>
+          </section>
+
+          <!-- (b) Measurement chain -->
+          <section class="map-panel" aria-label="The measurement chain: how improvement is proven">
+            <h3>B · The measurement chain — how improvement is proven</h3>
+            <p class="cap">Every arrow is a dependency. Follow the chain from raw data all the way to a proven saving.</p>
+            <div class="flow">
+              <span class="step">Collect data <span class="cl">6.6</span></span><span class="arr">→</span>
+              <span class="step">Energy review <span class="cl">6.3</span></span><span class="arr">→</span>
+              <span class="step">Find the SEUs <span class="cl">6.3</span></span><span class="arr">→</span>
+              <span class="step key">Set EnPI + EnB <span class="cl">6.4 · 6.5</span></span><span class="arr">→</span>
+              <span class="step">Normalise <span class="cl">6.5</span></span><span class="arr">→</span>
+              <span class="step">Targets <span class="cl">6.2</span></span><span class="arr">→</span>
+              <span class="step">Action plans + run the SEUs <span class="cl">6.2 · 8.1</span></span><span class="arr">→</span>
+              <span class="step key">Measure again <span class="cl">9.1</span></span><span class="arr">→</span>
+              <span class="step key">Compare EnPI vs normalised EnB</span>
+            </div>
+            <div class="outcomes">
+              <div class="outcome good"><strong>EnPI beats the baseline ✔</strong>Improvement is demonstrated — the one thing ISO 50001 exists to do.</div>
+              <div class="outcome bad"><strong>Big deviation, or a broken rule ✘</strong>Investigate → nonconformity → corrective action (Clause 10.1) → measure again.</div>
+            </div>
+            <p class="loop-note"><strong>Why the chain matters:</strong> no energy review → no SEUs → nothing defined to control, meter or improve. A baseline without normalisation → a busy year looks like failure, a quiet year looks like fake “improvement”. Data gaps → everything after them is a claim, not evidence.</p>
+          </section>
+        </div>
+      </header>
+
+      <!-- ================= GROUP NAV ================= -->
+      <nav class="gnav" aria-label="Principle groups">
+        <div class="wrap">
+          <a href="#group-a">A · Big Ideas</a>
+          <a href="#group-b">B · Planning Chain</a>
+          <a href="#group-c">C · Making It Run</a>
+          <a href="#group-d">D · Proving It Works</a>
+          <a href="#group-e">E · The Auditor</a>
+          <a href="#cross-links">Cross-Links</a>
+        </div>
+      </nav>
+
+      <!-- ================= GROUP A ================= -->
+      <section class="group" id="group-a">
+        <div class="group-head">
+          <span class="g-letter">A</span>
+          <div>
+            <h2>The Big Ideas</h2>
+            <p>Three ideas hold the whole standard up: keep improving, run everything as a loop, and remember that energy is decided at buying time, not just running time.</p>
+          </div>
+        </div>
+        <div class="cards">
+
+          <article class="card" id="p1">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="An upward staircase over several years, each step one improvement cycle">
+                <line x1="30" y1="168" x2="380" y2="168" class="lnt"></line>
+                <path d="M45,168 L45,140 L115,140 L115,112 L185,112 L185,84 L255,84 L255,56 L325,56 L325,30 L372,30" fill="none" class="sa" stroke-width="4" stroke-linejoin="round"></path>
+                <path d="M45,168 L115,140 L185,112 L255,84 L325,56" stroke="none"></path>
+                <circle cx="80" cy="140" r="5" class="fa"></circle>
+                <circle cx="150" cy="112" r="5" class="fa"></circle>
+                <circle cx="220" cy="84" r="5" class="fa"></circle>
+                <circle cx="290" cy="56" r="5" class="fa"></circle>
+                <text x="80" y="160" text-anchor="middle" class="sm">Year 1</text>
+                <text x="150" y="132" text-anchor="middle" class="sm">Year 2</text>
+                <text x="220" y="104" text-anchor="middle" class="sm">Year 3</text>
+                <text x="290" y="76" text-anchor="middle" class="sm">Year 4</text>
+                <text x="392" y="20" text-anchor="end" class="bold">Energy performance</text>
+                <path d="M338,44 L362,28" class="lnt"></path>
+                <text x="30" y="188" class="sm">Each step = one improvement cycle.</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">1</span><span class="clause">Clause 10.2 · Policy 5.2</span></div>
+              <h3>Continual improvement is the whole point</h3>
+              <p class="plain">ISO 50001 is not about tidy paperwork — the system exists so energy performance gets better over time, again and again, forever.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>Improvement = the <code>EnPI now</code> is better than the <code>EnPI at baseline</code> — compared fairly (Principles 12–14).</div>
+            </div>
+          </article>
+
+          <article class="card" id="p2">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="PDCA wheel: four arcs labelled Plan, Do, Check, Act with clause numbers">
+                <path d="M200,100 L200,22 A78 78 0 0 1 278,100 Z" class="fa"></path>
+                <path d="M200,100 L278,100 A78 78 0 0 1 200,178 Z" class="fb"></path>
+                <path d="M200,100 L200,178 A78 78 0 0 1 122,100 Z" class="fw"></path>
+                <path d="M200,100 L122,100 A78 78 0 0 1 200,22 Z" class="fr"></path>
+                <circle cx="200" cy="100" r="27" class="fp" stroke="var(--line)" stroke-width="1.5"></circle>
+                <text x="200" y="105" text-anchor="middle" class="bold" font-size="13">PDCA</text>
+                <text x="238" y="56" text-anchor="middle" class="wt">PLAN</text>
+                <text x="238" y="70" text-anchor="middle" class="wt" font-size="10.5">Cl. 4·5·6</text>
+                <text x="238" y="152" text-anchor="middle" class="wt">DO</text>
+                <text x="238" y="166" text-anchor="middle" class="wt" font-size="10.5">Cl. 7·8</text>
+                <text x="162" y="152" text-anchor="middle" class="wt">CHECK</text>
+                <text x="162" y="166" text-anchor="middle" class="wt" font-size="10.5">Cl. 9</text>
+                <text x="162" y="56" text-anchor="middle" class="wt">ACT</text>
+                <text x="162" y="70" text-anchor="middle" class="wt" font-size="10.5">Cl. 10</text>
+                <text x="306" y="86" class="bold">Set it up</text>
+                <text x="306" y="118" class="bold">Run it</text>
+                <text x="20" y="118" class="bold">Measure it</text>
+                <text x="30" y="86" class="bold">Fix it</text>
+                <text x="200" y="196" text-anchor="middle" class="sm">…then plan again. The loop never stops.</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">2</span><span class="clause">Clause 0.2 · 4.4</span></div>
+              <h3>Everything runs on the PDCA loop</h3>
+              <p class="plain">Plan, Do, Check, Act — set it up, run it, measure whether it worked, fix and improve, then plan again.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Plan</code> = Clauses 4, 5, 6 · <code>Do</code> = Clauses 7, 8 · <code>Check</code> = Clause 9 · <code>Act</code> = Clause 10 → back to Plan.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p3">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Life of a motor: small purchase price block, huge energy cost block across its life">
+                <line x1="25" y1="150" x2="380" y2="150" class="lnt"></line>
+                <rect x="35" y="118" width="42" height="32" class="fb"></rect>
+                <text x="56" y="108" text-anchor="middle" class="bold" font-size="11">BUY</text>
+                <text x="56" y="170" text-anchor="middle" class="sm">price</text>
+                <rect x="85" y="52" width="255" height="98" class="fa"></rect>
+                <text x="212" y="96" text-anchor="middle" class="ta" font-size="14">ENERGY COST — every year it runs</text>
+                <text x="212" y="116" text-anchor="middle" class="ta" font-size="11">usually dwarfs the purchase price</text>
+                <rect x="348" y="126" width="30" height="24" class="fm"></rect>
+                <text x="363" y="116" text-anchor="middle" class="bold" font-size="11">SCRAP</text>
+                <text x="212" y="170" text-anchor="middle" class="sm">15+ years of running</text>
+                <text x="200" y="30" text-anchor="middle" class="bold">The buying decision locks in the bill</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">3</span><span class="clause">Clause 8.2 · 8.3</span></div>
+              <h3>Life-cycle thinking: today’s buy is tomorrow’s bill</h3>
+              <p class="plain">Energy performance is locked in when equipment is designed and bought — not just when it is operated. So design and purchasing must weigh energy over the equipment’s whole life.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>Total cost = <code>purchase price</code> + (<code>energy cost / year</code> × <code>years of life</code>) + maintenance. Energy usually wins.</div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= GROUP B ================= -->
+      <section class="group" id="group-b">
+        <div class="group-head">
+          <span class="g-letter">B</span>
+          <div>
+            <h2>The Planning Chain — Plan</h2>
+            <p>This is the heart of the exam. One chain: context → leadership → risks → energy review → SEUs → variables → EnPI → baseline → normalise → targets. Each step feeds the next.</p>
+          </div>
+        </div>
+        <div class="cards">
+
+          <article class="card" id="p4">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Site map with a bold boundary fence around included buildings, issues and people as thought bubbles">
+                <rect x="70" y="45" width="230" height="120" rx="8" fill="none" class="sa" stroke-width="3" stroke-dasharray="9 5"></rect>
+                <rect x="95" y="70" width="60" height="40" class="boxn"></rect>
+                <text x="125" y="94" text-anchor="middle" class="sm">Factory</text>
+                <rect x="175" y="70" width="50" height="40" class="boxn"></rect>
+                <text x="200" y="94" text-anchor="middle" class="sm">Boiler</text>
+                <rect x="95" y="125" width="80" height="30" class="boxn"></rect>
+                <text x="135" y="144" text-anchor="middle" class="sm">Warehouse</text>
+                <rect x="330" y="120" width="52" height="34" class="fs" stroke="var(--muted)" stroke-width="1.5"></rect>
+                <text x="356" y="141" text-anchor="middle" class="sm">Outside</text>
+                <ellipse cx="90" cy="24" rx="52" ry="15" class="boxw"></ellipse>
+                <text x="90" y="28" text-anchor="middle" font-size="10.5">Energy prices?</text>
+                <ellipse cx="255" cy="24" rx="58" ry="15" class="boxb"></ellipse>
+                <text x="255" y="28" text-anchor="middle" font-size="10.5">Regulator · customers · staff</text>
+                <text x="185" y="185" text-anchor="middle" class="bold">The fence = scope &amp; boundaries (4.3)</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">4</span><span class="clause">Clause 4.1 · 4.2 · 4.3</span></div>
+              <h3>Start from context: site, boundaries, who cares</h3>
+              <p class="plain">Before planning anything, understand the site’s internal and external issues, the needs of interested parties, and draw a clear line around what the EnMS covers.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>No defined boundary → no fair measurement. Everything you measure later only makes sense inside the boundary drawn here.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p5">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Pyramid: energy policy at top, objectives in the middle, action plans at the base">
+                <path d="M200,22 L252,78 L148,78 Z" class="fa"></path>
+                <text x="200" y="66" text-anchor="middle" class="ta" font-size="11.5">POLICY</text>
+                <path d="M142,86 L258,86 L282,132 L118,132 Z" class="fb"></path>
+                <text x="200" y="115" text-anchor="middle" class="wt">OBJECTIVES</text>
+                <path d="M110,140 L290,140 L312,182 L88,182 Z" class="fw"></path>
+                <text x="200" y="167" text-anchor="middle" class="wt">ACTION PLANS</text>
+                <path d="M330,40 L330,160" class="lnt"></path>
+                <path d="M324,150 L330,164 L336,150" fill="var(--muted)"></path>
+                <text x="342" y="104" class="sm">each level is set</text>
+                <text x="342" y="119" class="sm">by the one above</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">5</span><span class="clause">Clause 5.1 · 5.2 · 5.3</span></div>
+              <h3>Leadership and the energy policy set the direction</h3>
+              <p class="plain">Top management must visibly own the EnMS — set an energy policy, give it people (an energy management team) and resources, and be accountable for results. It cannot be left to one engineer.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Policy → objectives → action plans</code>: every objective must trace back to a policy commitment.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p6">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Balance scale: threats on one pan, opportunities on the other, both feeding the plan below">
+                <line x1="200" y1="34" x2="200" y2="128" class="ln"></line>
+                <line x1="80" y1="52" x2="320" y2="52" class="ln"></line>
+                <circle cx="200" cy="44" r="7" class="fa"></circle>
+                <path d="M80,52 L58,92 L102,92 Z" fill="none" class="lnt"></path>
+                <path d="M52,92 A28 12 0 0 0 108,92 Z" class="fr"></path>
+                <path d="M320,52 L298,92 L342,92 Z" fill="none" class="lnt"></path>
+                <path d="M292,92 A28 12 0 0 0 348,92 Z" class="fa"></path>
+                <text x="80" y="122" text-anchor="middle" class="bold" font-size="11.5">RISKS</text>
+                <text x="80" y="137" text-anchor="middle" class="sm">failure · price spikes</text>
+                <text x="320" y="122" text-anchor="middle" class="bold" font-size="11.5">CHANCES</text>
+                <text x="320" y="137" text-anchor="middle" class="sm">waste heat · new tech</text>
+                <rect x="150" y="140" width="100" height="34" rx="8" class="boxa"></rect>
+                <text x="200" y="162" text-anchor="middle" class="bold">THE PLAN</text>
+                <path d="M188,128 L196,140 M212,128 L204,140" class="lnt"></path>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">6</span><span class="clause">Clause 6.1</span></div>
+              <h3>Plan for risks and opportunities, not just tasks</h3>
+              <p class="plain">Planning must ask: what could stop us improving energy performance — and what chances could help us? Then build actions for both into the plan.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Issue (Cl. 4) → risk or opportunity → action in the plan → checked in management review</code>.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p7">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Funnel: all site energy data pours in, SEU list, variables and opportunities come out">
+                <rect x="52" y="18" width="62" height="24" rx="5" class="boxb"></rect>
+                <text x="83" y="34" text-anchor="middle" font-size="10.5">Bills</text>
+                <rect x="126" y="18" width="62" height="24" rx="5" class="boxb"></rect>
+                <text x="157" y="34" text-anchor="middle" font-size="10.5">Meters</text>
+                <rect x="200" y="18" width="76" height="24" rx="5" class="boxb"></rect>
+                <text x="238" y="34" text-anchor="middle" font-size="10.5">Production</text>
+                <rect x="288" y="18" width="62" height="24" rx="5" class="boxb"></rect>
+                <text x="319" y="34" text-anchor="middle" font-size="10.5">Surveys</text>
+                <path d="M70,58 L330,58 L232,128 L232,158 L168,158 L168,128 Z" class="fa" opacity="0.9"></path>
+                <text x="200" y="98" text-anchor="middle" class="ta" font-size="14">ENERGY REVIEW</text>
+                <rect x="52" y="166" width="88" height="26" rx="6" class="boxa"></rect>
+                <text x="96" y="183" text-anchor="middle" font-size="11">SEU list</text>
+                <rect x="156" y="166" width="88" height="26" rx="6" class="boxa"></rect>
+                <text x="200" y="183" text-anchor="middle" font-size="11">Variables</text>
+                <rect x="260" y="166" width="100" height="26" rx="6" class="boxa"></rect>
+                <text x="310" y="183" text-anchor="middle" font-size="11">Opportunities</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">7</span><span class="clause">Clause 6.3</span></div>
+              <h3>The energy review is the engine room</h3>
+              <p class="plain">A data-based study of where energy comes from, where it is used, how much each use takes, and where the big improvement chances are. Everything else in the standard is built on it.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Review → SEUs → EnPIs + baseline → objectives</code>. No review, no system.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p8">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Pareto bar chart of energy uses with the tallest bars highlighted as SEUs">
+                <line x1="45" y1="165" x2="380" y2="165" class="lnt"></line>
+                <rect x="60" y="45" width="42" height="120" class="fa"></rect>
+                <rect x="115" y="70" width="42" height="95" class="fa"></rect>
+                <rect x="170" y="100" width="42" height="65" class="fa"></rect>
+                <rect x="225" y="128" width="42" height="37" class="fs" stroke="var(--muted)" stroke-width="1.5"></rect>
+                <rect x="280" y="140" width="42" height="25" class="fs" stroke="var(--muted)" stroke-width="1.5"></rect>
+                <rect x="335" y="150" width="42" height="15" class="fs" stroke="var(--muted)" stroke-width="1.5"></rect>
+                <text x="81" y="35" text-anchor="middle" class="bold">SEU</text>
+                <text x="136" y="60" text-anchor="middle" class="bold">SEU</text>
+                <text x="191" y="90" text-anchor="middle" class="bold">SEU</text>
+                <text x="81" y="182" text-anchor="middle" class="sm">Furnace</text>
+                <text x="136" y="182" text-anchor="middle" class="sm">Air comp.</text>
+                <text x="191" y="182" text-anchor="middle" class="sm">Chillers</text>
+                <text x="301" y="182" text-anchor="middle" class="sm">…the long tail</text>
+                <text x="200" y="16" text-anchor="middle" class="bold">Focus where the energy actually goes</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">8</span><span class="clause">Clause 6.3 · Def. Cl. 3</span></div>
+              <h3>SEUs: focus where the energy actually goes</h3>
+              <p class="plain">A Significant Energy Use either consumes a substantial share of the site’s energy <em>or</em> offers considerable potential to improve. Those few uses get the strongest controls, metering and attention.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>SEU = big consumption and/or big improvement potential</code>. For each SEU you must know: its relevant variables, its current performance, and the people whose work affects it.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p9">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Scatter plot of monthly energy use against production tonnes, rising along a trend line">
+                <line x1="55" y1="20" x2="55" y2="160" class="lnt"></line>
+                <line x1="55" y1="160" x2="375" y2="160" class="lnt"></line>
+                <line x1="75" y1="142" x2="345" y2="42" class="sa" stroke-width="2.5" stroke-dasharray="7 5"></line>
+                <g class="fa">
+                  <circle cx="95" cy="132" r="5"></circle><circle cx="130" cy="122" r="5"></circle>
+                  <circle cx="160" cy="108" r="5"></circle><circle cx="195" cy="100" r="5"></circle>
+                  <circle cx="225" cy="86" r="5"></circle><circle cx="258" cy="78" r="5"></circle>
+                  <circle cx="290" cy="62" r="5"></circle><circle cx="325" cy="50" r="5"></circle>
+                </g>
+                <text x="34" y="90" class="bold" transform="rotate(-90 34 90)" text-anchor="middle">Energy (kWh)</text>
+                <text x="215" y="182" text-anchor="middle" class="bold">Production (tonnes)</text>
+                <text x="300" y="30" class="sm">more production →</text>
+                <text x="300" y="45" class="sm">more energy. Expected.</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">9</span><span class="clause">Clause 6.3 · 6.4 · 6.5</span></div>
+              <h3>Relevant variables move your energy use</h3>
+              <p class="plain">A measurable factor that changes routinely and significantly affects energy performance — production volume, weather (degree days), occupancy, operating hours.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Energy use ≈ f(relevant variables)</code>. If production doubles, energy rising is not “worse performance” — the variable explains it.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p10">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Factory outline pinned with fixed facts; a crack appears when a new line is added">
+                <path d="M60,165 L60,80 L130,45 L130,80 L200,45 L200,80 L255,55 L255,165 Z" class="fs" stroke="var(--ink)" stroke-width="2"></path>
+                <circle cx="105" cy="102" r="8" class="fr"></circle>
+                <path d="M105,110 L97,128 L113,128 Z" class="fr"></path>
+                <text x="70" y="130" font-size="11">Floor area: fixed</text>
+                <text x="70" y="147" font-size="11">Shifts: 2 — fixed</text>
+                <path d="M255,55 L285,75 L272,105 L292,130 L278,165" fill="none" class="sr" stroke-width="3"></path>
+                <rect x="292" y="70" width="92" height="52" rx="7" class="boxr"></rect>
+                <text x="338" y="90" text-anchor="middle" font-size="11">NEW LINE</text>
+                <text x="338" y="106" text-anchor="middle" font-size="11">ADDED!</text>
+                <text x="200" y="190" text-anchor="middle" class="bold" font-size="11.5">Static factor changes → revise the baseline</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">10</span><span class="clause">Clause 6.5 · Def. Cl. 3</span></div>
+              <h3>Static factors: the fixed facts of the site</h3>
+              <p class="plain">A static factor significantly affects energy performance but does <em>not</em> change routinely — building size, installed equipment design, number of shifts, type of product.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>Variable changes → <code>normalise</code>. Static factor changes → <code>revise the baseline itself</code>. Mixing these up is a classic exam trap.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p11">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Speedometer gauge labelled kWh per tonne, needle compared against a marked baseline zone">
+                <path d="M70,160 A130 130 0 0 1 330,160" fill="none" class="lnt" stroke-width="3"></path>
+                <path d="M92,118 A112 112 0 0 1 168,52" fill="none" class="sa" stroke-width="12"></path>
+                <path d="M176,47 A114 114 0 0 1 262,58" fill="none" class="sw" stroke-width="12"></path>
+                <text x="118" y="98" class="sm">better</text>
+                <text x="252" y="44" class="sm">baseline zone</text>
+                <line x1="200" y1="160" x2="146" y2="82" class="sr" stroke-width="4" stroke-linecap="round"></line>
+                <circle cx="200" cy="160" r="10" class="fm"></circle>
+                <text x="200" y="190" text-anchor="middle" class="bold" font-size="14">EnPI: kWh per tonne</text>
+                <text x="52" y="150" class="sm">low</text>
+                <text x="330" y="150" class="sm">high</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">11</span><span class="clause">Clause 6.4 · ISO 50006</span></div>
+              <h3>EnPI: the number you watch</h3>
+              <p class="plain">An Energy Performance Indicator is the measure the organisation chooses to quantify energy performance — a simple value, a ratio, or a statistical/engineering model.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>EnPI = total kWh</code> (value) · <code>EnPI = kWh ÷ tonne</code> (ratio) · <code>EnPI = actual ÷ model-predicted</code> (model). It must be able to <em>demonstrate</em> improvement.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p12">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Race track with a bold start line labelled baseline year and later years measured against it">
+                <rect x="30" y="35" width="340" height="28" class="fs" stroke="var(--line)"></rect>
+                <rect x="30" y="75" width="340" height="28" class="fs" stroke="var(--line)"></rect>
+                <rect x="30" y="115" width="340" height="28" class="fs" stroke="var(--line)"></rect>
+                <line x1="95" y1="25" x2="95" y2="155" class="sr" stroke-width="5"></line>
+                <text x="95" y="18" text-anchor="middle" class="bold">START</text>
+                <text x="40" y="53" font-size="11">Base yr</text>
+                <text x="40" y="93" font-size="11">Year +1</text>
+                <text x="40" y="133" font-size="11">Year +2</text>
+                <circle cx="95" cy="49" r="8" class="fm"></circle>
+                <circle cx="235" cy="89" r="8" class="fb"></circle>
+                <circle cx="300" cy="129" r="8" class="fa"></circle>
+                <path d="M95,89 L235,89 M95,129 L300,129" class="lnt" stroke-dasharray="4 4"></path>
+                <text x="330" y="93" class="sm">measured</text>
+                <text x="330" y="133" class="sm">against it</text>
+                <text x="200" y="182" text-anchor="middle" class="bold">EnB = the fixed starting line</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">12</span><span class="clause">Clause 6.5 · ISO 50006</span></div>
+              <h3>EnB: the fixed starting line</h3>
+              <p class="plain">The Energy Baseline is a quantitative reference — energy performance over a suitable past period, taken from the energy review — that all later performance is compared with.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>Improvement = <code>EnPI (reporting period)</code> vs <code>EnB (baseline period)</code>, on a fair basis. Revise the EnB when static factors change, when EnPIs no longer reflect performance, or at predetermined triggers.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p13">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Bar chart: raw baseline, taller baseline adjusted for higher production, and lower actual use showing the true saving">
+                <line x1="40" y1="168" x2="380" y2="168" class="lnt"></line>
+                <rect x="70" y="78" width="62" height="90" class="fm"></rect>
+                <text x="101" y="186" text-anchor="middle" class="sm">Raw EnB</text>
+                <rect x="180" y="38" width="62" height="130" class="fb"></rect>
+                <text x="211" y="186" text-anchor="middle" class="sm">Adjusted EnB</text>
+                <rect x="290" y="92" width="62" height="76" class="fa"></rect>
+                <text x="321" y="186" text-anchor="middle" class="sm">Actual use</text>
+                <path d="M252,38 L280,38 L280,92" fill="none" class="sa" stroke-width="2.5"></path>
+                <text x="266" y="30" text-anchor="middle" class="bold" font-size="11.5">TRUE</text>
+                <text x="330" y="66" class="bold" font-size="11.5">SAVING</text>
+                <text x="101" y="66" text-anchor="middle" class="sm">same output?</text>
+                <text x="211" y="26" text-anchor="middle" class="sm">at today’s production</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">13</span><span class="clause">Clause 6.5 · ISO 50006</span></div>
+              <h3>Normalisation: making the comparison fair</h3>
+              <p class="plain">Normalisation adjusts the baseline for the relevant variables, so you compare like with like — “what <em>would</em> the baseline period have used, at today’s production and weather?”</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Improvement = adjusted baseline − actual energy used</code>. Positive gap = saving. Without it, a busy year looks bad and a quiet year looks like false “improvement”.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p14">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Stepping stones across a river from Policy to Improved EnPI, each stone with owner and date">
+                <path d="M0,168 Q50,156 100,168 T200,168 T300,168 T400,168 L400,200 L0,200 Z" class="fb" opacity="0.35"></path>
+                <path d="M0,178 Q50,168 100,178 T200,178 T300,178 T400,178" fill="none" class="sb" stroke-width="2"></path>
+                <ellipse cx="52" cy="128" rx="42" ry="17" class="boxa"></ellipse>
+                <text x="52" y="132" text-anchor="middle" font-size="11">Policy</text>
+                <ellipse cx="140" cy="106" rx="44" ry="17" class="boxa"></ellipse>
+                <text x="140" y="110" text-anchor="middle" font-size="11">Objective</text>
+                <ellipse cx="228" cy="84" rx="40" ry="17" class="boxa"></ellipse>
+                <text x="228" y="88" text-anchor="middle" font-size="11">Target</text>
+                <ellipse cx="310" cy="62" rx="46" ry="17" class="boxa"></ellipse>
+                <text x="310" y="66" text-anchor="middle" font-size="11">Action plan</text>
+                <text x="140" y="140" text-anchor="middle" class="sm">who · when</text>
+                <text x="310" y="96" text-anchor="middle" class="sm">owner · date · verify</text>
+                <rect x="330" y="14" width="64" height="26" rx="6" class="fa"></rect>
+                <text x="362" y="31" text-anchor="middle" class="ta" font-size="10.5">Better EnPI</text>
+                <path d="M330,55 L352,42" class="lnt"></path>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">14</span><span class="clause">Clause 6.2</span></div>
+              <h3>Objectives, targets and action plans turn intent into work</h3>
+              <p class="plain">Objectives say what you will achieve, targets make them measurable, and each action plan says what will be done, with what resources, by whom, by when — and how results will be verified.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Policy → objective → measurable target → action plan → result checked against EnPI / EnB</code>.</div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= GROUP C ================= -->
+      <section class="group" id="group-c">
+        <div class="group-head">
+          <span class="g-letter">C</span>
+          <div>
+            <h2>Making It Run — Do</h2>
+            <p>The plan only works if people can run it: competent operators, two-way communication, controlled documents, SEUs run to criteria — and energy thinking inside design and buying.</p>
+          </div>
+        </div>
+        <div class="cards">
+
+          <article class="card" id="p15">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Operator at a compressor panel with three callouts: trained, knows the target pressure, knows the cost of a leak">
+                <rect x="150" y="55" width="100" height="95" rx="8" class="boxn"></rect>
+                <circle cx="200" cy="88" r="17" fill="none" class="ln"></circle>
+                <line x1="200" y1="88" x2="212" y2="76" class="sr" stroke-width="2.5"></line>
+                <rect x="168" y="120" width="64" height="10" rx="3" class="fs" stroke="var(--muted)"></rect>
+                <circle cx="105" cy="92" r="13" class="fb"></circle>
+                <path d="M92,150 L96,112 M118,150 L114,112 M96,124 L80,140 M114,124 L132,112" class="sb" stroke-width="5" fill="none" stroke-linecap="round"></path>
+                <text x="105" y="182" text-anchor="middle" class="sm">SEU operator</text>
+                <rect x="262" y="30" width="128" height="26" rx="6" class="boxa"></rect>
+                <text x="326" y="47" text-anchor="middle" font-size="11">✔ Trained + evidence</text>
+                <rect x="262" y="66" width="128" height="26" rx="6" class="boxa"></rect>
+                <text x="326" y="83" text-anchor="middle" font-size="11">✔ Knows target pressure</text>
+                <rect x="262" y="102" width="128" height="26" rx="6" class="boxa"></rect>
+                <text x="326" y="119" text-anchor="middle" font-size="11">✔ Knows cost of a leak</text>
+                <path d="M250,66 L262,72 M250,95 L262,108" class="lnt"></path>
+                <text x="200" y="168" text-anchor="middle" class="sm">Compressor panel</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">15</span><span class="clause">Clause 7.2 · 7.3</span></div>
+              <h3>Competent people, aware people</h3>
+              <p class="plain">People whose work affects an SEU must be competent — education, training or experience, with evidence. And everyone must be aware of the policy, their effect on energy performance, and what happens if procedures are not followed.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>SEU list → roles → competence needs → training records</code> are the evidence.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p16">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Two-way arrows between the energy team and the shop floor, with a suggestion box on the return arrow">
+                <rect x="25" y="70" width="110" height="55" rx="10" class="boxb"></rect>
+                <text x="80" y="93" text-anchor="middle" class="bold" font-size="12">Energy team</text>
+                <text x="80" y="111" text-anchor="middle" class="sm">targets · results</text>
+                <rect x="265" y="70" width="110" height="55" rx="10" class="boxa"></rect>
+                <text x="320" y="93" text-anchor="middle" class="bold" font-size="12">Shop floor</text>
+                <text x="320" y="111" text-anchor="middle" class="sm">runs the SEUs</text>
+                <path d="M140,84 L258,84" class="sa" stroke-width="3"></path>
+                <path d="M248,76 L262,84 L248,92" fill="var(--acc)"></path>
+                <path d="M260,116 L142,116" class="sb" stroke-width="3"></path>
+                <path d="M152,108 L138,116 L152,124" fill="var(--blue)"></path>
+                <rect x="168" y="128" width="64" height="30" rx="5" class="boxw"></rect>
+                <text x="200" y="141" text-anchor="middle" font-size="10">IDEAS BOX</text>
+                <text x="200" y="153" text-anchor="middle" font-size="9.5">anyone can suggest</text>
+                <text x="200" y="40" text-anchor="middle" class="bold">What · when · to whom · how</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">16</span><span class="clause">Clause 7.4</span></div>
+              <h3>Communication: the right information, both ways</h3>
+              <p class="plain">The organisation must decide what energy information to communicate, when, to whom and how — including a way for anyone to suggest energy improvements.</p>
+              <p class="src">Two-way, not top-down only: the people running the SEUs see the waste first.</p>
+            </div>
+          </article>
+
+          <article class="card" id="p17">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="A document passing through three gates: approve, issue, review; an old version stamped superseded">
+                <rect x="28" y="62" width="52" height="68" rx="4" class="fp" stroke="var(--ink)" stroke-width="2"></rect>
+                <path d="M38,82 L70,82 M38,96 L70,96 M38,110 L60,110" class="lnt"></path>
+                <g font-size="11" class="bold">
+                  <rect x="104" y="52" width="76" height="30" rx="6" class="boxa"></rect>
+                  <text x="142" y="71" text-anchor="middle">1 APPROVE</text>
+                  <rect x="196" y="52" width="64" height="30" rx="6" class="boxa"></rect>
+                  <text x="228" y="71" text-anchor="middle">2 ISSUE</text>
+                  <rect x="276" y="52" width="70" height="30" rx="6" class="boxa"></rect>
+                  <text x="311" y="71" text-anchor="middle">3 REVIEW</text>
+                </g>
+                <path d="M84,96 L100,96 M182,96 L192,96 M262,96 L272,96" class="sa" stroke-width="2.5"></path>
+                <rect x="292" y="120" width="52" height="62" rx="4" class="fs" stroke="var(--muted)" stroke-width="1.5" transform="rotate(6 318 151)"></rect>
+                <text x="318" y="146" text-anchor="middle" class="fr bold" font-size="10" transform="rotate(6 318 151)">SUPER-</text>
+                <text x="318" y="159" text-anchor="middle" class="fr bold" font-size="10" transform="rotate(6 318 151)">SEDED</text>
+                <text x="120" y="150" class="sm">right version · right place</text>
+                <text x="120" y="166" class="sm">protected · retrievable</text>
+                <text x="200" y="30" text-anchor="middle" class="bold">Controlled, current, retrievable</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">17</span><span class="clause">Clause 7.5</span></div>
+              <h3>Documented information: controlled and current</h3>
+              <p class="plain">The documents and records the standard requires must be created, updated and controlled — right version, right place, protected, and kept as evidence.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>Records are the auditor’s raw material: <code>if it is not recorded, in audit terms it did not happen</code>.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p18">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Control panel with a green operating band, the needle inside it, and alarms outside the band">
+                <rect x="45" y="70" width="310" height="46" rx="10" class="fs" stroke="var(--muted)" stroke-width="1.5"></rect>
+                <rect x="135" y="70" width="130" height="46" class="fa" opacity="0.55"></rect>
+                <line x1="205" y1="58" x2="205" y2="128" class="sr" stroke-width="4"></line>
+                <circle cx="205" cy="128" r="7" class="fm"></circle>
+                <text x="200" y="93" text-anchor="middle" class="bold" font-size="11">GREEN BAND = criteria</text>
+                <path d="M70,50 a10 10 0 0 1 20,0 l3,8 H67 Z" class="fw"></path>
+                <path d="M310,50 a10 10 0 0 1 20,0 l3,8 H307 Z" class="fw"></path>
+                <text x="80" y="38" text-anchor="middle" class="sm">alarm</text>
+                <text x="320" y="38" text-anchor="middle" class="sm">alarm</text>
+                <text x="200" y="152" text-anchor="middle" class="bold" font-size="11.5">e.g. compressor discharge pressure ≤ X bar</text>
+                <text x="200" y="172" text-anchor="middle" class="sm">set in planning · run to it every shift</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">18</span><span class="clause">Clause 8.1</span></div>
+              <h3>Operational control: run SEUs to criteria, every shift</h3>
+              <p class="plain">Each SEU must be operated and maintained to set criteria — settings, limits, procedures. The criteria must reach the people doing the work, and the SEU must actually be run that way.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Criterion set in planning → operated to it → deviation shows up in the EnPI</code>.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p19">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Design drawing table where an energy check stamp is applied before the approved stamp">
+                <rect x="45" y="35" width="230" height="130" rx="6" class="boxb"></rect>
+                <circle cx="130" cy="100" r="30" fill="none" class="sb" stroke-width="2.5"></circle>
+                <circle cx="130" cy="100" r="11" fill="none" class="sb" stroke-width="2.5"></circle>
+                <path d="M130,70 L130,60 M130,140 L130,130 M100,100 L90,100 M170,100 L160,100 M109,79 L102,72 M151,121 L158,128 M151,79 L158,72 M109,121 L102,128" class="sb" stroke-width="3"></path>
+                <path d="M185,60 L255,60 M185,82 L255,82 M185,104 L235,104 M185,126 L255,126" class="lnt"></path>
+                <rect x="282" y="52" width="104" height="34" rx="6" class="boxa" transform="rotate(-6 334 69)"></rect>
+                <text x="334" y="73" text-anchor="middle" class="bold" font-size="11" transform="rotate(-6 334 69)">ENERGY CHECK ✔</text>
+                <rect x="282" y="112" width="104" height="34" rx="6" class="boxn" transform="rotate(-6 334 129)"></rect>
+                <text x="334" y="133" text-anchor="middle" class="bold" font-size="11" transform="rotate(-6 334 129)">APPROVED</text>
+                <text x="160" y="188" text-anchor="middle" class="bold" font-size="11.5">Energy check before approval</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">19</span><span class="clause">Clause 8.2</span></div>
+              <h3>Design: build energy performance in</h3>
+              <p class="plain">When facilities, equipment, systems or processes that affect SEUs are newly built or significantly changed, energy performance improvement opportunities must be considered in the design — and the results recorded.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>A design decision locks in energy performance for the asset’s whole life — this is Principle 3 inside Clause 8.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p20">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Two motors: cheap one with a huge 10-year energy bill, efficient one with a small bill — the totals reverse which is cheaper">
+                <path d="M52,26 h64 l14,14 v22 h-92 v-22 Z" class="boxw"></path>
+                <text x="84" y="52" text-anchor="middle" class="bold" font-size="12">MOTOR A $</text>
+                <rect x="48" y="76" width="76" height="88" class="fr" opacity="0.75"></rect>
+                <text x="86" y="112" text-anchor="middle" class="wt" font-size="11">10-yr energy</text>
+                <text x="86" y="128" text-anchor="middle" class="wt" font-size="11">bill: HUGE</text>
+                <text x="86" y="182" text-anchor="middle" class="bold">Total: HIGH</text>
+                <path d="M252,26 h64 l14,14 v22 h-92 v-22 Z" class="boxa"></path>
+                <text x="284" y="52" text-anchor="middle" class="bold" font-size="12">MOTOR B $$</text>
+                <rect x="256" y="128" width="60" height="36" class="fa" opacity="0.75"></rect>
+                <text x="286" y="150" text-anchor="middle" class="wt" font-size="10.5">10-yr bill</text>
+                <text x="286" y="182" text-anchor="middle" class="bold">Total: LOWER</text>
+                <text x="200" y="196" text-anchor="middle" class="sm">Judge bids on life-cycle cost, not the price tag</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">20</span><span class="clause">Clause 8.3</span></div>
+              <h3>Procurement: buy life-cycle cost, not just price</h3>
+              <p class="plain">When buying energy services, products, equipment or energy itself that affect SEUs, suppliers must be told energy performance is part of how they are judged — and life-cycle operating cost should be evaluated.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>Compare bids on <code>total cost of ownership</code> (Principle 3), never purchase price alone.</div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= GROUP D ================= -->
+      <section class="group" id="group-d">
+        <div class="group-head">
+          <span class="g-letter">D</span>
+          <div>
+            <h2>Proving It Works — Check &amp; Act</h2>
+            <p>Where claims meet data. Collect the right data, watch the EnPI, audit yourself, let top management decide — and fix root causes, not symptoms.</p>
+          </div>
+        </div>
+        <div class="cards">
+
+          <article class="card" id="p21">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Meters on the main incomer and each SEU feeding arrows into one data logbook">
+                <g>
+                  <rect x="22" y="30" width="86" height="40" rx="7" class="boxb"></rect>
+                  <text x="65" y="47" text-anchor="middle" font-size="9.5">MAIN INCOMER</text>
+                  <text x="65" y="62" text-anchor="middle" class="sm">every 30 min</text>
+                  <rect x="22" y="84" width="86" height="40" rx="7" class="boxb"></rect>
+                  <text x="65" y="101" text-anchor="middle" font-size="9.5">COMPRESSOR</text>
+                  <text x="65" y="116" text-anchor="middle" class="sm">daily</text>
+                  <rect x="22" y="138" width="86" height="40" rx="7" class="boxb"></rect>
+                  <text x="65" y="155" text-anchor="middle" font-size="10.5">CHILLER</text>
+                  <text x="65" y="170" text-anchor="middle" class="sm">daily</text>
+                </g>
+                <path d="M112,50 C170,60 200,80 245,95 M112,104 L245,104 M112,158 C170,148 200,128 245,113" fill="none" class="sa" stroke-width="2.5"></path>
+                <rect x="250" y="55" width="128" height="98" rx="8" class="boxa"></rect>
+                <text x="314" y="82" text-anchor="middle" class="bold">DATA PLAN</text>
+                <text x="314" y="102" text-anchor="middle" font-size="11">what · how · how often</text>
+                <text x="314" y="120" text-anchor="middle" font-size="11">meters accurate</text>
+                <text x="314" y="138" text-anchor="middle" font-size="11">&amp; calibrated</text>
+                <text x="200" y="22" text-anchor="middle" class="bold">Defined in advance — Clause 6.6</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">21</span><span class="clause">Clause 6.6 · 9.1</span></div>
+              <h3>No data, no proof: the data collection plan</h3>
+              <p class="plain">Define in advance what data to collect for each SEU — the key characteristics, how and how often it is measured, and that meters are accurate and calibrated. Every claim of improvement stands on this data.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Data plan → data → EnPI → comparison with EnB</code>. Gaps or estimated data weaken every link after this one.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p22">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="EnPI trend line inside an expected band, one month spiking above the band, circled with a magnifying glass">
+                <rect x="50" y="62" width="300" height="52" class="fa" opacity="0.18"></rect>
+                <line x1="50" y1="160" x2="370" y2="160" class="lnt"></line>
+                <path d="M55,95 L110,88 L165,96 L220,84 L262,90" fill="none" class="sa" stroke-width="3"></path>
+                <path d="M262,90 L300,34" fill="none" class="sr" stroke-width="3"></path>
+                <path d="M300,34 L345,86" fill="none" class="sa" stroke-width="3"></path>
+                <circle cx="300" cy="34" r="7" class="fr"></circle>
+                <circle cx="300" cy="34" r="22" fill="none" class="sr" stroke-width="2" stroke-dasharray="4 3"></circle>
+                <line x1="316" y1="50" x2="342" y2="76" class="sr" stroke-width="4" stroke-linecap="round"></line>
+                <text x="118" y="82" class="sm">expected band (normalised)</text>
+                <text x="238" y="24" class="bold" font-size="11.5">SPIKE — investigate!</text>
+                <text x="200" y="185" text-anchor="middle" class="bold" font-size="11.5">Watch the EnPI — chase every big deviation</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">22</span><span class="clause">Clause 9.1</span></div>
+              <h3>Monitor, measure, analyse — investigate deviations</h3>
+              <p class="plain">Energy performance must be monitored against the EnPIs and baseline at planned intervals. When performance deviates significantly from expected, investigate and respond.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Actual EnPI vs expected (normalised) EnPI → significant deviation → investigate cause → act</code>. This is where “checking” becomes “improving”.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p23">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Compliance checklist with ticks and a cross, dated and signed, with a calendar reminder">
+                <rect x="70" y="22" width="180" height="150" rx="8" class="fp" stroke="var(--ink)" stroke-width="2"></rect>
+                <rect x="130" y="12" width="60" height="18" rx="8" class="fm"></rect>
+                <g font-size="11.5">
+                  <text x="88" y="58">Energy efficiency rules</text>
+                  <text x="228" y="58" class="bold" fill="var(--acc)">✔</text>
+                  <text x="88" y="86">Reporting duties</text>
+                  <text x="228" y="86" class="bold" fill="var(--acc)">✔</text>
+                  <text x="88" y="114">Equipment standards</text>
+                  <text x="228" y="114" class="bold" fill="var(--red)">✘</text>
+                  <text x="88" y="142">Permit conditions</text>
+                  <text x="228" y="142" class="bold" fill="var(--acc)">✔</text>
+                </g>
+                <path d="M84,68 L236,68 M84,96 L236,96 M84,124 L236,124" class="lnt" stroke-width="1"></path>
+                <text x="88" y="164" class="sm">✘ = act now</text>
+                <rect x="282" y="60" width="76" height="70" rx="7" class="boxw"></rect>
+                <rect x="282" y="60" width="76" height="18" class="fw"></rect>
+                <text x="320" y="74" text-anchor="middle" class="wt" font-size="10.5">NEXT CHECK</text>
+                <text x="320" y="106" text-anchor="middle" class="bold" font-size="13">Planned</text>
+                <text x="320" y="150" text-anchor="middle" class="sm">at planned intervals</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">23</span><span class="clause">Clause 9.1.2 · 4.2 · 6.1</span></div>
+              <h3>Check your compliance obligations</h3>
+              <p class="plain">Legal and other requirements about energy use, consumption and efficiency must be identified, accessed, and their compliance evaluated at planned intervals — with action taken if the organisation is falling short.</p>
+              <p class="src">Identify them in planning (4.2 / 6.1); prove you still meet them in checking (9.1.2).</p>
+            </div>
+          </article>
+
+          <article class="card" id="p24">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="A mirror held up to the EnMS machine, the internal auditor viewing the reflection with a checklist">
+                <rect x="35" y="55" width="110" height="90" rx="10" class="boxn"></rect>
+                <text x="90" y="46" text-anchor="middle" class="bold">THE EnMS</text>
+                <circle cx="75" cy="92" r="16" fill="none" class="ln"></circle>
+                <circle cx="112" cy="118" r="11" fill="none" class="ln"></circle>
+                <rect x="55" y="128" width="70" height="8" rx="3" class="fs" stroke="var(--muted)"></rect>
+                <rect x="185" y="40" width="70" height="120" rx="34" class="boxb"></rect>
+                <circle cx="220" cy="78" r="10" fill="none" class="sb" stroke-width="2"></circle>
+                <circle cx="232" cy="112" r="7" fill="none" class="sb" stroke-width="2"></circle>
+                <line x1="220" y1="160" x2="220" y2="182" class="sb" stroke-width="4"></line>
+                <circle cx="315" cy="70" r="13" class="fb"></circle>
+                <path d="M302,128 L306,86 M328,128 L324,86 M306,100 L288,116 M324,100 L340,88" class="sb" stroke-width="5" fill="none" stroke-linecap="round"></path>
+                <rect x="330" y="80" width="34" height="44" rx="4" class="fp" stroke="var(--ink)" stroke-width="1.8" transform="rotate(10 347 102)"></rect>
+                <path d="M338,94 L356,96 M337,106 L355,108 M336,118 L348,120" class="lnt" stroke-width="1.4"></path>
+                <text x="315" y="152" text-anchor="middle" class="sm">internal auditor</text>
+                <text x="200" y="196" text-anchor="middle" class="bold" font-size="11.5">Objective — never audit your own work</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">24</span><span class="clause">Clause 9.2 · ISO 19011</span></div>
+              <h3>Internal audit: the system checks itself first</h3>
+              <p class="plain">At planned intervals the organisation audits its own EnMS — does it conform to the standard and to its own rules, and is it effectively implemented and maintained? Auditors must be objective and not audit their own work.</p>
+              <p class="src">Run using ISO 19011 guidance — the same method the certification auditor will use on you.</p>
+            </div>
+          </article>
+
+          <article class="card" id="p25">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Round table with report packs; arrows labelled decisions leave and point back to Planning">
+                <ellipse cx="185" cy="105" rx="105" ry="52" class="fs" stroke="var(--muted)" stroke-width="2"></ellipse>
+                <g font-size="10">
+                  <rect x="120" y="66" width="58" height="24" rx="4" class="boxb"></rect>
+                  <text x="149" y="81" text-anchor="middle">EnPI trend</text>
+                  <rect x="196" y="66" width="58" height="24" rx="4" class="boxb"></rect>
+                  <text x="225" y="81" text-anchor="middle">Audit results</text>
+                  <rect x="150" y="112" width="72" height="24" rx="4" class="boxb"></rect>
+                  <text x="186" y="127" text-anchor="middle">Action status</text>
+                </g>
+                <circle cx="110" cy="52" r="9" class="fm"></circle>
+                <circle cx="262" cy="52" r="9" class="fm"></circle>
+                <circle cx="186" cy="160" r="9" class="fm"></circle>
+                <path d="M292,84 C340,70 356,50 340,30" fill="none" class="sa" stroke-width="3"></path>
+                <path d="M332,26 L342,26 L340,38" fill="var(--acc)"></path>
+                <rect x="256" y="6" width="80" height="24" rx="6" class="fa"></rect>
+                <text x="296" y="22" text-anchor="middle" class="ta" font-size="11">DECISIONS</text>
+                <text x="330" y="182" text-anchor="middle" class="bold" font-size="11.5">→ back into PLANNING</text>
+                <text x="70" y="182" class="sm">top management</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">25</span><span class="clause">Clause 9.3</span></div>
+              <h3>Management review: top management closes the loop</h3>
+              <p class="plain">Top management must review the EnMS at planned intervals — energy performance trends, audit results, status of objectives and action plans, risks, resources — and decide on improvements, changes and resources.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>Review <code>outputs (decisions)</code> become new <code>inputs to Planning</code> — this is the Act → Plan bridge of PDCA.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p26">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Two weeds: one pulled out by its roots, one only cut at the surface and regrowing">
+                <line x1="25" y1="120" x2="375" y2="120" class="lnt"></line>
+                <path d="M110,120 C104,96 92,84 74,78 M110,120 C112,94 124,80 144,74 M110,120 L110,84" fill="none" class="sa" stroke-width="3.5"></path>
+                <ellipse cx="70" cy="74" rx="15" ry="7" class="fa" transform="rotate(-24 70 74)"></ellipse>
+                <ellipse cx="148" cy="70" rx="15" ry="7" class="fa" transform="rotate(24 148 70)"></ellipse>
+                <path d="M110,120 C106,140 96,152 84,160 M110,120 C114,142 126,152 140,158 M110,120 L110,168" fill="none" class="sw" stroke-width="3"></path>
+                <ellipse cx="106" cy="128" rx="20" ry="10" class="fw" opacity="0.5"></ellipse>
+                <text x="110" y="192" text-anchor="middle" class="bold" font-size="11">ROOT CAUSE FIXED ✔</text>
+                <path d="M300,120 L300,98" class="sa" stroke-width="3.5"></path>
+                <path d="M300,104 C292,92 282,88 272,90 M300,104 C308,92 318,88 328,90" fill="none" class="sa" stroke-width="3"></path>
+                <path d="M286,120 L314,120" class="sr" stroke-width="4"></path>
+                <path d="M300,120 C298,140 292,152 284,160 M300,120 C304,142 312,152 322,158" fill="none" class="fm" stroke-width="2.5"></path>
+                <text x="300" y="80" text-anchor="middle" class="sm">new sprout!</text>
+                <text x="300" y="192" text-anchor="middle" class="bold" font-size="11">ONLY CUT — IT REGROWS ✘</text>
+                <text x="200" y="24" text-anchor="middle" class="bold">Fix the cause, not just the symptom</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">26</span><span class="clause">Clause 10.1</span></div>
+              <h3>Nonconformity &amp; corrective action: fix the cause</h3>
+              <p class="plain">When something goes wrong: react, find the root cause, fix it so it does not happen again, check whether the same problem exists elsewhere, and verify the fix worked.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Nonconformity → correction (immediate) → root cause → corrective action → effectiveness check</code>. A correction without cause analysis is <em>not</em> corrective action.</div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= GROUP E ================= -->
+      <section class="group" id="group-e">
+        <div class="group-head">
+          <span class="g-letter">E</span>
+          <div>
+            <h2>The Auditor’s Principles</h2>
+            <p>Your half of the course: how an auditor must behave (ISO 19011), how an audit runs, how findings are graded — and the one test that makes ISO 50001 different from every other standard.</p>
+          </div>
+        </div>
+        <div class="cards">
+
+          <article class="card" id="p27">
+            <div class="dia">
+              <svg viewBox="0 0 400 235" role="img" aria-label="Seven pillars holding up a roof labelled trustworthy audit conclusions">
+                <path d="M200,10 L368,54 L32,54 Z" class="fa"></path>
+                <text x="200" y="42" text-anchor="middle" class="ta" font-size="12.5">TRUSTWORTHY AUDIT CONCLUSIONS</text>
+                <g>
+                  <rect x="36" y="62" width="36" height="128" class="boxn"></rect>
+                  <rect x="86" y="62" width="36" height="128" class="boxn"></rect>
+                  <rect x="136" y="62" width="36" height="128" class="boxn"></rect>
+                  <rect x="186" y="62" width="36" height="128" class="boxn"></rect>
+                  <rect x="236" y="62" width="36" height="128" class="boxn"></rect>
+                  <rect x="286" y="62" width="36" height="128" class="boxn"></rect>
+                  <rect x="336" y="62" width="36" height="128" class="boxn"></rect>
+                </g>
+                <g font-size="10.5" font-weight="600" text-anchor="middle">
+                  <text x="54" y="126" transform="rotate(-90 54 126)">Integrity</text>
+                  <text x="104" y="126" transform="rotate(-90 104 126)">Fair presentation</text>
+                  <text x="154" y="126" transform="rotate(-90 154 126)" font-size="9.5">Due professional care</text>
+                  <text x="204" y="126" transform="rotate(-90 204 126)">Confidentiality</text>
+                  <text x="254" y="126" transform="rotate(-90 254 126)">Independence</text>
+                  <text x="304" y="126" transform="rotate(-90 304 126)">Evidence-based</text>
+                  <text x="354" y="126" transform="rotate(-90 354 126)">Risk-based</text>
+                </g>
+                <rect x="32" y="194" width="340" height="12" class="fs" stroke="var(--muted)"></rect>
+                <text x="200" y="226" text-anchor="middle" class="bold">Break one pillar — the conclusions fall</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">27</span><span class="clause">ISO 19011 Clause 4</span></div>
+              <h3>The seven principles of auditing</h3>
+              <p class="plain"><strong>Integrity</strong> — be honest and responsible. <strong>Fair presentation</strong> — report truthfully, including obstacles and disagreements. <strong>Due professional care</strong> — diligence and judgement. <strong>Confidentiality</strong> — protect what you learn. <strong>Independence</strong> — free from bias and conflict of interest. <strong>Evidence-based approach</strong> — conclusions from verifiable evidence. <strong>Risk-based approach</strong> — focus effort where risk and significance are greatest.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span>Break any one and the conclusions stop being trustworthy: <code>no independence → biased findings</code>; <code>no evidence → opinion, not audit</code>.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p28">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Chain of audit stages from initiate to follow-up, with opening and closing meetings as gates">
+                <g font-size="10">
+                  <rect x="14" y="30" width="82" height="34" rx="8" class="boxb"></rect>
+                  <text x="55" y="51" text-anchor="middle">1 · Initiate</text>
+                  <rect x="112" y="30" width="82" height="34" rx="8" class="boxb"></rect>
+                  <text x="153" y="51" text-anchor="middle">2 · Prepare + plan</text>
+                  <rect x="210" y="30" width="82" height="34" rx="8" class="boxw"></rect>
+                  <text x="251" y="51" text-anchor="middle">3 · Opening mtg</text>
+                  <rect x="308" y="30" width="82" height="34" rx="8" class="boxb"></rect>
+                  <text x="349" y="51" text-anchor="middle">4 · Get evidence</text>
+                  <rect x="308" y="118" width="82" height="34" rx="8" class="boxb"></rect>
+                  <text x="349" y="139" text-anchor="middle">5 · Findings</text>
+                  <rect x="210" y="118" width="82" height="34" rx="8" class="boxw"></rect>
+                  <text x="251" y="139" text-anchor="middle">6 · Closing mtg</text>
+                  <rect x="112" y="118" width="82" height="34" rx="8" class="boxb"></rect>
+                  <text x="153" y="139" text-anchor="middle">7 · Report</text>
+                  <rect x="14" y="118" width="82" height="34" rx="8" class="boxa"></rect>
+                  <text x="55" y="139" text-anchor="middle">8 · Follow-up</text>
+                </g>
+                <path d="M98,47 L108,47 M196,47 L206,47 M294,47 L304,47" class="sa" stroke-width="2.5"></path>
+                <path d="M349,68 L349,112" class="sa" stroke-width="2.5"></path>
+                <path d="M304,135 L294,135 M206,135 L196,135 M108,135 L98,135" class="sa" stroke-width="2.5"></path>
+                <text x="200" y="98" text-anchor="middle" class="sm">amber = the two meeting gates</text>
+                <text x="200" y="182" text-anchor="middle" class="bold">Each stage feeds the next</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">28</span><span class="clause">ISO 19011 Clause 6 · 50001 Cl. 9.2</span></div>
+              <h3>The audit process is itself a chain</h3>
+              <p class="plain">Initiate → prepare (review documents, write the plan) → opening meeting → collect and verify evidence → evaluate against criteria → findings → closing meeting → report → follow-up on corrective actions.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Weak plan → poor sampling → weak evidence → findings that cannot be defended</code>.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p29">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Balance: a pile of evidence documents weighed against the clause requirement; a sample scoop takes documents from a filing cabinet">
+                <line x1="150" y1="30" x2="150" y2="118" class="ln"></line>
+                <line x1="62" y1="48" x2="238" y2="48" class="ln"></line>
+                <circle cx="150" cy="40" r="6" class="fa"></circle>
+                <path d="M62,48 L44,84 L80,84 Z" fill="none" class="lnt"></path>
+                <path d="M40,84 h44 l-6,10 h-32 Z" class="fb"></path>
+                <rect x="48" y="66" width="26" height="18" rx="2" class="fp" stroke="var(--ink)" stroke-width="1.5" transform="rotate(-8 61 75)"></rect>
+                <rect x="56" y="62" width="26" height="18" rx="2" class="fp" stroke="var(--ink)" stroke-width="1.5" transform="rotate(5 69 71)"></rect>
+                <text x="62" y="112" text-anchor="middle" font-size="11" class="bold">EVIDENCE</text>
+                <path d="M238,48 L220,84 L256,84 Z" fill="none" class="lnt"></path>
+                <path d="M216,84 h44 l-6,10 h-32 Z" class="fw"></path>
+                <text x="238" y="76" text-anchor="middle" class="bold" font-size="11">Cl. 6.5</text>
+                <text x="238" y="112" text-anchor="middle" font-size="11" class="bold">CRITERIA</text>
+                <rect x="140" y="118" width="20" height="34" class="fm"></rect>
+                <rect x="292" y="42" width="86" height="104" rx="5" class="boxn"></rect>
+                <path d="M300,66 L370,66 M300,92 L370,92 M300,118 L370,118" class="lnt" stroke-width="1.4"></path>
+                <text x="335" y="162" text-anchor="middle" class="sm">all records</text>
+                <text x="335" y="30" text-anchor="middle" class="bold" font-size="11.5">SAMPLE = a scoop</text>
+                <path d="M310,146 C285,120 262,84 246,68" fill="none" class="sr" stroke-width="2.5"></path>
+                <text x="62" y="140" class="sm">records · observations</text>
+                <text x="62" y="155" class="sm">· statements</text>
+                <text x="200" y="186" text-anchor="middle" class="bold" font-size="11.5">Conclusion is only as strong as the sample</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">29</span><span class="clause">ISO 19011 Cl. 4 · 6 · ISO 50003</span></div>
+              <h3>Findings rest on evidence — evidence comes from sampling</h3>
+              <p class="plain">A finding compares objective evidence (records, observations, statements) against audit criteria (the standard’s clauses, the organisation’s own rules). Time is limited, so evidence is gathered by sampling — the sample must be chosen sensibly.</p>
+              <div class="formula"><span class="flabel">GRADING</span><code>Major NC</code> = a requirement is missing or has totally broken down, or significant doubt the system can achieve its intent. <code>Minor NC</code> = a lapse or partial failure that does not by itself break the system.</div>
+            </div>
+          </article>
+
+          <article class="card" id="p30">
+            <div class="dia">
+              <svg viewBox="0 0 400 200" role="img" aria-label="Detective string board: pins for review, SEU, EnPI, EnB, normalisation and trend connected by string to a flag asking improvement proven or not">
+                <rect x="14" y="12" width="372" height="176" rx="8" class="fs" stroke="var(--muted)" stroke-width="1.5"></rect>
+                <path d="M62,58 L150,42 L238,60 L318,44 L338,118 L238,142 L140,128 L62,58" fill="none" class="sr" stroke-width="2"></path>
+                <g font-size="10.5" class="bold">
+                  <circle cx="62" cy="58" r="17" class="fr"></circle>
+                  <text x="62" y="50" text-anchor="middle" class="wt" font-size="9">REVIEW</text>
+                  <text x="62" y="88" text-anchor="middle">6.3</text>
+                  <circle cx="150" cy="42" r="17" class="fr"></circle>
+                  <text x="150" y="46" text-anchor="middle" class="wt">SEU</text>
+                  <circle cx="238" cy="60" r="17" class="fr"></circle>
+                  <text x="238" y="64" text-anchor="middle" class="wt">EnPI</text>
+                  <circle cx="318" cy="44" r="17" class="fr"></circle>
+                  <text x="318" y="48" text-anchor="middle" class="wt">EnB</text>
+                  <circle cx="338" cy="118" r="17" class="fr"></circle>
+                  <text x="338" y="114" text-anchor="middle" class="wt" font-size="8.5">NORM-</text>
+                  <text x="338" y="125" text-anchor="middle" class="wt" font-size="8.5">ALISE</text>
+                  <circle cx="238" cy="142" r="17" class="fr"></circle>
+                  <text x="238" y="146" text-anchor="middle" class="wt" font-size="9">TREND</text>
+                  <circle cx="140" cy="128" r="17" class="fr"></circle>
+                  <text x="140" y="124" text-anchor="middle" class="wt" font-size="8.5">DATA</text>
+                  <text x="140" y="135" text-anchor="middle" class="wt" font-size="8.5">PLAN</text>
+                </g>
+                <path d="M140,128 L96,160" class="sr" stroke-width="2"></path>
+                <path d="M96,160 L96,138 L122,146 L96,154" class="fa"></path>
+                <text x="52" y="180" class="bold" font-size="11">Improvement — proven or not?</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="num">30</span><span class="clause">Clause 9.1 · 10.2 · ISO 50003</span></div>
+              <h3>The special test: audit the improvement, not just the system</h3>
+              <p class="plain">Unlike most management-system audits, an ISO 50001 audit must judge whether the organisation has actually <em>demonstrated energy performance improvement</em>. The auditor traces the numbers — review → SEU → EnPI and EnB → normalisation → trend over time — and checks the improvement is real, fairly compared, and backed by data.</p>
+              <div class="formula"><span class="flabel">KEY RELATIONSHIP</span><code>Claimed improvement = EnPI trend vs (normalised) EnB</code>, backed by the data collection plan. If the data chain breaks anywhere, the claim fails — the most common source of major findings at Stage 2 and surveillance audits.</div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= CROSS-LINKS ================= -->
+      <section class="links" id="cross-links">
+        <h2>Cross-Links — the connections the exam loves</h2>
+        <p class="intro">Principles are easy alone. Marks come from the links between them. These are the connections to hold in your head — each one is also a classic audit finding.</p>
+        <div class="link-list">
+
+          <div class="link-card">
+            <div class="chain">No review → no SEUs → nothing to control</div>
+            <h3>A break early poisons everything after it</h3>
+            <p>No energy review (6.3) means no SEUs — so nothing is defined to meter, control or improve. The EnPIs, baseline, targets and the improvement claim all hang off this one link.</p>
+          </div>
+
+          <div class="link-card">
+            <div class="chain">Baseline − normalisation = unfair verdict</div>
+            <h3>A baseline without normalisation lies</h3>
+            <p>Production growth masquerades as failure; a production drop masquerades as “improvement”. Normalising the EnB to today’s relevant variables (Principle 13) is what makes the comparison — and the certificate — honest.</p>
+          </div>
+
+          <div class="link-card">
+            <div class="chain">Variable changes → normalise · Static changes → revise EnB</div>
+            <h3>The variable vs static factor trap</h3>
+            <p>Relevant variables change routinely → adjust by normalisation. Static factors change rarely → revise the baseline itself. Mixing these two up is a classic exam trap <em>and</em> a classic audit finding.</p>
+          </div>
+
+          <div class="link-card">
+            <div class="chain">Management review → decisions → new planning</div>
+            <h3>Act feeds back into Plan</h3>
+            <p>Management review (9.3) outputs — decisions on improvements, changes and resources — become inputs to the next round of planning. That is the Act → Plan bridge that turns the PDCA circle into a rising spiral.</p>
+          </div>
+
+          <div class="link-card">
+            <div class="chain">Policy → objectives → action plans → EnPI results → review → new objectives</div>
+            <h3>The vertical thread</h3>
+            <p>One thread runs down and back up the whole system: the policy’s commitments become objectives, objectives become action plans, plans move the EnPI, and the review of those results sets the next objectives. An auditor follows this thread to test whether the system is real.</p>
+          </div>
+
+          <div class="link-card">
+            <div class="chain">Internal audit (9.2) ≠ management review (9.3)</div>
+            <h3>Two different checks — neither replaces the other</h3>
+            <p>The internal audit tests <em>conformity</em> of the system. The management review judges <em>performance</em> and decides. A site that does one and skips the other has a finding waiting.</p>
+          </div>
+
+          <div class="link-card wide">
+            <div class="chain">Design + procurement (8.2 · 8.3) reach back into planning</div>
+            <h3>Plan meets Do at the buying desk</h3>
+            <p>A badly bought motor becomes a permanent SEU burden for 15+ years. Life-cycle thinking (Principle 3) is where planning reaches forward into operations — and where one cheap purchase can defeat years of good operational control.</p>
+          </div>
+
+        </div>
+
+        <div class="bottom-line">
+          <h3>The certification bottom line</h3>
+          <p>An EnMS can look beautifully documented and still fail: ISO 50003 makes <strong>demonstrated energy performance improvement</strong> an explicit audit focus at Stage 2 and surveillance audits. A break in any link of the chain is a finding — a missing energy review is not one isolated gap, it undermines the SEUs, the EnPIs, the baseline, the targets and the improvement claim, and the auditor grades it accordingly. When every link holds and the EnPI trend beats the normalised baseline, the system has done the one thing ISO 50001 exists to do.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p><strong>Sources, in plain words:</strong> ISO 50001:2018 (energy management systems — clauses 4–10), ISO 19011:2018 (auditing guidelines — Clause 4 principles, Clause 6 audit process), ISO 50006 (EnPIs, baselines and normalisation methods) and ISO 50003 (audit and certification requirements). Nothing on this page reproduces the standards’ text — every principle is a plain-English explanation with its clause reference, for study use.</p>
+        <p>Where the auditor plugs in: Context &amp; Leadership — is the scope honest, the policy real, the energy team empowered? Planning — does the review match the site’s actual energy use, and do EnPIs and the EnB follow from it? Support &amp; Operation — are SEU operators competent, criteria set <em>and followed</em>, design and procurement showing energy was considered? Check — is the data trustworthy, the normalisation proper, the review decisive? Act — do corrective actions hit root causes, and is improvement demonstrated against the baseline?</p>
+      </footer>
+
+    </main>
+  <div style="margin:32px auto;max-width:900px;padding:16px 20px;border-top:2px solid #ddd;font-family:Arial,sans-serif;font-size:15px;line-height:1.7;text-align:center;"><strong>More pages:</strong> <a href="https://ferrisljh93.github.io/ferris-pages/mds-first-principles.html" style="color:#0b5fff;">MDS First Principles</a> · <a href="https://ferrisljh93.github.io/ferris-pages/iso-50001-first-principles.html" style="color:#0b5fff;">ISO 50001 First Principles</a> · <a href="https://ferrisljh93.github.io/ferris-pages/coliwoo-fire-drill-ttx-first-principles.html" style="color:#0b5fff;">Coliwoo Fire Drill & TTX First Principles</a> · <a href="https://ferrisljh93.github.io/ferris-pages/avengers-doomsday-simple-guide.html" style="color:#0b5fff;">Avengers: Doomsday Simple Guide</a> · <a href="https://ferrisljh93.github.io/ferris-pages/wsh-appreciation-snack-order-summary.html" style="color:#0b5fff;">WSH Appreciation Snack</a><br><a href="https://ferrisljh93.github.io/ferris-pages/index.html" style="color:#0b5fff;">All pages (home)</a></div></body>
+</html>

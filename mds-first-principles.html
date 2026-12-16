@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>MDS First Principles — All 31 Laws &amp; How They Link</title>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f1; --ink:#16202a; --muted:#5a6a76;
+    --line:#d7dfe4; --teal:#0e7c6b; --teal-dark:#0a5f52; --amber:#e07a1f; --red:#c0392b; --violet:#7a5fd0; --navy:#33415c;
+    --formula-bg:#16202a; --formula-ink:#f2f7f5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f151b; --surface:#18222c; --surface2:#1e2a35; --ink:#eef3f6; --muted:#a7b6c0; --line:#2c3d4a; --formula-bg:#05090c; --formula-ink:#eaf6f1; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 48px}
+  /* HERO */
+  .hero{padding:34px 0 8px}
+  .hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+  .hero h1 .hl{color:var(--teal)}
+  .hero .lede{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--muted);max-width:44em;margin:0 0 8px}
+  .hero .src{font-size:.9rem;color:var(--muted);margin:0}
+  .hero .src strong{color:var(--ink)}
+  /* BIG LINK MAP */
+  .map-section{margin:26px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 18px 18px}
+  .map-section h2{margin:0 0 4px;font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.15}
+  .map-section .sub{color:var(--muted);margin:0 0 18px;font-size:1rem;max-width:46em}
+  .chain{display:flex;flex-direction:column;gap:0}
+  .chain-step{display:grid;grid-template-columns:52px 1fr;gap:14px;position:relative}
+  .chain-rail{display:flex;flex-direction:column;align-items:center}
+  .chain-dot{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex:none;z-index:1}
+  .chain-dot.amber{background:var(--amber)} .chain-dot.red{background:var(--red)} .chain-dot.violet{background:var(--violet)} .chain-dot.navy{background:var(--navy)}
+  .chain-line{width:4px;flex:1;background:var(--line);min-height:18px;border-radius:2px}
+  .chain-body{padding-bottom:20px}
+  .chain-body h3{margin:4px 0 2px;font-size:1.15rem}
+  .chain-body p{margin:0;color:var(--muted);font-size:.98rem}
+  .chain-body .fx{font-weight:700;color:var(--ink)}
+  .chain-body .tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700;margin-top:6px}
+  .eta-banner{margin-top:6px;background:var(--formula-bg);color:var(--formula-ink);border-radius:14px;padding:16px 18px}
+  .eta-banner .big{font-size:clamp(1.05rem,3vw,1.35rem);font-weight:800;line-height:1.35}
+  .eta-banner .small{opacity:.8;font-size:.92rem;margin-top:4px}
+  .shrinkbar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:12px;font-size:.78rem;font-weight:700;color:#fff}
+  .shrinkbar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+  /* NAV */
+  .toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;margin:18px 0 4px}
+  .toc-inner{display:flex;gap:8px;flex-wrap:wrap}
+  .toc a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+  .toc a:active{background:var(--surface2)}
+  /* GROUPS + CARDS */
+  .group-title{font-size:clamp(1.3rem,3.4vw,1.8rem);margin:38px 0 16px;line-height:1.2;border-bottom:3px solid var(--teal);padding-bottom:8px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .num{width:42px;height:42px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center;flex:none}
+  .chap{font-size:.82rem;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:4px 10px;border-radius:999px;text-align:right}
+  .card h3{font-size:clamp(1.25rem,3vw,1.6rem);margin:0 0 8px;line-height:1.2}
+  .plain{font-size:clamp(1.05rem,2.6vw,1.22rem);line-height:1.5;margin:0 0 14px;font-weight:500}
+  .diagram-wrap{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin:0 0 14px;color:var(--ink)}
+  .diagram{width:100%;height:auto;display:block}
+  .formula{background:var(--formula-bg);color:var(--formula-ink);border-radius:12px;padding:14px 16px;font-size:1.02rem;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .symbols{color:var(--muted);font-size:.96rem;margin:12px 0 0;line-height:1.55}
+  /* CROSS LINKS */
+  .cross-section{margin-top:44px}
+  .section-h{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 6px;line-height:1.15}
+  .section-sub{color:var(--muted);margin:0 0 18px;font-size:1.02rem;max-width:44em}
+  .cross-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.cross-grid{grid-template-columns:1fr 1fr}}
+  .cross-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .cross-tags{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:.82rem;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+  @media (prefers-color-scheme: dark){.cross-tags{background:var(--violet)}}
+  .cross-card h3{margin:0 0 6px;font-size:1.12rem;line-height:1.3}
+  .cross-card p{margin:0;color:var(--muted);font-size:.97rem}
+  /* SUMMARY */
+  .summary{margin-top:40px;background:var(--teal-dark);color:#fff;border-radius:20px;padding:24px 20px}
+  .summary h2{margin:0 0 10px;font-size:clamp(1.3rem,3.5vw,1.8rem);line-height:1.2}
+  .summary p{font-size:clamp(1rem,2.6vw,1.15rem);line-height:1.6;margin:0}
+  .summary strong{background:rgba(255,255,255,.16);padding:0 5px;border-radius:5px}
+  .honest{margin-top:22px;background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:16px 18px}
+  .honest h3{margin:0 0 6px;font-size:1rem}
+  .honest p{margin:0 0 6px;color:var(--muted);font-size:.93rem}
+  .honest p:last-child{margin-bottom:0}
+  footer{margin-top:28px;color:var(--muted);font-size:.88rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Motor Driven Systems:<br/><span class="hl">all 31 first principles</span> — and how they link</h1>
+  <p class="lede">One journey runs through the whole manual: <strong>electrical power in → useful work out → money over time.</strong> Every principle below is one step of that journey. Learn the chain first, then each law on its own card.</p>
+  <p class="src">Source: <strong>NEA Reference Manual for Motor Driven Systems (2018)</strong> — the SCEM MDS module manual, Chapters 1–12. Formulas and equation numbers are the manual's own. For the MDS resit: <strong>Wed 24 Feb 2027</strong>.</p>
+</header>
+
+<section class="map-section" aria-label="The big link map">
+  <h2>The Big Link Map — the whole manual in one chain</h2>
+  <p class="sub">Read top to bottom. Power enters at the grid and leaves as useful work. Every box takes a cut. The principle numbers tell you where each step is explained below.</p>
+
+  <div class="chain">
+    <div class="chain-step">
+      <div class="chain-rail"><div class="chain-dot navy">⚡</div><div class="chain-line"></div></div>
+      <div class="chain-body">
+        <h3>1 · The Grid — power comes in</h3>
+        <p><span class="fx">P = √3 · V · I · PF</span> — the power triangle decides how much current the same kW drags with it. Every extra amp is punished by I²R loss, in the cables and in the motor.</p>
+        <span class="tag">Principles 5 · 6</span>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-rail"><div class="chain-dot navy">◷</div><div class="chain-line"></div></div>
+      <div class="chain-body">
+        <h3>2 · The Meter — when it runs matters</h3>
+        <p>The meter watches this input in 30-minute windows. The month's worst window is billed per kW, on top of the kWh energy charge. Load factor shows how flat — or spiky — your draw is.</p>
+        <span class="tag">Principles 29 · 30 · 31</span>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-rail"><div class="chain-dot">VSD</div><div class="chain-line"></div></div>
+      <div class="chain-body">
+        <h3>3 · VSD (if fitted) — sets the speed</h3>
+        <p>The drive sets speed by changing frequency, and holds V/f constant to hold flux and torque. Its switches are never half-open, so it wastes almost nothing itself.</p>
+        <span class="tag">Principles 23 · 26 · η_VSD ≈ 0.95</span>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-rail"><div class="chain-dot">M</div><div class="chain-line"></div></div>
+      <div class="chain-body">
+        <h3>4 · Motor — electricity becomes shaft work</h3>
+        <p>Slip makes the torque. Shaft power out is <span class="fx">P = Tω</span>. Fixed losses run all the time, so a lightly loaded motor wastes them over too little output.</p>
+        <span class="tag">Principles 2 · 7 · 8 · η_motor ≈ 0.88</span>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-rail"><div class="chain-dot amber">T</div><div class="chain-line"></div></div>
+      <div class="chain-body">
+        <h3>5 · Transmission — shaft to machine</h3>
+        <p>Belt, coupling or gearbox. All of them lose power to friction and slip. A direct coupling loses least; a worm gear can lose the most.</p>
+        <span class="tag">Principle 27 · η_trans ≈ 0.98</span>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-rail"><div class="chain-dot amber">P</div><div class="chain-line"></div></div>
+      <div class="chain-body">
+        <h3>6 · Driven machine — shaft work becomes fluid work</h3>
+        <p>A fan or pump turns shaft power into <span class="fx">useful fluid power = Q × Δp</span>. A compressor follows the PVⁿ work laws instead. A lift works against its counterweight balance.</p>
+        <span class="tag">Principles 11 · 18 · 19 · 21 · η_machine ≈ 0.60</span>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-rail"><div class="chain-dot red">✕</div><div class="chain-line"></div></div>
+      <div class="chain-body">
+        <h3>7 · The System — the duty point decides what you get</h3>
+        <p>Friction ∝ Q² builds the system curve. Where it crosses the machine curve — the duty point — fixes the real flow, pressure and power. Not the nameplate. The crossing.</p>
+        <span class="tag">Principles 12 · 13</span>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-rail"><div class="chain-dot violet">✓</div></div>
+      <div class="chain-body">
+        <h3>8 · Useful output — and the money</h3>
+        <p>What survives the chain is the useful work. Multiply it by hours and tariff and it becomes dollars — and payback.</p>
+        <span class="tag">Principles 9 · 10</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="eta-banner">
+    <div class="big">η_system = η_VSD × η_motor × η_trans × η_machine = 0.95 × 0.88 × 0.98 × 0.60 ≈ 49%</div>
+    <div class="small">The manual's own example (Principle 9). 100 kW in at the grid becomes about 49 kW of useful fluid power. Efficiencies in series multiply — never average.</div>
+    <div class="shrinkbar" aria-hidden="true">
+      <div style="width:34%;background:#33415c">Grid 100 kW</div>
+      <div style="width:24%;background:#0e7c6b">VSD 95</div>
+      <div style="width:18%;background:#1d9e83">Motor 84</div>
+      <div style="width:12%;background:#e07a1f">82</div>
+      <div style="width:12%;background:#c0392b">49 kW</div>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Jump to a group">
+  <div class="toc-inner">
+    <a href="#group-a">A · Foundations</a>
+    <a href="#group-b">B · Electricity</a>
+    <a href="#group-c">C · Chain rule</a>
+    <a href="#group-d">D · Fans &amp; pumps</a>
+    <a href="#group-e">E · Compressors</a>
+    <a href="#group-f">F · Lifts</a>
+    <a href="#group-g">G · Drives</a>
+    <a href="#group-h">H · Upkeep</a>
+    <a href="#group-i">I · Demand</a>
+  </div>
+</nav>
+
+<main>
+<h2 class="group-title" id="group-a"><span>A · Foundations — work, torque, power</span></h2>
+
+<article class="card" id="p1">
+  <div class="card-top"><span class="num">1</span><span class="chap">Ch 1 · §1.2</span></div>
+  <h3>Torque and work</h3>
+  <p class="plain">A force pushing at a distance from a shaft makes torque. A force pushing something along makes work. These two are the raw ingredients of every motor calculation.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<circle cx="110" cy="85" r="42" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<circle cx="110" cy="85" r="6" fill="#0e7c6b"/>
+<line x1="110" y1="85" x2="152" y2="85" stroke="#e07a1f" stroke-width="3"/>
+<text x="128" y="76" font-size="13" fill="currentColor" font-weight="700">r</text>
+<line x1="152" y1="85" x2="152" y2="128" stroke="#e07a1f" stroke-width="3" marker-end="url(#ah)"/>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e07a1f"/></marker></defs>
+<text x="162" y="112" font-size="14" fill="#e07a1f" font-weight="700">F ↓</text>
+<text x="200" y="70" font-size="15" font-weight="800" fill="currentColor">T = F × r</text>
+<text x="200" y="92" font-size="12" fill="currentColor" opacity=".75">force at a distance</text>
+<text x="200" y="118" font-size="15" font-weight="800" fill="currentColor">W = F × d</text>
+<text x="200" y="138" font-size="12" fill="currentColor" opacity=".75">force over a distance</text>
+</svg></div>
+  <div class="formula">T = F × r  (Eq. 1.1)   ·   W = F × d  (Eq. 1.2)</div>
+  <p class="symbols">T = torque (N·m) · F = force (N) · r = distance from shaft axis (m) · W = work (J) · d = distance moved (m). If the force is a mass, convert first: F = mg.</p>
+</article>
+
+<article class="card" id="p2">
+  <div class="card-top"><span class="num">2</span><span class="chap">Ch 1 · §1.2, §1.4</span></div>
+  <h3>Power = rate of doing work</h3>
+  <p class="plain">Power is how fast work is done. For anything that spins, power is simply torque × how fast it turns.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<text x="16" y="26" font-size="12" font-weight="700" fill="currentColor">STRAIGHT LINE</text>
+<rect x="16" y="95" width="120" height="8" fill="#0e7c6b" opacity=".35"/>
+<rect x="55" y="62" width="42" height="33" rx="4" fill="#0e7c6b"/>
+<line x1="30" y1="78" x2="120" y2="78" stroke="#e07a1f" stroke-width="3"/>
+<text x="30" y="125" font-size="13" font-weight="700" fill="currentColor">P = F × v</text>
+<text x="150" y="88" font-size="20" font-weight="800" fill="currentColor">=</text>
+<text x="182" y="26" font-size="12" font-weight="700" fill="currentColor">SPINNING</text>
+<circle cx="240" cy="72" r="30" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<path d="M240 42 A30 30 0 1 1 268 84" fill="none" stroke="#e07a1f" stroke-width="3"/>
+<text x="196" y="125" font-size="13" font-weight="700" fill="currentColor">P = Tω = 2πNT / 60</text>
+</svg></div>
+  <div class="formula">P = W / t  (Eq. 1.3)   ·   P = F × v  (Eq. 1.4)   ·   P = Tω = 2πNT / 60  (Eq. 1.5)</div>
+  <p class="symbols">P = power (W) · t = time (s) · v = velocity (m/s) · ω = angular speed (rad/s) · N = speed (rpm). Power (kW) is a rate. Energy (kWh) is rate × time. Do not mix them.</p>
+</article>
+
+<article class="card" id="p3">
+  <div class="card-top"><span class="num">3</span><span class="chap">Ch 1 · §1.2</span></div>
+  <h3>Load torque splits 3 ways</h3>
+  <p class="plain">A motor&#x27;s torque is spent on exactly three things: doing the job, fighting friction, and speeding the load up. At steady speed, the third part is zero.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<text x="20" y="24" font-size="12" font-weight="700" fill="currentColor">ONE SHAFT'S TORQUE, SPLIT 3 WAYS</text>
+<rect x="20" y="55" width="150" height="46" fill="#0e7c6b"/>
+<rect x="170" y="55" width="70" height="46" fill="#e07a1f"/>
+<rect x="240" y="55" width="55" height="46" fill="#7a5fd0"/>
+<text x="30" y="83" font-size="13" fill="#fff" font-weight="700">WORK</text>
+<text x="178" y="83" font-size="12" fill="#fff" font-weight="700">LOSS</text>
+<text x="246" y="83" font-size="11" fill="#fff" font-weight="700">SPEED-UP</text>
+<text x="20" y="128" font-size="13" fill="currentColor">T<tspan baseline-shift="sub" font-size="10">L</tspan> = T<tspan baseline-shift="sub" font-size="10">w</tspan> + Bω + J(dω/dt)</text>
+<text x="20" y="150" font-size="11" fill="currentColor" opacity=".75">At steady speed the speed-up part is zero.</text>
+</svg></div>
+  <div class="formula">T_L = T_w + T_loss + T_a  (Eq. 1.6)   ·   T_L = T_w + Bω + J(dω/dt)  (Eq. 1.13)</div>
+  <p class="symbols">T_loss = Bω (Eq. 1.11, viscous friction) · T_a = J(dω/dt) (Eq. 1.12, J = inertia, kg·m²). Motor torque bigger than load → speeds up. Smaller → slows. Equal → steady speed.</p>
+</article>
+
+<article class="card" id="p4">
+  <div class="card-top"><span class="num">4</span><span class="chap">Ch 1 · §1.2 · Ch 8 · §8.3</span></div>
+  <h3>The 3 load-torque families</h3>
+  <p class="plain">Every load follows one of three rules for how its torque changes with speed. The rule decides how its power changes with speed.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<g font-size="11" font-weight="700" fill="currentColor">
+<text x="18" y="20">CONSTANT TORQUE</text><text x="122" y="20">CONSTANT POWER</text><text x="228" y="20">CENTRIFUGAL</text></g>
+<line x1="18" y1="120" x2="100" y2="120" stroke="currentColor" opacity=".4"/><line x1="18" y1="120" x2="18" y2="35" stroke="currentColor" opacity=".4"/>
+<line x1="18" y1="70" x2="100" y2="70" stroke="#0e7c6b" stroke-width="3"/>
+<line x1="122" y1="120" x2="204" y2="120" stroke="currentColor" opacity=".4"/><line x1="122" y1="120" x2="122" y2="35" stroke="currentColor" opacity=".4"/>
+<path d="M122 45 Q150 105 204 112" fill="none" stroke="#e07a1f" stroke-width="3"/>
+<line x1="226" y1="120" x2="308" y2="120" stroke="currentColor" opacity=".4"/><line x1="226" y1="120" x2="226" y2="35" stroke="currentColor" opacity=".4"/>
+<path d="M226 118 Q285 112 306 45" fill="none" stroke="#7a5fd0" stroke-width="3"/>
+<g font-size="10.5" fill="currentColor" opacity=".8">
+<text x="18" y="142">conveyor · T = K</text><text x="122" y="142">winder · T = K/ω</text><text x="226" y="142">fan/pump · P = Kω³</text></g>
+</svg></div>
+  <div class="formula">Constant torque: T_w = K  (Eq. 1.7)   ·   Constant power: T_w = K/ω  (Eq. 1.8)   ·   Centrifugal: T_w = Kω²  (Eq. 1.9) → P = Kω³  (Eq. 1.10)</div>
+  <p class="symbols">K = load constant · ω = angular speed. Constant torque = conveyors, positive-displacement machines. Constant power = rolling mills, winders. Centrifugal = fans and pumps.</p>
+</article>
+<h2 class="group-title" id="group-b"><span>B · Electricity into the motor</span></h2>
+
+<article class="card" id="p5">
+  <div class="card-top"><span class="num">5</span><span class="chap">Ch 1 · §1.4 · Ch 8 · Eq. 8.1</span></div>
+  <h3>3-phase power &amp; the power triangle</h3>
+  <p class="plain">In AC, the supply delivers apparent power. Only the part in step with the voltage does work. The rest just magnetises the motor — and still loads the cables.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 330 170" role="img" aria-hidden="true" class="diagram">
+<polygon points="60,130 60,55 190,130" fill="#0e7c6b" opacity=".18"/>
+<line x1="60" y1="130" x2="190" y2="130" stroke="#0e7c6b" stroke-width="3"/>
+<line x1="60" y1="130" x2="60" y2="55" stroke="#e07a1f" stroke-width="3"/>
+<line x1="60" y1="55" x2="190" y2="130" stroke="#7a5fd0" stroke-width="3"/>
+<text x="105" y="150" font-size="13" font-weight="700" fill="currentColor">P — does the work (kW)</text>
+<text x="18" y="95" font-size="13" font-weight="700" fill="#e07a1f" transform="rotate(-90 18 95)">Q (kVAr)</text>
+<text x="140" y="80" font-size="13" font-weight="700" fill="#7a5fd0">S (kVA)</text>
+<path d="M95 130 A35 35 0 0 0 88 108" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="100" y="122" font-size="12" fill="currentColor">φ</text>
+<text x="200" y="60" font-size="12" font-weight="800" fill="currentColor">PF = cos φ = P / S</text>
+<text x="200" y="82" font-size="11" fill="currentColor" opacity=".75">Capacitors shrink Q,</text>
+<text x="200" y="98" font-size="11" fill="currentColor" opacity=".75">so S and current fall.</text>
+</svg></div>
+  <div class="formula">P = √3 × V_LL × I_L × PF / 1000  (kW)   ·   S² = P² + Q²   ·   PF = cos φ = P / S  (Eq. 1.14)</div>
+  <p class="symbols">P = active power (kW) · S = apparent power (kVA) · Q = reactive power (kVAr) · V_LL = line voltage (V) · I_L = line current (A) · φ = angle between voltage and current. Capacitor fix: Q_c = P[tan(cos⁻¹PF₁) − tan(cos⁻¹PF₂)].</p>
+</article>
+
+<article class="card" id="p6">
+  <div class="card-top"><span class="num">6</span><span class="chap">Ch 1 · §1.4 · Ch 3 · §3.1 · Ch 9 · §9.3</span></div>
+  <h3>Loss grows with current squared</h3>
+  <p class="plain">Heat loss in any wire or winding is current squared × resistance. So anything that pushes current up — low PF, low voltage, unbalance — costs far more loss, not just a bit more.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram"><line x1="40" y1="140" x2="300" y2="140" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="140" x2="40" y2="15" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+<path d="M40 140 Q170 138 300 20" fill="none" stroke="#c0392b" stroke-width="3"/>
+<circle cx="150" cy="128" r="6" fill="#0e7c6b"/><circle cx="245" cy="80" r="6" fill="#c0392b"/>
+<text x="105" y="112" font-size="11" font-weight="700" fill="currentColor">PF 0.95</text>
+<text x="215" y="62" font-size="11" font-weight="700" fill="currentColor">PF 0.7 — same kW,</text>
+<text x="215" y="76" font-size="11" font-weight="700" fill="currentColor">much more loss</text>
+<text x="235" y="158" font-size="12" fill="currentColor">current I →</text>
+<text x="8" y="80" font-size="12" fill="currentColor" transform="rotate(-90 14 85)">loss = I²R</text>
+<text x="55" y="24" font-size="12" font-weight="700" fill="currentColor">Motor torque ∝ V²</text><text x="55" y="42" font-size="11.5" fill="currentColor">10% less volts ≈ 20% less torque</text>
+</svg></div>
+  <div class="formula">P_loss = I²R   ·   Motor torque ∝ V²   ·   Unbalance % = max |V_phase − V_mean| / V_mean × 100  (Eq. 1.15)</div>
+  <p class="symbols">A 10% voltage drop cuts torque by about 20%. Keep voltage unbalance below 1%, or derate the motor.</p>
+</article>
+
+<article class="card" id="p7">
+  <div class="card-top"><span class="num">7</span><span class="chap">Ch 2 · §2.1 · Ch 3 · §3.4 · Ch 8 · §8.2</span></div>
+  <h3>Synchronous speed &amp; slip</h3>
+  <p class="plain">The stator&#x27;s magnetic field spins at a speed set only by frequency and pole count. The rotor must lag slightly behind it — that lag, slip, is what makes torque.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<circle cx="105" cy="85" r="55" fill="none" stroke="currentColor" opacity=".25" stroke-dasharray="4 4"/>
+<line x1="105" y1="85" x2="105" y2="28" stroke="#0e7c6b" stroke-width="4"/>
+<line x1="105" y1="85" x2="128" y2="36" stroke="#e07a1f" stroke-width="4"/>
+<text x="88" y="20" font-size="12" font-weight="700" fill="#0e7c6b">FIELD 1500 rpm</text>
+<text x="132" y="34" font-size="12" font-weight="700" fill="#e07a1f">ROTOR 1440 rpm</text>
+<text x="180" y="70" font-size="13" font-weight="800" fill="currentColor">The small gap = slip</text>
+<text x="185" y="92" font-size="12" fill="currentColor" opacity=".8">No slip → no current</text>
+<text x="185" y="108" font-size="12" fill="currentColor" opacity=".8">→ no torque.</text>
+<text x="185" y="134" font-size="13" font-weight="700" fill="currentColor">Slip = 4% in this example</text>
+</svg></div>
+  <div class="formula">N_s = 120f / p   ·   Slip (%) = (N_s − N_r) / N_s × 100</div>
+  <p class="symbols">N_s = synchronous speed (rpm) · f = frequency (Hz) · p = poles · N_r = rotor speed. Example: 50 Hz, 4 poles → 1500 rpm. Rotor at 1440 rpm → 4% slip. Slip grows with load, so load can be estimated from speed.</p>
+</article>
+
+<article class="card" id="p8">
+  <div class="card-top"><span class="num">8</span><span class="chap">Ch 3 · §3.0–3.4</span></div>
+  <h3>Motor efficiency &amp; its losses</h3>
+  <p class="plain">A motor turns electrical input into shaft output, minus its losses. Copper and stray losses grow with load. Core and friction losses run all the time — so a lightly loaded motor wastes its fixed losses over too little output.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<polygon points="15,45 130,45 130,125 15,125" fill="#0e7c6b" opacity=".9"/>
+<text x="25" y="90" font-size="13" fill="#fff" font-weight="700">POWER IN</text>
+<polygon points="130,45 235,58 235,112 130,125" fill="#39a58c"/>
+<text x="140" y="90" font-size="13" fill="#fff" font-weight="700">SHAFT OUT</text>
+<polygon points="130,45 300,30 300,52 235,58" fill="#e07a1f"/>
+<polygon points="130,60 300,58 300,76 235,72" fill="#c0392b" opacity=".85"/>
+<polygon points="130,125 300,140 300,122 235,112" fill="#7a5fd0"/>
+<text x="240" y="48" font-size="11" fill="currentColor">copper I²R ~58%</text>
+<text x="240" y="72" font-size="11" fill="currentColor">core</text>
+<text x="240" y="136" font-size="11" fill="currentColor">friction + stray</text>
+<text x="15" y="158" font-size="11.5" font-weight="700" fill="currentColor">η = P_out / P_in — fixed losses run at light load too</text>
+</svg></div>
+  <div class="formula">η = P_out / P_in  (Eq. 3.1)   ·   P_in = P_out / η</div>
+  <p class="symbols">Copper loss = I²R, about 58% of losses in the manual&#x27;s typical motor. Efficiency holds near its full-load value above ~40% load, then drops fast below it. Load % by input method or by slip method (Ch 3 §3.4).</p>
+</article>
+<h2 class="group-title" id="group-c"><span>C · The chain rule for whole systems</span></h2>
+
+<article class="card" id="p9">
+  <div class="card-top"><span class="num">9</span><span class="chap">Ch 1 · §1.3 · Ch 4 · §4.6 · Ch 10 · §10.5</span></div>
+  <h3>Series efficiencies MULTIPLY</h3>
+  <p class="plain">When power passes through parts in series, each part keeps only its fraction. System efficiency is all the fractions multiplied — never the average.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 338 170" role="img" aria-hidden="true" class="diagram">
+<g font-size="11" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="4" y="55" width="58" height="52" rx="6" fill="#33415c"/><text x="33" y="78" fill="#fff">GRID</text><text x="33" y="94" fill="#fff">100 kW</text>
+<rect x="72" y="55" width="58" height="52" rx="6" fill="#0e7c6b"/><text x="101" y="78" fill="#fff">VSD .95</text><text x="101" y="94" fill="#fff">95 kW</text>
+<rect x="140" y="55" width="58" height="52" rx="6" fill="#0e7c6b"/><text x="169" y="78" fill="#fff">MOTOR .88</text><text x="169" y="94" fill="#fff">84 kW</text>
+<rect x="208" y="55" width="58" height="52" rx="6" fill="#e07a1f"/><text x="237" y="78" fill="#fff">COUPL. .98</text><text x="237" y="94" fill="#fff">82 kW</text>
+<rect x="276" y="55" width="58" height="52" rx="6" fill="#c0392b"/><text x="305" y="78" fill="#fff">PUMP .60</text><text x="305" y="94" fill="#fff">49 kW</text></g>
+<g stroke="currentColor" stroke-width="2" opacity=".6"><line x1="62" y1="81" x2="72" y2="81"/><line x1="130" y1="81" x2="140" y2="81"/><line x1="198" y1="81" x2="208" y2="81"/><line x1="266" y1="81" x2="276" y2="81"/></g>
+<text x="169" y="32" font-size="13" font-weight="800" fill="currentColor" text-anchor="middle">η_system = 0.95 × 0.88 × 0.98 × 0.60 ≈ 49%</text>
+<text x="169" y="132" font-size="11.5" fill="currentColor" opacity=".8" text-anchor="middle">Multiply — never average. The weakest link rules.</text>
+<text x="169" y="152" font-size="11.5" fill="currentColor" opacity=".8" text-anchor="middle">Wire-to-water = useful fluid power ÷ electrical input (Eq. 10.1)</text>
+</svg></div>
+  <div class="formula">η_system = η₁ × η₂ × … × η_n   ·   Wire-to-water / wire-to-air = useful fluid power ÷ electrical input  (Eq. 10.1)</div>
+  <p class="symbols">Manual example: 0.95 (VSD) × 0.88 (motor) × 0.98 (coupling) × 0.60 (pump) ≈ 49% overall. Loss at any step: P_loss = P_in(1 − η).</p>
+</article>
+
+<article class="card" id="p10">
+  <div class="card-top"><span class="num">10</span><span class="chap">Ch 3 · §3.5 · Ch 11 · Ex. 11.1</span></div>
+  <h3>Saving kW → money, through hours</h3>
+  <p class="plain">Saving kilowatts saves nothing until you multiply by running hours to get kWh, and by the tariff to get dollars. That is what payback is judged on.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<g text-anchor="middle" font-weight="700">
+<rect x="10" y="50" width="88" height="56" rx="8" fill="#0e7c6b"/><text x="54" y="74" fill="#fff" font-size="14">ΔkW</text><text x="54" y="92" fill="#fff" font-size="10.5">power saved</text>
+<text x="108" y="84" font-size="16" fill="currentColor">× hrs →</text>
+<rect x="168" y="50" width="88" height="56" rx="8" fill="#e07a1f"/><text x="212" y="74" fill="#fff" font-size="14">kWh / yr</text><text x="212" y="92" fill="#fff" font-size="10.5">energy saved</text>
+<text x="266" y="84" font-size="16" fill="currentColor">× $ →</text></g>
+<rect x="10" y="122" width="300" height="16" rx="8" fill="currentColor" opacity=".15"/>
+<rect x="10" y="122" width="180" height="16" rx="8" fill="#0e7c6b"/>
+<text x="160" y="30" font-size="13" font-weight="800" fill="currentColor" text-anchor="middle">Payback = project cost ÷ saving per year</text>
+<text x="160" y="160" font-size="11.5" fill="currentColor" text-anchor="middle">$/yr saved — then compare with the project cost bar</text>
+</svg></div>
+  <div class="formula">ΔP = P_out × (1/η_old − 1/η_new)   ·   E_save = ΔP × hours   ·   Cost_save = E_save × tariff   ·   Payback = net cost ÷ annual saving</div>
+  <p class="symbols">Use the same output for old and new. Use incremental cost when a purchase or repair was unavoidable anyway.</p>
+</article>
+<h2 class="group-title" id="group-d"><span>D · Fluid machines — fans &amp; pumps</span></h2>
+
+<article class="card" id="p11">
+  <div class="card-top"><span class="num">11</span><span class="chap">Ch 4 · §4.4–4.5 · Ch 5 · §5.4</span></div>
+  <h3>Useful fluid power = flow × pressure</h3>
+  <p class="plain">The useful work a fan or pump does on its fluid is flow rate × pressure added. Everything else the machine consumes is loss.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<rect x="95" y="35" width="130" height="95" rx="10" fill="#0e7c6b" opacity=".15" stroke="#0e7c6b" stroke-width="2"/>
+<text x="160" y="62" font-size="13" font-weight="800" fill="currentColor" text-anchor="middle">FAN / PUMP</text>
+<line x1="15" y1="82" x2="95" y2="82" stroke="#33415c" stroke-width="4"/>
+<text x="15" y="66" font-size="11.5" font-weight="700" fill="currentColor">shaft power in</text>
+<line x1="225" y1="82" x2="305" y2="82" stroke="#e07a1f" stroke-width="4"/>
+<text x="218" y="66" font-size="11.5" font-weight="700" fill="currentColor">Q × Δp out</text>
+<text x="160" y="88" font-size="12" fill="currentColor" text-anchor="middle">useful fluid power</text>
+<text x="160" y="108" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="700">gap = loss</text>
+<text x="160" y="152" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">P_shaft = QΔp / (1000 × η)</text>
+</svg></div>
+  <div class="formula">Fan: P_shaft (kW) = QΔp / (1000 × η_fan)  (Eq. 4.2)   ·   Pump: P (kW) = QΔp / (1000 × η_pump)  (Eq. 5.3)   ·   η_fan (%) = QΔp / P_shaft(W) × 100  (Eq. 4.4)</div>
+  <p class="symbols">Q = flow (m³/s) · Δp = pressure developed (Pa). Head converts to pressure by Δp = ρgH (ρ = density, g = 9.81 m/s², H = head in m). Imperial forms: Eq. 4.3 and Eq. 5.4 in the manual.</p>
+</article>
+
+<article class="card" id="p12">
+  <div class="card-top"><span class="num">12</span><span class="chap">Ch 4 · §4.8 · Ch 5 · §5.6</span></div>
+  <h3>Friction loss ∝ velocity squared</h3>
+  <p class="plain">Pushing fluid through ducts, pipes and fittings costs pressure in proportion to velocity squared. Double the flow, and friction loss goes up four times.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram"><line x1="40" y1="140" x2="300" y2="140" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="140" x2="40" y2="15" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+<path d="M40 140 Q170 136 300 30" fill="none" stroke="#c0392b" stroke-width="3"/>
+<g font-size="10.5" fill="currentColor"><text x="70" y="105">straight pipe</text><text x="150" y="88">bend</text><text x="215" y="60">valve</text><text x="255" y="38">filter</text></g>
+<g stroke="currentColor" opacity=".45"><line x1="105" y1="128" x2="105" y2="140"/><line x1="180" y1="103" x2="180" y2="140"/><line x1="245" y1="66" x2="245" y2="140"/></g>
+<text x="225" y="158" font-size="12" fill="currentColor">flow Q →</text>
+<text x="48" y="26" font-size="12" font-weight="700" fill="currentColor">Every part adds loss ∝ v² — double flow, 4× loss</text>
+</svg></div>
+  <div class="formula">Duct: Δp_f = f·L·v² / (2g·D_m)  (Eq. 4.10)   ·   Pipe: h_f = f(L/D)(V²/2g)  (Eq. 5.5)   ·   Fittings: Δp_d = C_o × p_v,  p_v = ρv²/2  (Eq. 4.11) · h_m = K(V²/2g)  (Eq. 5.6)</div>
+  <p class="symbols">f = friction factor · L = length · v / V = mean velocity · D_m = hydraulic mean diameter · C_o / K = fitting loss numbers. Total head = static head + every friction and fitting loss added up.</p>
+</article>
+
+<article class="card" id="p13">
+  <div class="card-top"><span class="num">13</span><span class="chap">Ch 4 · §4.2–4.3 · Ch 5 · §5.2</span></div>
+  <h3>System curve &amp; the duty point</h3>
+  <p class="plain">The system demands pressure that grows as flow squared, plus any fixed static head. The machine offers its own pressure–flow curve. The real flow and pressure are simply where the two curves cross.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram"><line x1="40" y1="140" x2="300" y2="140" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="140" x2="40" y2="15" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+<path d="M40 30 Q150 55 300 128" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<path d="M40 140 Q170 136 300 35" fill="none" stroke="#e07a1f" stroke-width="3"/>
+<path d="M40 95 Q170 92 300 18" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="40" y1="95" x2="40" y2="140" stroke="#c0392b" stroke-width="2"/>
+<circle cx="172" cy="103" r="7" fill="#7a5fd0" stroke="#fff" stroke-width="2"/>
+<text x="182" y="98" font-size="12.5" font-weight="800" fill="currentColor">DUTY POINT</text>
+<text x="185" y="52" font-size="11.5" fill="#0e7c6b" font-weight="700">machine curve ↓</text>
+<text x="215" y="128" font-size="11.5" fill="#e07a1f" font-weight="700">system curve ↑</text>
+<text x="48" y="90" font-size="10.5" fill="#c0392b" font-weight="700">static head</text>
+<text x="225" y="158" font-size="12" fill="currentColor">flow Q →</text>
+<text x="10" y="80" font-size="12" fill="currentColor" transform="rotate(-90 16 85)">pressure Δp</text>
+</svg></div>
+  <div class="formula">Δp_system = Δp_static + kQ²   ·   Q₂ = Q₁ × √(ΔP₂/ΔP₁)  (Ex. 5.1)</div>
+  <p class="symbols">Closed loops have no static term — the curve passes through zero. Read the machine&#x27;s efficiency and power at the duty point, not at its best point. Throttling adds a steeper curve and wastes the extra pressure slice.</p>
+</article>
+
+<article class="card" id="p14">
+  <div class="card-top"><span class="num">14</span><span class="chap">Ch 4 · §4.7 · Ch 5 · §5.5 · Ch 8 · §8.1</span></div>
+  <h3>The affinity laws — the cube law</h3>
+  <p class="plain">For the same centrifugal fan or pump: slow it down and flow falls in proportion, pressure with the square, power with the cube. A small speed cut is a big power cut.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram"><line x1="40" y1="140" x2="300" y2="140" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="140" x2="40" y2="15" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+<line x1="40" y1="140" x2="290" y2="35" stroke="#0e7c6b" stroke-width="3"/>
+<path d="M40 140 Q180 132 290 30" fill="none" stroke="#e07a1f" stroke-width="3"/>
+<path d="M40 140 Q230 138 290 25" fill="none" stroke="#c0392b" stroke-width="3"/>
+<line x1="232" y1="140" x2="232" y2="52" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/>
+<circle cx="232" cy="118" r="5" fill="#c0392b"/>
+<text x="238" y="112" font-size="11.5" font-weight="800" fill="currentColor">20% slower →</text>
+<text x="238" y="128" font-size="11.5" font-weight="800" fill="currentColor">power ≈ 51%</text>
+<text x="120" y="60" font-size="11.5" fill="#0e7c6b" font-weight="700">flow ∝ N</text>
+<text x="88" y="88" font-size="11.5" fill="#e07a1f" font-weight="700">pressure ∝ N²</text>
+<text x="60" y="118" font-size="11.5" fill="#c0392b" font-weight="700">power ∝ N³</text>
+<text x="215" y="158" font-size="12" fill="currentColor">speed ratio N₂/N₁ →</text>
+</svg></div>
+  <div class="formula">Q₂/Q₁ = N₂/N₁   ·   Δp₂/Δp₁ = (N₂/N₁)²   ·   P₂/P₁ = (N₂/N₁)³</div>
+  <p class="symbols">Limits: efficiency is assumed constant — fair only for modest speed changes. The laws apply only where Δp ∝ Q². With a large static head or a must-hold pressure, they do not apply. Fan diameter: Q ∝ D³, Δp ∝ D², P ∝ D⁵. Pump impeller trim: Q ∝ D¹, Δp ∝ D², P ∝ D³.</p>
+</article>
+
+<article class="card" id="p15">
+  <div class="card-top"><span class="num">15</span><span class="chap">Ch 4 · §4.3 · Ch 5 · §5.7</span></div>
+  <h3>Series &amp; parallel machines</h3>
+  <p class="plain">Machines side by side share the same pressure and add their flows. Machines in a line share the same flow and add their pressures.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<text x="20" y="22" font-size="12" font-weight="800" fill="currentColor">SERIES — heads add</text>
+<line x1="20" y1="115" x2="145" y2="115" stroke="currentColor" opacity=".4"/><line x1="20" y1="115" x2="20" y2="32" stroke="currentColor" opacity=".4"/>
+<path d="M20 45 Q80 60 145 105" fill="none" stroke="currentColor" opacity=".35" stroke-width="2"/>
+<path d="M20 32 Q80 42 145 82" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<text x="175" y="22" font-size="12" font-weight="800" fill="currentColor">PARALLEL — flows add</text>
+<line x1="175" y1="115" x2="305" y2="115" stroke="currentColor" opacity=".4"/><line x1="175" y1="115" x2="175" y2="32" stroke="currentColor" opacity=".4"/>
+<path d="M175 40 Q215 55 245 105" fill="none" stroke="currentColor" opacity=".35" stroke-width="2"/>
+<path d="M175 40 Q245 60 305 105" fill="none" stroke="#e07a1f" stroke-width="3"/>
+<text x="20" y="142" font-size="11" fill="currentColor">same flow, pressures sum</text>
+<text x="175" y="142" font-size="11" fill="currentColor">same pressure, flows sum</text>
+<text x="20" y="158" font-size="11" fill="currentColor" opacity=".75">Two in parallel give less than 2× flow — system head rises with Q².</text>
+</svg></div>
+  <div class="formula">Series: H_total(Q) = H₁(Q) + H₂(Q)   ·   Parallel: Q_total(H) = Q₁(H) + Q₂(H)</div>
+  <p class="symbols">Two parallel pumps deliver less than twice one pump&#x27;s flow, because system head rises with Q².</p>
+</article>
+
+<article class="card" id="p16">
+  <div class="card-top"><span class="num">16</span><span class="chap">Ch 5 · §5.3</span></div>
+  <h3>NPSH — keep suction ahead of boiling</h3>
+  <p class="plain">If pressure at the pump inlet falls toward the liquid&#x27;s vapour pressure, the liquid boils into bubbles. The bubbles collapse and eat the impeller. So suction head provided must beat the minimum the pump needs.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<rect x="30" y="35" width="95" height="70" fill="#0e7c6b" opacity=".25"/>
+<line x1="30" y1="35" x2="125" y2="35" stroke="#0e7c6b" stroke-width="3"/>
+<text x="30" y="26" font-size="11.5" font-weight="700" fill="currentColor">TANK — surface pressure P_s</text>
+<rect x="185" y="95" width="70" height="42" rx="8" fill="#33415c"/>
+<text x="220" y="120" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">PUMP</text>
+<path d="M125 80 L185 108" stroke="currentColor" stroke-width="3"/>
+<line x1="150" y1="30" x2="150" y2="145" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="158" y="45" font-size="11.5" font-weight="800" fill="#c0392b">NPSH_R line</text>
+<text x="158" y="70" font-size="11.5" fill="currentColor">NPSH_A must stay</text>
+<text x="158" y="86" font-size="11.5" fill="currentColor">ABOVE this line</text>
+<text x="30" y="160" font-size="11" fill="currentColor">Below it: bubbles form, collapse, eat the impeller.</text>
+</svg></div>
+  <div class="formula">NPSH_A = (P_s − P_v)/(ρg) ± H_z − H_f  (Eq. 5.1)   ·   Rule: NPSH_A &gt; NPSH_R</div>
+  <p class="symbols">P_s = pressure on the supply-tank surface (Pa) · P_v = vapour pressure at working temperature (Pa) · H_z = liquid height above/below pump centre (+ flooded suction, − suction lift) · H_f = suction-side friction loss (m).</p>
+</article>
+
+<article class="card" id="p17">
+  <div class="card-top"><span class="num">17</span><span class="chap">Ch 5 · §5.1 · Ch 6 · §6.2</span></div>
+  <h3>Positive-displacement vs centrifugal</h3>
+  <p class="plain">A positive-displacement machine moves a fixed volume per turn. Its flow depends only on speed and ignores discharge pressure. A centrifugal machine has no fixed flow — it delivers whatever its duty point gives.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<text x="20" y="24" font-size="12" font-weight="800" fill="currentColor">POSITIVE DISPLACEMENT</text>
+<rect x="25" y="45" width="110" height="55" rx="6" fill="none" stroke="#0e7c6b" stroke-width="2.5"/>
+<rect x="25" y="45" width="38" height="55" fill="#0e7c6b" opacity=".5"/>
+<line x1="63" y1="72" x2="120" y2="72" stroke="#0e7c6b" stroke-width="3"/>
+<text x="20" y="122" font-size="11" fill="currentColor">fixed pocket per turn</text>
+<text x="20" y="138" font-size="11" fill="currentColor">flow = speed only</text>
+<text x="180" y="24" font-size="12" font-weight="800" fill="currentColor">CENTRIFUGAL</text>
+<circle cx="235" cy="72" r="30" fill="none" stroke="#e07a1f" stroke-width="2.5"/>
+<path d="M235 72 L235 45 M235 72 L258 85 M235 72 L214 88" stroke="#e07a1f" stroke-width="2.5"/>
+<text x="180" y="122" font-size="11" fill="currentColor">impeller flings fluid out</text>
+<text x="180" y="138" font-size="11" fill="currentColor">flow = duty point (P13)</text>
+</svg></div>
+  <div class="formula">No formula — a defining behaviour.</div>
+  <p class="symbols">Ch 5 §5.1: PD pump capacity depends on speed only. Ch 6 §6.2: same for PD compressors. Dynamic machines impart kinetic energy, then convert velocity pressure to static pressure in the diffuser.</p>
+</article>
+<h2 class="group-title" id="group-e"><span>E · Compressors</span></h2>
+
+<article class="card" id="p18">
+  <div class="card-top"><span class="num">18</span><span class="chap">Ch 6 · §6.3</span></div>
+  <h3>The polytropic path — PVⁿ is constant</h3>
+  <p class="plain">Every compression follows a path where pressure × volume-to-the-power-n stays constant. One number, n, captures how much heat escapes on the way.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram"><line x1="40" y1="140" x2="300" y2="140" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="140" x2="40" y2="15" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+<path d="M40 45 Q140 120 295 132" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<path d="M40 30 Q120 105 295 130" fill="none" stroke="#e07a1f" stroke-width="3"/>
+<path d="M40 18 Q100 95 295 128" fill="none" stroke="#c0392b" stroke-width="3"/>
+<text x="168" y="48" font-size="11.5" fill="#0e7c6b" font-weight="700">n = 1 isothermal</text>
+<text x="168" y="74" font-size="11.5" fill="#e07a1f" font-weight="700">n ≈ 1.2–1.3 polytropic</text>
+<text x="168" y="100" font-size="11.5" fill="#c0392b" font-weight="700">n ≈ 1.4 adiabatic</text>
+<text x="230" y="158" font-size="12" fill="currentColor">volume V →</text>
+<text x="52" y="26" font-size="12" fill="currentColor">pressure P</text>
+<text x="60" y="155" font-size="12" font-weight="700" fill="currentColor">PVⁿ = constant on every path</text>
+</svg></div>
+  <div class="formula">PVⁿ = constant,  i.e.  P₁V₁ⁿ = P₂V₂ⁿ  (Eq. 6.1)</div>
+  <p class="symbols">n = 1 → isothermal (temperature held constant, the ideal). n ≈ 1.4 → adiabatic (no heat in or out). n ≈ 1.2–1.3 → polytropic (the real case). P = absolute pressure, V = volume.</p>
+</article>
+
+<article class="card" id="p19">
+  <div class="card-top"><span class="num">19</span><span class="chap">Ch 6 · §6.3–6.4</span></div>
+  <h3>Compression work = area under the path</h3>
+  <p class="plain">The work of compression is the area swept on the pressure–volume diagram. The path matters as much as the endpoints: squeeze cool and you pay least; trap all the heat and you pay most.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram"><line x1="40" y1="140" x2="300" y2="140" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="140" x2="40" y2="15" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+<path d="M40 45 Q140 120 295 132 L295 140 L40 140 Z" fill="#0e7c6b" opacity=".25"/>
+<path d="M40 18 Q100 95 295 128 L295 140 L40 140 Z" fill="#c0392b" opacity=".18"/>
+<path d="M40 45 Q140 120 295 132" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<path d="M40 18 Q100 95 295 128" fill="none" stroke="#c0392b" stroke-width="3"/>
+<text x="118" y="74" font-size="12" font-weight="700" fill="currentColor">area under the path</text><text x="118" y="92" font-size="12" font-weight="700" fill="currentColor">= work W = ∫V dP</text>
+<text x="160" y="152" font-size="11" fill="currentColor" text-anchor="middle">Isothermal = least work · Adiabatic = most</text><text x="160" y="166" font-size="11" fill="currentColor" text-anchor="middle">Intercooling bends the path down and saves area</text>
+</svg></div>
+  <div class="formula">W = ∫ V dP  (Eq. 6.2)   ·   Isothermal: W = mRT₁ ln(P₂/P₁)  (Eq. 6.3)   ·   Polytropic/adiabatic: W = [n/(n−1)] mRT₁ [(P₂/P₁)^((n−1)/n) − 1]  (Eq. 6.4)</div>
+  <p class="symbols">m = mass of gas (kg) · R = 287 J/(kg·K) for air · T₁ = absolute intake temperature (K) · P₁/P₂ = absolute suction/discharge pressures. Multi-stage compression with intercooling moves the path toward isothermal and cuts the work.</p>
+</article>
+
+<article class="card" id="p20">
+  <div class="card-top"><span class="num">20</span><span class="chap">Ch 6 · §6.4</span></div>
+  <h3>The 3 levers on compression work</h3>
+  <p class="plain">Equation 6.4 says compressor energy can only be attacked three ways: compress less gas, take it in cooler, or squeeze through a smaller pressure ratio.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<text x="160" y="30" font-size="11.5" font-weight="800" fill="currentColor" text-anchor="middle">W = [n/(n−1)] · m · R · T₁ · [ (P₂/P₁)^((n−1)/n) − 1 ]</text>
+<g font-size="11.5" font-weight="700" text-anchor="middle">
+<rect x="12" y="55" width="92" height="62" rx="8" fill="#0e7c6b"/><text x="58" y="80" fill="#fff">m ↓</text><text x="58" y="98" fill="#fff" font-size="10">fix leaks</text>
+<rect x="114" y="55" width="92" height="62" rx="8" fill="#e07a1f"/><text x="160" y="80" fill="#fff">T₁ ↓</text><text x="160" y="98" fill="#fff" font-size="10">cool intake air</text>
+<rect x="216" y="55" width="92" height="62" rx="8" fill="#7a5fd0"/><text x="262" y="80" fill="#fff">P₂/P₁ ↓</text><text x="262" y="98" fill="#fff" font-size="10">lower pressure</text></g>
+<text x="160" y="142" font-size="11.5" fill="currentColor" text-anchor="middle">Only 3 levers exist. Leaks waste ~20–30% of output (m).</text>
+<text x="160" y="160" font-size="11.5" fill="currentColor" text-anchor="middle">Use ABSOLUTE pressures for P₂/P₁ — never gauge.</text>
+</svg></div>
+  <div class="formula">Compression ratio = P₂/P₁  (absolute pressures only — never gauge)</div>
+  <p class="symbols">Leaks are pure wasted mass — the manual notes leaks commonly account for ~20–30% of compressed-air output. A positive-displacement compressor on speed control saves only linearly: output ∝ speed, so power ∝ speed too, not cubed.</p>
+</article>
+<h2 class="group-title" id="group-f"><span>F · Vertical transportation — lifts</span></h2>
+
+<article class="card" id="p21">
+  <div class="card-top"><span class="num">21</span><span class="chap">Ch 7 · §7.1, §7.4</span></div>
+  <h3>The counterweight balance</h3>
+  <p class="plain">A traction lift&#x27;s counterweight equals the car plus about half its rated load. So the motor only ever works against the difference between the actual load and that halfway balance point.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<line x1="160" y1="25" x2="160" y2="55" stroke="currentColor" stroke-width="3"/>
+<line x1="55" y1="55" x2="265" y2="55" stroke="currentColor" stroke-width="3"/>
+<line x1="80" y1="55" x2="80" y2="85" stroke="currentColor" stroke-width="2"/><line x1="240" y1="55" x2="240" y2="85" stroke="currentColor" stroke-width="2"/>
+<path d="M45 85 L115 85 L105 112 L55 112 Z" fill="#0e7c6b" opacity=".8"/>
+<path d="M205 85 L275 85 L265 112 L215 112 Z" fill="#e07a1f" opacity=".85"/>
+<text x="80" y="102" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">CAR</text>
+<text x="240" y="102" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">COUNTERWT</text>
+<text x="160" y="140" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">Counterweight = car + ½ rated load</text>
+<text x="160" y="158" font-size="11.5" fill="currentColor" text-anchor="middle">Motor only lifts the difference from the half-load balance point.</text>
+</svg></div>
+  <div class="formula">No numbered formula — stated in words. Counterweight = car weight + ~½ maximum design load.</div>
+  <p class="symbols">The motor does work only when carrying more than half load upward, or less than half load downward. In the other cases the load pushes the drive — regeneration mode.</p>
+</article>
+
+<article class="card" id="p22">
+  <div class="card-top"><span class="num">22</span><span class="chap">Ch 7 · §7.1, §7.2, §7.4</span></div>
+  <h3>Lifting stores energy — overhauling gives it back</h3>
+  <p class="plain">Raising the unbalanced load banks potential energy. When gravity drives the motion instead — heavy car going down, light car going up — that energy comes back out and must be absorbed or recovered.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<line x1="35" y1="85" x2="305" y2="85" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
+<path d="M35 85 L80 85 L95 40 L150 40 L165 85 L205 85 L220 122 L268 122 L280 85 L305 85" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<path d="M95 40 L150 40 L165 85 L95 85 Z" fill="#0e7c6b" opacity=".3"/>
+<path d="M220 85 L268 85 L268 122 L220 122 Z" fill="#e07a1f" opacity=".35"/>
+<text x="98" y="30" font-size="11.5" font-weight="700" fill="currentColor">energy USED</text>
+<text x="205" y="145" font-size="11.5" font-weight="700" fill="currentColor">energy RETURNED</text>
+<text x="35" y="156" font-size="11" fill="currentColor">Net trip energy = area above the line − area below it.</text><text x="35" y="170" font-size="11" fill="currentColor">Hydraulic lift: no counterweight, ~3× the energy.</text>
+</svg></div>
+  <div class="formula">No formula stated (the manual does not write E = mgh). Net trip energy = signed area under the power–time curve.</div>
+  <p class="symbols">Lift energy splits into: work of moving the car + friction losses + dynamic (start/stop) losses. Not all regenerated energy is recoverable — motor, friction and gear losses take their cut. A hydraulic lift has no counterweight, so all potential energy becomes heat on descent — about 3× the energy of a traction lift.</p>
+</article>
+<h2 class="group-title" id="group-g"><span>G · Drives &amp; control</span></h2>
+
+<article class="card" id="p23">
+  <div class="card-top"><span class="num">23</span><span class="chap">Ch 8 · §8.2–8.3</span></div>
+  <h3>VSD: speed through frequency, V/f holds flux</h3>
+  <p class="plain">Motor speed is fixed by frequency and poles (Principle 7). So a drive varies speed by varying frequency — and varies voltage in step, because flux is proportional to V/f. That keeps the motor&#x27;s torque strength.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 326 170" role="img" aria-hidden="true" class="diagram">
+<g font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="4" y="30" width="72" height="40" rx="6" fill="#33415c"/><text x="40" y="55" fill="#fff">AC SUPPLY</text>
+<rect x="86" y="30" width="72" height="40" rx="6" fill="#0e7c6b"/><text x="122" y="55" fill="#fff">RECTIFIER</text>
+<rect x="168" y="30" width="72" height="40" rx="6" fill="#e07a1f"/><text x="204" y="55" fill="#fff">DC LINK</text>
+<rect x="250" y="30" width="72" height="40" rx="6" fill="#7a5fd0"/><text x="286" y="48" fill="#fff">INVERTER</text><text x="286" y="63" fill="#fff" font-size="9.5">→ MOTOR</text></g>
+<line x1="35" y1="150" x2="35" y2="95" stroke="currentColor" opacity=".5"/><line x1="35" y1="150" x2="310" y2="150" stroke="currentColor" opacity=".5"/>
+<line x1="35" y1="150" x2="170" y2="100" stroke="#0e7c6b" stroke-width="3"/>
+<line x1="170" y1="100" x2="310" y2="100" stroke="#c0392b" stroke-width="3"/>
+<line x1="170" y1="150" x2="170" y2="95" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/>
+<text x="80" y="112" font-size="11" fill="currentColor">V rises with f — V/f constant, flux held</text>
+<text x="180" y="90" font-size="11" fill="#c0392b" font-weight="700">base speed: torque falls</text>
+</svg></div>
+  <div class="formula">Flux ∝ V/f,  so V/f = constant below base speed</div>
+  <p class="symbols">Above base speed, voltage is capped at supply voltage. V/f falls, the field weakens, torque drops, power stays roughly constant (field weakening). The drive chain: rectifier (AC→DC) → DC link → inverter (DC→AC at the new frequency).</p>
+</article>
+
+<article class="card" id="p24">
+  <div class="card-top"><span class="num">24</span><span class="chap">Ch 8 · §8.1, §8.3 · Ch 4 · §4.7 · Ch 5 · §5.5, §5.8</span></div>
+  <h3>Why speed control beats throttling</h3>
+  <p class="plain">A damper or valve burns off unwanted pressure as pure loss at full speed. Slowing the machine down follows the affinity laws — so for fans and pumps, a small speed cut removes far more power than throttling to the same flow.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram"><line x1="40" y1="140" x2="300" y2="140" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="140" x2="40" y2="15" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+<path d="M40 140 Q200 136 295 30" fill="none" stroke="#0e7c6b" stroke-width="3.5"/>
+<path d="M40 140 L295 45" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M40 140 Q200 136 295 30 L295 45 Z" fill="#e07a1f" opacity=".3"/>
+<text x="150" y="75" font-size="12.5" font-weight="800" fill="currentColor">SAVED BY VSD</text>
+<text x="185" y="118" font-size="11.5" fill="#0e7c6b" font-weight="700">speed control ∝ N³</text>
+<text x="120" y="52" font-size="11.5" fill="#c0392b" font-weight="700">throttling — still full speed</text>
+<text x="225" y="158" font-size="12" fill="currentColor">flow →</text>
+<text x="52" y="28" font-size="12" fill="currentColor">power</text>
+</svg></div>
+  <div class="formula">Centrifugal: P₂/P₁ ≈ (N₂/N₁)³   ·   Constant torque: P₂/P₁ ≈ N₂/N₁   ·   Positive-displacement compressors: also linear</div>
+  <p class="symbols">At reduced flow, a throttled system still pays full-speed pressure. The valve&#x27;s absorbed pressure × flow is wasted energy.</p>
+</article>
+
+<article class="card" id="p25">
+  <div class="card-top"><span class="num">25</span><span class="chap">Ch 2 · §2.2</span></div>
+  <h3>DC motor laws — back-EMF &amp; torque</h3>
+  <p class="plain">A spinning DC motor generates its own opposing voltage, proportional to flux and speed. The current — and hence the torque — is whatever the leftover voltage pushes through the armature resistance.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<circle cx="90" cy="80" r="42" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<text x="90" y="72" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">V_T supply</text>
+<text x="90" y="92" font-size="11" fill="currentColor" text-anchor="middle">− E_A back-EMF</text>
+<text x="90" y="108" font-size="11" fill="currentColor" text-anchor="middle">over R_A</text>
+<text x="160" y="55" font-size="13" font-weight="800" fill="currentColor">I_A = (V_T − E_A) / R_A</text>
+<text x="160" y="80" font-size="13" font-weight="800" fill="currentColor">T ∝ Φ × I_A</text>
+<text x="160" y="105" font-size="11" fill="currentColor" opacity=".8">At start: E_A = 0 → current max.</text>
+<text x="160" y="125" font-size="11" fill="currentColor" opacity=".8">Two knobs: voltage, or field.</text>
+<text x="160" y="150" font-size="11.5" fill="currentColor" opacity=".8">E_A ∝ NΦ (Eq. 2.1)</text>
+</svg></div>
+  <div class="formula">E_A = pzΦω/(2π) = pNΦz/60,  i.e. E_A ∝ NΦ  (Eq. 2.1)   ·   I_A = (V_T − E_A)/R_A   ·   T ∝ Φ × I_A</div>
+  <p class="symbols">p = poles · z = conductors · Φ = flux per pole. Developed power P = E_A × I_A. Input P = V_T × I_A. Difference = I_A²R_A loss. Two control levers: armature voltage, or field (flux).</p>
+</article>
+
+<article class="card" id="p26">
+  <div class="card-top"><span class="num">26</span><span class="chap">Ch 8 · §8.2</span></div>
+  <h3>The ideal-switch principle — PWM wastes ~nothing</h3>
+  <p class="plain">A power switch dissipates V × I. A switched device is always in a state where one of those is ~zero: fully off (no current) or fully on (almost no voltage drop). So a PWM drive converts power at very high efficiency.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<text x="55" y="30" font-size="12" font-weight="800" fill="currentColor">SWITCH OFF</text>
+<line x1="30" y1="80" x2="70" y2="80" stroke="currentColor" stroke-width="3"/><line x1="95" y1="55" x2="135" y2="80" stroke="currentColor" stroke-width="3"/><line x1="135" y1="80" x2="165" y2="80" stroke="currentColor" stroke-width="3"/>
+<text x="40" y="112" font-size="12" fill="currentColor">I = 0 → V × I ≈ 0</text>
+<text x="195" y="30" font-size="12" font-weight="800" fill="currentColor">SWITCH ON</text>
+<line x1="185" y1="80" x2="300" y2="80" stroke="currentColor" stroke-width="3"/>
+<circle cx="242" cy="80" r="5" fill="#0e7c6b"/>
+<text x="190" y="112" font-size="12" fill="currentColor">V ≈ 0 → V × I ≈ 0</text>
+<text x="160" y="148" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle">Never half-open — why a VSD wastes only ~2–5%.</text>
+</svg></div>
+  <div class="formula">P_loss = V × I ≈ 0 in both switch states (stated in words)</div>
+  <p class="symbols">This is why the VSD itself takes only a few percent in the Principle 9 chain (η_VSD ≈ 0.95–0.98 at load).</p>
+</article>
+<h2 class="group-title" id="group-h"><span>H · Transmission &amp; upkeep</span></h2>
+
+<article class="card" id="p27">
+  <div class="card-top"><span class="num">27</span><span class="chap">Ch 10 · §10.2–10.3, §10.5 · Ch 7 · §7.5</span></div>
+  <h3>Transmission losses are friction losses</h3>
+  <p class="plain">Whatever links motor to load — belt, chain, coupling, gearbox — loses power to friction. A belt drive loses least when its pulleys are large and it is loaded near, not over or under, its capacity.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<g font-size="11" font-weight="700" fill="currentColor">
+<text x="16" y="26">BELT</text><text x="122" y="26">GEARBOX</text><text x="228" y="26">DIRECT COUPLING</text></g>
+<circle cx="35" cy="70" r="16" fill="none" stroke="#0e7c6b" stroke-width="3"/><circle cx="85" cy="70" r="22" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<line x1="35" y1="54" x2="85" y2="48" stroke="#0e7c6b" stroke-width="2"/><line x1="35" y1="86" x2="85" y2="92" stroke="#0e7c6b" stroke-width="2"/>
+<rect x="135" y="48" width="55" height="44" rx="6" fill="none" stroke="#e07a1f" stroke-width="3"/>
+<text x="162" y="76" font-size="16" fill="#e07a1f" text-anchor="middle">⚙</text>
+<line x1="235" y1="70" x2="300" y2="70" stroke="#7a5fd0" stroke-width="5"/>
+<circle cx="267" cy="70" r="9" fill="#7a5fd0"/>
+<g font-size="10.5" fill="currentColor" opacity=".85">
+<text x="16" y="118">slip + stiffness loss</text><text x="16" y="134">bigger pulley = less loss</text>
+<text x="122" y="118">spur/helical 98–99%</text><text x="122" y="134">worm 75:1 ≈ 20%</text>
+<text x="228" y="118">≈ 98–99%</text><text x="228" y="134">least loss of all</text></g>
+</svg></div>
+  <div class="formula">No formula — stated in words.</div>
+  <p class="symbols">Bigger pulley = lower friction loss. Undersized belts slip. Oversized belts are too stiff. Both waste power. Synchronous toothed belts remove slip. Gear loss: ~98–99% for spur/helical, down to ~20% for a worm gear at 75:1 (Table 10.1). Direct couplings sit near 98–99%.</p>
+</article>
+
+<article class="card" id="p28">
+  <div class="card-top"><span class="num">28</span><span class="chap">Ch 9 · §9.1, §9.3 · Ch 3 · §3.5</span></div>
+  <h3>Degradation raises losses — maintenance is loss control</h3>
+  <p class="plain">Dirt, blockage, misalignment, poor lubrication and heat all push losses up — or life down — for the same output. Maintenance is really the work of keeping every η in the chain at its design value.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 324 170" role="img" aria-hidden="true" class="diagram">
+<g font-size="11" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="6" y="55" width="72" height="46" rx="6" fill="#0e7c6b"/><text x="42" y="83" fill="#fff">MOTOR</text>
+<rect x="88" y="55" width="72" height="46" rx="6" fill="#e07a1f"/><text x="124" y="83" fill="#fff">COUPLING</text>
+<rect x="170" y="55" width="72" height="46" rx="6" fill="#7a5fd0"/><text x="206" y="83" fill="#fff">PUMP / FAN</text>
+<rect x="252" y="55" width="66" height="46" rx="6" fill="#33415c"/><text x="285" y="83" fill="#fff">PIPES</text></g>
+<g font-size="15" text-anchor="middle"><text x="42" y="42">🌡</text><text x="124" y="42">⚠</text><text x="206" y="42">🛠</text><text x="285" y="42">🚫</text></g>
+<g font-size="10.5" fill="currentColor" text-anchor="middle">
+<text x="42" y="122">dirt → hotter</text><text x="124" y="122">misaligned shafts</text>
+<text x="206" y="122">worn / over-greased</text><text x="285" y="122">clogged filter</text></g>
+<text x="162" y="150" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle">Every fault pushes one η down — or steepens the curve.</text>
+</svg></div>
+  <div class="formula">No formula — stated through Table 9.1 cause → effect pairs.</div>
+  <p class="symbols">Blocked strainer / dirty filter → pressure up, flow down, energy up (system curve steepens). Misalignment → vibration, wear, lower transmission efficiency. Over-greasing → friction up → bearing failure. Heat → insulation damage → shorter motor life. Voltage beyond ±10% or unbalanced → higher losses. Rewinding can itself cost efficiency: up to ~6% on small motors, ~1.9% at 150 kW (Table 3.4).</p>
+</article>
+<h2 class="group-title" id="group-i"><span>I · Demand — the time dimension</span></h2>
+
+<article class="card" id="p29">
+  <div class="card-top"><span class="num">29</span><span class="chap">Ch 11 · §11.0–11.1</span></div>
+  <h3>Maximum demand — billed for your worst half-hour</h3>
+  <p class="plain">Maximum demand is the highest average power drawn over a fixed interval (normally 30 minutes) in the month. The utility must size its plant and cables for that peak, however brief — so the peak carries its own per-kW charge, on top of the per-kWh energy charge.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<line x1="30" y1="140" x2="305" y2="140" stroke="currentColor" opacity=".5"/>
+<path d="M30 140 L60 110 L90 118 L115 60 L150 45 L180 70 L205 105 L240 118 L270 95 L305 125 L305 140 Z" fill="#0e7c6b" opacity=".3"/>
+<path d="M30 140 L60 110 L90 118 L115 60 L150 45 L180 70 L205 105 L240 118 L270 95 L305 125" fill="none" stroke="#0e7c6b" stroke-width="2.5"/>
+<rect x="108" y="30" width="80" height="112" fill="none" stroke="#c0392b" stroke-width="3"/>
+<text x="148" y="20" font-size="11.5" font-weight="800" fill="#c0392b" text-anchor="middle">WORST 30 MIN</text>
+<text x="160" y="160" font-size="11.5" fill="currentColor" text-anchor="middle">That one window sets the month's demand charge ($ per kW).</text>
+</svg></div>
+  <div class="formula">Demand = energy in the interval ÷ interval length. Example: 300 kWh in 0.5 h = 600 kW average demand.</div>
+  <p class="symbols">Demand management need not reduce energy at all — it reduces the peak, and with it network losses and capacity investment.</p>
+</article>
+
+<article class="card" id="p30">
+  <div class="card-top"><span class="num">30</span><span class="chap">Ch 11 · §11.2</span></div>
+  <h3>Load factor — how flat is your load?</h3>
+  <p class="plain">Load factor is average demand divided by maximum demand. Nearer to 100% means the plant is used more evenly — and there is less headroom to shave the billed peak.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<text x="20" y="22" font-size="11.5" font-weight="800" fill="currentColor">FLAT LOAD — LF ≈ 90%</text>
+<line x1="20" y1="80" x2="150" y2="80" stroke="currentColor" opacity=".4"/>
+<path d="M20 48 L60 44 L100 50 L150 46" fill="none" stroke="#0e7c6b" stroke-width="3"/>
+<line x1="20" y1="52" x2="150" y2="52" stroke="#e07a1f" stroke-dasharray="4 3" stroke-width="2"/>
+<text x="175" y="22" font-size="11.5" font-weight="800" fill="currentColor">SPIKY LOAD — LF ≈ 40%</text>
+<line x1="175" y1="80" x2="308" y2="80" stroke="currentColor" opacity=".4"/>
+<path d="M175 72 L215 70 L240 30 L265 72 L308 68" fill="none" stroke="#c0392b" stroke-width="3"/>
+<line x1="175" y1="62" x2="308" y2="62" stroke="#e07a1f" stroke-dasharray="4 3" stroke-width="2"/>
+<text x="20" y="104" font-size="11.5" fill="currentColor">Same total kWh (same area). Dashed = average.</text>
+<text x="20" y="124" font-size="11.5" fill="currentColor">Low LF = big peak you pay for, plant idle otherwise.</text>
+<text x="20" y="144" font-size="11.5" fill="currentColor">Most buildings 50–70% · offices ~50% · 24 h sites &gt;70%.</text>
+</svg></div>
+  <div class="formula">Load Factor = Average power demand (kW) / Maximum power demand (kW) = monthly kWh / (P_max × 24 × days in month)  (Eq. 11.1)</div>
+  <p class="symbols">Manual benchmarks: most buildings 50–70%. Offices/retail on 10–12 h days ~50%. 24 h hotels and industrial plants above 70%. Well below benchmark = demand-reduction potential.</p>
+</article>
+
+<article class="card" id="p31">
+  <div class="card-top"><span class="num">31</span><span class="chap">Ch 11 · §11.3–11.5</span></div>
+  <h3>The 3 demand strategies</h3>
+  <p class="plain">You can cut the peak three ways: shave load off the peak, shift load out of the peak, or use less energy at all times. Because demand and energy are billed separately, a peak cut can pay even when total energy rises.</p>
+  <div class="diagram-wrap"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" class="diagram">
+<g font-size="11" font-weight="800" fill="currentColor">
+<text x="16" y="22">1 · SHAVE</text><text x="118" y="22">2 · SHIFT</text><text x="220" y="22">3 · USE LESS</text></g>
+<path d="M16 95 L45 95 L60 45 L80 45 L95 95 L108 95" fill="none" stroke="#0e7c6b" stroke-width="2.5"/>
+<line x1="52" y1="45" x2="88" y2="45" stroke="#c0392b" stroke-width="3.5"/>
+<path d="M118 95 L140 50 L160 42 L185 95 L210 95" fill="none" stroke="#e07a1f" stroke-width="2.5"/>
+<path d="M128 95 L146 60 L160 95" fill="none" stroke="#e07a1f" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M220 110 L250 78 L275 84 L312 72" fill="none" stroke="#7a5fd0" stroke-width="2.5"/>
+<path d="M220 88 L250 60 L275 66 L312 54" fill="none" stroke="currentColor" opacity=".3" stroke-width="2"/>
+<g font-size="10.5" fill="currentColor"><text x="16" y="122">clip the peak off</text><text x="118" y="122">move work to off-peak</text><text x="220" y="122">lower the whole curve</text></g>
+<text x="16" y="144" font-size="11" font-weight="700" fill="currentColor">Manual example: $36,000/yr demand saved</text><text x="16" y="160" font-size="11" font-weight="700" fill="currentColor">− $12,500/yr extra energy = $23,500/yr net.</text>
+</svg></div>
+  <div class="formula">Net annual saving = annual demand-charge saving − added annual energy cost. Demand saving = ΔP_max (kW) × demand tariff ($/kW-month) × months.</div>
+  <p class="symbols">Example 11.1: (2500−2200) kW × $10 × 12 = $36,000/yr saved, minus $12,500/yr added energy = $23,500/yr net. Staggering intermittent loads so they never coincide also cuts the combined peak.</p>
+</article>
+<section class="cross-section"><h2 class="section-h">How they link — the cross-connections</h2><p class="section-sub">The chain above is the spine. These are the shortcuts and traps that connect principles across chapters.</p><div class="cross-grid">
+<div class="cross-card">
+  <div class="cross-tags">14 → 23 → 24</div>
+  <h3>The cube law is why the VSD is the star</h3>
+  <p>Affinity laws [14] explain Principle 24: speed control rides the cube law down. Throttling cannot — it leaves the machine at full speed and burns the surplus pressure in a valve. Chapter 12&#x27;s throttled butterfly valves are the case-study villain.</p>
+</div>
+
+<div class="cross-card">
+  <div class="cross-tags">13 + 14</div>
+  <h3>Static head breaks the cube law</h3>
+  <p>With a large static head or a must-hold pressure, the system curve does not pass through zero [13]. The cube law then overstates savings, and speed control saves less. Always check the system curve before quoting a VSD saving.</p>
+</div>
+
+<div class="cross-card">
+  <div class="cross-tags">4 → 24</div>
+  <h3>Load family decides the saving shape</h3>
+  <p>Cube law for centrifugal loads. Linear for constant-torque loads and positive-displacement compressors [4][17][20]. Misclassify the load and every savings estimate after it is wrong — the manual&#x27;s most repeated trap.</p>
+</div>
+
+<div class="cross-card">
+  <div class="cross-tags">5 + 6 + 8 + 29</div>
+  <h3>Power factor links the motor to the bill — twice</h3>
+  <p>A lightly loaded motor draws nearly constant reactive power, so PF falls [5]. Low PF raises current for the same kW. Current squared raises I²R losses [6]. Higher kW peaks raise maximum-demand charges [29]. Capacitor correction [5] and right-sizing the motor [8] attack the same chain at different links.</p>
+</div>
+
+<div class="cross-card">
+  <div class="cross-tags">13 → 11 → 9</div>
+  <h3>The duty point is where theory meets reality</h3>
+  <p>Nameplate efficiency belongs to one point on the machine curve — not to the machine. Oversizing, fouling, a new filter or a closed damper all move the crossing point [13], and with it the flow, the power [11] and the efficiency you actually get.</p>
+</div>
+
+<div class="cross-card">
+  <div class="cross-tags">28 → 13</div>
+  <h3>Maintenance stops the system curve drifting up</h3>
+  <p>Fouling and blockage steepen the system curve [28]. Wear moves the machine off its best point. Maintenance [28] is the discipline of holding both curves where they were designed to be.</p>
+</div>
+
+<div class="cross-card">
+  <div class="cross-tags">18 → 19 → 20</div>
+  <h3>Compressors swap one link in the chain</h3>
+  <p>The chain is identical until the machine. Then useful work is set by m, T₁ and P₂/P₁ inside Eq. 6.4 [19][20] instead of Q × Δp [11]. Every compressor measure is one of the three levers. Intercooling bends the path toward the isothermal minimum [18][19].</p>
+</div>
+
+<div class="cross-card">
+  <div class="cross-tags">3 + 21 + 22 + 9</div>
+  <h3>Lifts run the chain in four quadrants</h3>
+  <p>The counterweight pre-pays half the load&#x27;s potential energy [21], so the motor only handles the imbalance. When the imbalance reverses, power flows backward through the same chain [22] — which is why regenerative drives (Principle 23 hardware in reverse) can return energy to the building, minus the chain&#x27;s losses [9].</p>
+</div>
+
+<div class="cross-card">
+  <div class="cross-tags">29 + 30 + 31 + 10</div>
+  <h3>Demand management changes WHEN the chain runs</h3>
+  <p>Shaving and shifting reshape the input profile the meter sees [31]. Energy management — the efficiency principles [8][9][14] — lowers the profile at every hour. Example 11.1&#x27;s arithmetic is Principle 10&#x27;s savings arithmetic with the demand term added.</p>
+</div>
+
+<div class="cross-card">
+  <div class="cross-tags">12 → 13 → 11 → 9</div>
+  <h3>Chapter 12 uses the whole chain, end to end</h3>
+  <p>The case study (cooling-water pumps, three heat exchangers) has no new law: build system head from static lift + component losses [12][13], get pump power from Q·Δp ÷ η [11], climb back through coupling and motor efficiencies [9] to electrical input — then cut power by 20%+ by removing avoidable pressure losses, not by buying a bigger machine.</p>
+</div>
+</div></section></main>
+
+<section class="summary">
+  <h2>The whole map in one line</h2>
+  <p><strong>P = Tω</strong> turns electricity into shaft work. The <strong>efficiency chain</strong> taxes it at every step. <strong>Q × Δp</strong> — or the PVⁿ work laws for gas — defines what “useful” means. The <strong>system curve and duty point</strong> decide how much of it you actually get. The <strong>affinity laws</strong> price every speed change. And <strong>load factor with maximum demand</strong> decides what the resulting profile costs.</p>
+</section>
+
+<section class="honest">
+  <h3>Checked, not assumed — what is NOT in this manual</h3>
+  <p><strong>Specific speed does not appear anywhere in this manual</strong> (full-text search of all 12 chapters: zero hits). It is a standard pump/fan topic, but it is not one of this manual's principles, so it is not on this page.</p>
+  <p><strong>No belt/gear transmission-ratio formula</strong> (pulley diameters or gear teeth → speed ratio) is stated in Chapters 9–12. The manual covers transmissions through their losses only — that is Principle 27.</p>
+  <p>The manual never writes ρgQH as a numbered formula. It states fluid power in the Q × Δp form (Principle 11), with the head-to-pressure conversion Δp = ρgH used inside worked examples.</p>
+</section>
+
+<footer>
+  <p>All 31 principles from the NEA Reference Manual for Motor Driven Systems (2018), Chapters 1–12, with the manual's own equation numbers. Built as a revision map for the SCEM MDS module.</p>
+</footer>
+
+</div>
+<script>
+  // Smooth-scroll offset fix for the sticky group nav: nothing else needed.
+  // Cards are plain content; no state is stored.
+</script>
+<div style="margin:32px auto;max-width:900px;padding:16px 20px;border-top:2px solid #ddd;font-family:Arial,sans-serif;font-size:15px;line-height:1.7;text-align:center;"><strong>More pages:</strong> <a href="https://ferrisljh93.github.io/ferris-pages/mds-first-principles.html" style="color:#0b5fff;">MDS First Principles</a> · <a href="https://ferrisljh93.github.io/ferris-pages/iso-50001-first-principles.html" style="color:#0b5fff;">ISO 50001 First Principles</a> · <a href="https://ferrisljh93.github.io/ferris-pages/coliwoo-fire-drill-ttx-first-principles.html" style="color:#0b5fff;">Coliwoo Fire Drill & TTX First Principles</a> · <a href="https://ferrisljh93.github.io/ferris-pages/avengers-doomsday-simple-guide.html" style="color:#0b5fff;">Avengers: Doomsday Simple Guide</a> · <a href="https://ferrisljh93.github.io/ferris-pages/wsh-appreciation-snack-order-summary.html" style="color:#0b5fff;">WSH Appreciation Snack</a><br><a href="https://ferrisljh93.github.io/ferris-pages/index.html" style="color:#0b5fff;">All pages (home)</a></div></body>
+</html>

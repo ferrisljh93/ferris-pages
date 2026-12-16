@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Coliwoo Fire Drill &amp; TTX First Principles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface2: #f4f7f9;
+        --ink: #16212b;
+        --muted: #54687a;
+        --line: #c9d4dd;
+        --line-strong: #8fa3b3;
+        --red: #c22e1c;
+        --red-soft: #fbe9e6;
+        --amber: #a86a00;
+        --amber-soft: #fdf3dd;
+        --green: #177245;
+        --green-soft: #e3f2e9;
+        --blue: #1f5fa6;
+        --blue-soft: #e6eff8;
+        --chip: #e2eaf0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e141b;
+          --surface: #18222d;
+          --surface2: #1f2c39;
+          --ink: #e9f0f5;
+          --muted: #a3b5c4;
+          --line: #33465a;
+          --line-strong: #5b7288;
+          --red: #ff7a66;
+          --red-soft: #3d211c;
+          --amber: #f2b84b;
+          --amber-soft: #3a2f16;
+          --green: #4fce8d;
+          --green-soft: #173526;
+          --blue: #6aa9e8;
+          --blue-soft: #1b2f47;
+          --chip: #26374a;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.45;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+      h1, h2, h3 { font-family: "Barlow Condensed", "Barlow", sans-serif; letter-spacing: .01em; margin: 0; }
+      p { margin: 0; }
+
+      /* ---------- header context ---------- */
+      .ctx { padding: 28px 0 8px; }
+      .ctx h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.02; font-weight: 700; text-transform: uppercase; }
+      .ctx h1 .accent { color: var(--red); }
+      .ctx .sub { font-size: 1.12rem; color: var(--muted); margin-top: 10px; max-width: 46ch; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .chip {
+        background: var(--chip); border-radius: 999px; padding: 8px 14px;
+        font-weight: 700; font-size: .98rem; display: inline-flex; align-items: center; gap: 7px;
+      }
+      .chip.hot { background: var(--red); color: #fff; }
+      @media (prefers-color-scheme: dark) { .chip.hot { color: #1a0d0a; } }
+      .scenario {
+        margin-top: 18px; background: var(--surface); border: 2px dashed var(--red);
+        border-radius: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      }
+      .scenario .stamp {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.25rem;
+        color: var(--red); border: 3px solid var(--red); border-radius: 8px; padding: 4px 12px;
+        transform: rotate(-3deg); letter-spacing: .06em; white-space: nowrap;
+      }
+      .scenario .what { font-size: 1.05rem; font-weight: 600; }
+      .scenario .what span { color: var(--muted); font-weight: 500; }
+
+      /* ---------- big link map ---------- */
+      .mapbox {
+        margin-top: 26px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 18px; padding: 22px 18px 18px;
+      }
+      .mapbox h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); text-transform: uppercase; }
+      .mapbox .lede { color: var(--muted); margin-top: 6px; font-size: 1.05rem; max-width: 62ch; }
+      .chain { display: flex; align-items: stretch; gap: 6px; margin-top: 20px; }
+      .node {
+        flex: 1 1 0; background: var(--surface2); border: 2px solid var(--line-strong);
+        border-radius: 12px; padding: 12px 10px; text-align: center; min-width: 0;
+        display: flex; flex-direction: column; justify-content: center; gap: 4px;
+      }
+      .node .n-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.12rem; line-height: 1.1; text-transform: uppercase; }
+      .node .n-sub { font-size: .82rem; color: var(--muted); font-weight: 600; line-height: 1.25; }
+      .node.gate { border-color: var(--amber); background: var(--amber-soft); }
+      .node.ttx { border-color: var(--blue); background: var(--blue-soft); }
+      .node.drill { border-color: var(--red); background: var(--red-soft); }
+      .node.go { border-color: var(--green); background: var(--green-soft); }
+      .node .mini { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+      .node .mini span { font-size: .72rem; font-weight: 700; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 2px 4px; }
+      .arr { align-self: center; font-size: 1.3rem; font-weight: 800; color: var(--muted); flex: 0 0 auto; }
+      .loopback {
+        margin-top: 12px; text-align: center; font-weight: 700; color: var(--green);
+        font-size: .98rem;
+      }
+      .loopback .bar { display: block; height: 10px; border: 2px solid var(--green); border-top: none; border-radius: 0 0 10px 10px; margin: 0 6% 6px; opacity: .65; }
+      .gatenotes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      .gnote { border-radius: 12px; padding: 14px 16px; font-size: 1rem; }
+      .gnote b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.2rem; text-transform: uppercase; margin-bottom: 4px; }
+      .gnote.sep { background: var(--blue-soft); border: 1.5px solid var(--blue); }
+      .gnote.loop { background: var(--green-soft); border: 1.5px solid var(--green); }
+      .breakbar {
+        margin-top: 12px; background: var(--red); color: #fff; border-radius: 12px;
+        padding: 14px 16px; font-size: 1.02rem; font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) { .breakbar { color: #200b06; } }
+      .breakbar b { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-size: 1.2rem; letter-spacing: .03em; }
+      @media (max-width: 760px) {
+        .chain { flex-direction: column; }
+        .arr { transform: rotate(90deg); }
+        .gatenotes { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- still open strip ---------- */
+      .openstrip {
+        margin-top: 18px; background: var(--amber-soft); border: 2px solid var(--amber);
+        border-radius: 14px; padding: 16px 18px;
+      }
+      .openstrip h2 { font-size: 1.5rem; text-transform: uppercase; color: var(--amber); }
+      .openstrip .items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+      @media (max-width: 640px) { .openstrip .items { grid-template-columns: 1fr; } }
+      .openitem { background: var(--surface); border-radius: 10px; padding: 12px 14px; }
+      .openitem .tag {
+        display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .08em;
+        background: var(--amber); color: #fff; border-radius: 5px; padding: 2px 8px; margin-bottom: 6px;
+      }
+      @media (prefers-color-scheme: dark) { .openitem .tag { color: #241a02; } }
+      .openitem b { display: block; font-size: 1.08rem; }
+      .openitem p { color: var(--muted); font-size: .95rem; margin-top: 2px; }
+
+      /* ---------- group nav ---------- */
+      .gnav {
+        position: sticky; top: 0; z-index: 20; margin-top: 22px;
+        background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px;
+      }
+      .gnav a {
+        text-decoration: none; color: var(--ink); background: var(--surface);
+        border: 1.5px solid var(--line-strong); border-radius: 999px;
+        padding: 9px 15px; font-weight: 700; font-size: .95rem; min-height: 40px;
+        display: inline-flex; align-items: center;
+      }
+      .gnav a:active, .gnav a:hover { border-color: var(--red); color: var(--red); }
+
+      /* ---------- groups & cards ---------- */
+      section.group { margin-top: 34px; scroll-margin-top: 76px; }
+      .ghead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+      .ghead .letter {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.3rem;
+        background: var(--ink); color: var(--bg); border-radius: 8px; padding: 2px 12px;
+      }
+      .ghead h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); text-transform: uppercase; }
+      .ghead .g-sub { color: var(--muted); font-weight: 600; width: 100%; margin-top: 2px; }
+      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+      @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .card .top { display: flex; align-items: center; gap: 10px; }
+      .card .num {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.25rem;
+        background: var(--red); color: #fff; border-radius: 9px; min-width: 42px; height: 42px;
+        display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; flex: 0 0 auto;
+      }
+      @media (prefers-color-scheme: dark) { .card .num { color: #200b06; } }
+      .card h3 { font-size: 1.45rem; line-height: 1.05; text-transform: uppercase; }
+      .card .stmt { font-size: 1.13rem; font-weight: 600; line-height: 1.4; }
+      .card .diagram { background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+      .card .diagram svg { display: block; width: 100%; height: auto; }
+      .card .src { margin-top: auto; }
+      .card .src span {
+        display: inline-block; font-size: .8rem; font-weight: 700; color: var(--muted);
+        background: var(--chip); border-radius: 6px; padding: 4px 9px;
+      }
+
+      /* SVG diagram shared styles */
+      svg text { font-family: "Barlow", sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink); }
+      svg .big { font-size: 15px; font-weight: 800; }
+      svg .small { font-size: 10.5px; }
+      svg .mut { fill: var(--muted); }
+      svg .wht { fill: #ffffff; }
+      svg .panel { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+      svg .soft { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+      svg .f-red { fill: var(--red); } svg .f-grn { fill: var(--green); } svg .f-amb { fill: var(--amber); }
+      svg .f-blu { fill: var(--blue); } svg .f-mut { fill: var(--line-strong); }
+      svg .bg-red { fill: var(--red-soft); } svg .bg-grn { fill: var(--green-soft); }
+      svg .bg-amb { fill: var(--amber-soft); } svg .bg-blu { fill: var(--blue-soft); }
+      svg .ln { stroke: var(--line-strong); stroke-width: 2; fill: none; }
+      svg .ln-red { stroke: var(--red); stroke-width: 2.5; fill: none; }
+      svg .ln-grn { stroke: var(--green); stroke-width: 2.5; fill: none; }
+      svg .ln-amb { stroke: var(--amber); stroke-width: 2.5; fill: none; }
+      svg .dash { stroke-dasharray: 5 4; }
+
+      /* ---------- cross links ---------- */
+      .xlinks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+      @media (max-width: 720px) { .xlinks { grid-template-columns: 1fr; } }
+      .xlink { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+      .xlink .pair { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.3rem; text-transform: uppercase; color: var(--blue); }
+      .xlink p { margin-top: 6px; font-size: 1.05rem; }
+      .xlink p b { color: var(--ink); }
+
+      footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: .95rem; }
+      footer p + p { margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ===== Header context ===== -->
+      <div class="ctx">
+        <h1>Fire Drill &amp; TTX<br /><span class="accent">First Principles</span></h1>
+        <p class="sub">The base rules behind the Coliwoo Boon Lay tabletop exercise and fire drill — and how they link into one chain.</p>
+        <div class="chips">
+          <span class="chip">📍 Coliwoo Boon Lay · 31 Boon Lay Drive</span>
+          <span class="chip">📅 Monday 21 December 2026</span>
+          <span class="chip">🕑 TTX — 2:00 PM</span>
+          <span class="chip">🕝 Fire drill — about 2:30 PM</span>
+          <span class="chip hot">Drill starts only after a separate final GO</span>
+        </div>
+        <div class="scenario">
+          <span class="stamp">Simulation only</span>
+          <p class="what">The scenario: a cooking-oil fire in the Social Kitchen, Level 1, Block H2. <span>Simulated time: Saturday, 7:40 PM. Nothing in the scenario is real.</span></p>
+        </div>
+      </div>
+
+      <!-- ===== The Big Link Map ===== -->
+      <div class="mapbox" id="map">
+        <h2>🔗 The Big Link Map</h2>
+        <p class="lede">The whole exercise is one chain. Each step must pass on its own before the next one can start.</p>
+        <div class="chain">
+          <div class="node">
+            <span class="n-title">1 · Plan &amp; Prepare</span>
+            <span class="n-sub">Roles filled, vendors booked, notices sent, forms printed</span>
+          </div>
+          <span class="arr">➜</span>
+          <div class="node gate">
+            <span class="n-title">2 · Readiness Gate</span>
+            <span class="n-sub">9 checks — all confirmed, or NO-GO</span>
+          </div>
+          <span class="arr">➜</span>
+          <div class="node ttx">
+            <span class="n-title">3 · TTX</span>
+            <span class="n-sub">Tests the <b>decisions</b> — talk at the table, nobody moves</span>
+          </div>
+          <span class="arr">➜</span>
+          <div class="node go">
+            <span class="n-title">4 · Final GO</span>
+            <span class="n-sub">A separate sign-off, given just before the alarm</span>
+          </div>
+          <span class="arr">➜</span>
+          <div class="node drill">
+            <span class="n-title">5 · Fire Drill</span>
+            <span class="n-sub">Tests the <b>movement</b> — real evacuation</span>
+          </div>
+          <span class="arr">➜</span>
+          <div class="node">
+            <span class="n-title">6 · Stand-Down</span>
+            <span class="n-sub">Five gates, in order, none skipped</span>
+            <span class="mini">
+              <span>01 Accountability</span>
+              <span>02 Completion decision</span>
+              <span>03 Systems restored</span>
+              <span>04 Monitoring handback</span>
+              <span>05 Re-entry authorised</span>
+            </span>
+          </div>
+          <span class="arr">➜</span>
+          <div class="node">
+            <span class="n-title">7 · Debrief &amp; Fix</span>
+            <span class="n-sub">Every finding leaves with a fix, an owner and a date</span>
+          </div>
+        </div>
+        <p class="loopback"><span class="bar"></span>↩ The fixes go back into the plan — so the next exercise starts from a better plan.</p>
+        <div class="gatenotes">
+          <div class="gnote sep">
+            <b>Two gates, not one</b>
+            The TTX and the drill are gated separately. Passing the readiness checks does not start the drill, and a good TTX never authorises the drill. The drill needs its own final GO, given just before the alarm and recorded on its own.
+          </div>
+          <div class="gnote loop">
+            <b>Findings feed the gate</b>
+            The TTX produces findings, not a pass mark. Any finding that affects drill safety must be fixed before the drill starts — the TTX feeds the gate, it does not replace it.
+          </div>
+        </div>
+        <div class="breakbar">
+          <b>⚠ The chain can break at any point.</b>
+          An ABORT stops the exercise where it stands. A <b>real emergency</b> cuts the chain completely — the exercise ends, everyone follows the actual Emergency Response Plan and calls <b>995</b>. A stopped exercise never just resumes: a new session needs separate authorisation.
+        </div>
+      </div>
+
+      <!-- ===== Still open ===== -->
+      <div class="openstrip">
+        <h2>🟠 Still Open — Not Yet Confirmed</h2>
+        <div class="items">
+          <div class="openitem">
+            <span class="tag">OPEN ITEM</span>
+            <b>Assembly area</b>
+            <p>Not confirmed for 21 Dec. The plan's own annexes do not agree on it. It stays an open item until it is confirmed — it is not a fact yet.</p>
+          </div>
+          <div class="openitem">
+            <span class="tag">OPEN ITEM</span>
+            <b>Alarm monitoring (DECAM) provider</b>
+            <p>Not confirmed. The plan names one provider; the FCC equipment label shows another. The verified provider and contact must be recorded on the day, before the alarm is activated.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Group nav ===== -->
+      <nav class="gnav" aria-label="Principle groups">
+        <a href="#map">🔗 Link Map</a>
+        <a href="#gA">A · Why we run it</a>
+        <a href="#gB">B · How a TTX works</a>
+        <a href="#gC">C · How the drill works</a>
+        <a href="#gD">D · Exercise safety</a>
+        <a href="#gE">E · Control &amp; roles</a>
+        <a href="#gF">F · Readiness gate</a>
+        <a href="#gG">G · Stand-down gates</a>
+        <a href="#gH">H · Learning loop</a>
+        <a href="#xlinks">Cross-links</a>
+      </nav>
+
+      <!-- ===== A · Why we run it ===== -->
+      <section class="group" id="gA">
+        <div class="ghead">
+          <span class="letter">A</span>
+          <h2>Why We Run It</h2>
+          <p class="g-sub">The point of the whole exercise, before any detail.</p>
+        </div>
+        <div class="cards">
+
+          <article class="card">
+            <div class="top"><span class="num">1</span><h3>Life Safety First</h3></div>
+            <p class="stmt">The plan exists to save lives and protect property — one clear plan that everyone follows.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 128" role="img" aria-label="Priority order: people out safely first, then property, then everything else">
+                <rect x="10" y="10" width="300" height="34" rx="8" class="f-grn"/>
+                <text x="24" y="33" class="big wht">1 · PEOPLE OUT SAFELY</text>
+                <rect x="10" y="52" width="230" height="30" rx="8" class="f-blu"/>
+                <text x="24" y="72" class="wht">2 · PROPERTY PROTECTED</text>
+                <rect x="10" y="90" width="160" height="26" rx="8" class="f-mut"/>
+                <text x="24" y="108" class="small wht">3 · EVERYTHING ELSE</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — Why we do this / Objectives</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">2</span><h3>Accountability for Every Person</h3></div>
+            <p class="stmt">Nobody is assumed safe. Every person is counted by name and unit — anyone unresolved is written down and escalated, never marked complete.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 138" role="img" aria-label="Roll-call board: names flip to accounted; one unresolved name glows red and escalates">
+                <rect x="10" y="8" width="200" height="122" rx="8" class="panel"/>
+                <text x="22" y="28" class="big">ROLL CALL</text>
+                <text x="22" y="50">Unit 03-01</text><text x="168" y="50" class="f-grn" font-weight="800">✓ accounted</text>
+                <text x="22" y="72">Unit 03-02</text><text x="168" y="72" class="f-grn" font-weight="800">✓ accounted</text>
+                <text x="22" y="94">Unit 03-03</text><text x="168" y="94" class="f-grn" font-weight="800">✓ accounted</text>
+                <rect x="16" y="102" width="188" height="22" rx="5" class="bg-red"/>
+                <text x="22" y="117">Unit 03-04</text><text x="130" y="117" style="fill:var(--red)" font-weight="800">✗ unresolved</text>
+                <path d="M232 110 L232 44" class="ln-red"/>
+                <path d="M224 54 L232 40 L240 54" class="ln-red"/>
+                <rect x="222" y="8" width="90" height="30" rx="7" class="f-red"/>
+                <text x="267" y="28" text-anchor="middle" class="wht" font-weight="800">ESCALATE</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide §4 &amp; §6 · Form 5 — floor roll-call sheet</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">3</span><h3>Test the Plan Before a Real Fire Does</h3></div>
+            <p class="stmt">The exercise finds the gaps in the plan while a mistake costs nothing. A gap found today is a finding, not a fault.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 132" role="img" aria-label="Magnifying glass over the plan document, showing cracks found cheaply in an exercise">
+                <rect x="30" y="14" width="150" height="104" rx="6" class="panel"/>
+                <text x="44" y="38" class="big">THE PLAN</text>
+                <path d="M44 58 L96 58 M44 74 L120 74 M44 90 L84 90" class="ln"/>
+                <path d="M118 46 L132 62 L124 76 L140 92" class="ln-red dash"/>
+                <circle cx="205" cy="62" r="40" fill="none" style="stroke:var(--blue)" stroke-width="5"/>
+                <path d="M236 92 L282 122" style="stroke:var(--blue)" stroke-width="9" stroke-linecap="round"/>
+                <text x="160" y="24" class="small" style="fill:var(--green)">found in exercise = cheap</text>
+                <text x="196" y="126" class="small" style="fill:var(--red)">found in real fire = costly</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — Objectives · Pocket Guide §2</span></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== B · How a TTX works ===== -->
+      <section class="group" id="gB">
+        <div class="ghead">
+          <span class="letter">B</span>
+          <h2>How a TTX Works</h2>
+          <p class="g-sub">The tabletop tests decisions — talked through, nobody moves.</p>
+        </div>
+        <div class="cards">
+
+          <article class="card">
+            <div class="top"><span class="num">4</span><h3>One Scenario, Fully Simulated</h3></div>
+            <p class="stmt">The whole TTX turns on one fixed story: a cooking-oil fire in the Social Kitchen, Level 1, Block H2 — at a pretend Saturday, 7:40 PM.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 140" role="img" aria-label="Story card: kitchen oil pan on fire, clock at Saturday 7:40 PM, stamped simulation only">
+                <rect x="10" y="10" width="300" height="120" rx="10" class="panel"/>
+                <rect x="30" y="62" width="86" height="14" rx="4" class="f-mut"/>
+                <path d="M44 62 q10 -22 18 -6 q6 -14 14 -4 q10 -10 12 10" class="f-red"/>
+                <text x="30" y="98">Social Kitchen · L1 · Block H2</text>
+                <text x="30" y="116" class="small mut">Cooking-oil fire</text>
+                <circle cx="238" cy="52" r="28" class="soft"/>
+                <path d="M238 52 L238 36 M238 52 L252 58" class="ln"/>
+                <text x="238" y="102" text-anchor="middle">Sat · 7:40 PM</text>
+                <text x="238" y="118" text-anchor="middle" class="small" style="fill:var(--red)" font-weight="800">SIMULATION ONLY</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — scenario · Pocket Guide header &amp; §2</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">5</span><h3>Talk, Don't Move</h3></div>
+            <p class="stmt">A tabletop is talk only. Nobody moves, no real alarm is set off, no equipment is used, and no emergency calls are made for the pretend incident.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 132" role="img" aria-label="People seated at a table talking; a real alarm button and a phone are crossed out">
+                <ellipse cx="130" cy="72" rx="86" ry="34" class="soft"/>
+                <circle cx="72" cy="48" r="11" class="f-blu"/><circle cx="188" cy="48" r="11" class="f-grn"/>
+                <circle cx="72" cy="98" r="11" class="f-amb"/><circle cx="188" cy="98" r="11" class="f-red"/>
+                <path d="M96 40 q14 -14 28 -4" class="ln dash"/>
+                <path d="M136 100 q14 12 28 2" class="ln dash"/>
+                <rect x="248" y="22" width="52" height="40" rx="8" class="panel"/>
+                <text x="274" y="48" text-anchor="middle" class="big">🔔</text>
+                <path d="M250 24 L298 60" class="ln-red"/>
+                <rect x="248" y="76" width="52" height="40" rx="8" class="panel"/>
+                <text x="274" y="102" text-anchor="middle" class="big">📞</text>
+                <path d="M250 78 L298 114" class="ln-red"/>
+                <text x="130" y="126" text-anchor="middle" class="small mut">not for the pretend fire</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — Tabletop rule · Pocket Guide §2</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">6</span><h3>Speak in Your Role, Decide Out Loud</h3></div>
+            <p class="stmt">Each person answers as their role. Every decision is said out loud, with an owner and a time — silence counts as no action.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 140" role="img" aria-label="Four role badges around a table; each decision is captured with owner and time">
+                <ellipse cx="110" cy="70" rx="72" ry="42" class="soft"/>
+                <rect x="52" y="18" width="52" height="24" rx="7" class="f-blu"/><text x="78" y="35" text-anchor="middle" class="wht small" font-weight="800">SMC</text>
+                <rect x="140" y="18" width="52" height="24" rx="7" class="f-grn"/><text x="166" y="35" text-anchor="middle" class="wht small" font-weight="800">SIC</text>
+                <rect x="52" y="98" width="52" height="24" rx="7" class="f-red"/><text x="78" y="115" text-anchor="middle" class="wht small" font-weight="800">CERT</text>
+                <rect x="140" y="98" width="58" height="24" rx="7" class="f-amb"/><text x="169" y="115" text-anchor="middle" class="wht small" font-weight="800">WARDEN</text>
+                <rect x="222" y="34" width="90" height="74" rx="8" class="panel"/>
+                <text x="267" y="56" text-anchor="middle" font-weight="800">DECISION</text>
+                <text x="267" y="76" text-anchor="middle" class="small mut">owner: ______</text>
+                <text x="267" y="94" text-anchor="middle" class="small mut">time: ______</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — Points to note · Pocket Guide §2</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">7</span><h3>Judged Against the Plan, With Evidence</h3></div>
+            <p class="stmt">Each phase is rated Green, Amber or Red against the plan — and every rating needs written evidence. Green: worked as planned. Amber: worked, with gaps. Red: did not happen, or the wrong role acted.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 128" role="img" aria-label="Traffic light with green, amber and red, beside a checklist of evidence lines">
+                <rect x="24" y="10" width="52" height="108" rx="12" class="panel"/>
+                <circle cx="50" cy="32" r="13" class="f-red"/>
+                <circle cx="50" cy="64" r="13" class="f-amb"/>
+                <circle cx="50" cy="96" r="13" class="f-grn"/>
+                <text x="96" y="37">did not happen / wrong role</text>
+                <text x="96" y="69">worked — with gaps</text>
+                <text x="96" y="101">worked as per the plan</text>
+                <path d="M96 112 L270 112" class="ln dash"/>
+                <text x="96" y="126" class="small mut">every rating needs evidence</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — Evaluation · Pocket Guide §2</span></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== C · How the drill works ===== -->
+      <section class="group" id="gC">
+        <div class="ghead">
+          <span class="letter">C</span>
+          <h2>How the Drill Works</h2>
+          <p class="g-sub">The drill tests movement — the real evacuation, step by step.</p>
+        </div>
+        <div class="cards">
+
+          <article class="card">
+            <div class="top"><span class="num">8</span><h3>Two-Stage Alarm</h3></div>
+            <p class="stmt">Stage one: the alarm sounds and CERT checks it out. Stage two: full evacuation — only when the SMC says so.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 140" role="img" aria-label="Two-step staircase: stage one CERT investigates, a gate marked SMC authorises, stage two evacuate">
+                <rect x="10" y="78" width="118" height="52" rx="8" class="bg-blu"/>
+                <text x="69" y="100" text-anchor="middle" font-weight="800">STAGE 1 · ALARM</text>
+                <text x="69" y="118" text-anchor="middle" class="small">CERT investigates</text>
+                <rect x="192" y="14" width="118" height="52" rx="8" class="bg-red"/>
+                <text x="251" y="36" text-anchor="middle" font-weight="800">STAGE 2 · EVACUATE</text>
+                <text x="251" y="54" text-anchor="middle" class="small">everyone out</text>
+                <path d="M128 92 L192 52" class="ln"/>
+                <rect x="114" y="56" width="92" height="28" rx="8" class="f-amb"/>
+                <text x="160" y="74" text-anchor="middle" style="font-size:10.5px;fill:#fff" font-weight="800">SMC SAYS SO</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide — Key arrangements · Runbook Readiness, Check 2</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">9</span><h3>Say It Exactly</h3></div>
+            <p class="stmt">The evacuation announcement uses the exact words from the plan — word for word, never made up on the spot. The SIC makes it, on the SMC's approval.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 128" role="img" aria-label="Speech bubble with a quotation mark and a lock: these words, in this order">
+                <path d="M30 16 h220 a14 14 0 0 1 14 14 v52 a14 14 0 0 1 -14 14 h-150 l-34 24 v-24 h-36 a14 14 0 0 1 -14 -14 v-52 a14 14 0 0 1 14 -14z" class="panel"/>
+                <text x="52" y="66" style="font-size:44px" font-weight="800">“ ”</text>
+                <text x="118" y="52">the exact words</text>
+                <text x="118" y="72">from the plan…</text>
+                <circle cx="238" cy="98" r="13" class="f-amb"/>
+                <rect x="231" y="96" width="14" height="12" rx="2" class="f-amb"/>
+                <text x="160" y="122" text-anchor="middle" class="small mut">locked — never improvised</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide §4 · TTX Briefing — The announcement</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">10</span><h3>Stairs, Never Lifts</h3></div>
+            <p class="stmt">People leave by the nearest safe exit staircase — never the lift. Wardens check their areas only where it is safe, and pull back at once if it turns unsafe.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 132" role="img" aria-label="Staircase with a green tick; lift with a red cross">
+                <path d="M20 108 h34 v-18 h34 v-18 h34 v-18 h34" class="ln" stroke-width="4"/>
+                <circle cx="88" cy="34" r="17" class="f-grn"/>
+                <path d="M79 34 l7 7 l13 -14" stroke="#fff" stroke-width="4" fill="none"/>
+                <text x="88" y="128" text-anchor="middle" font-weight="800">STAIRS ✓</text>
+                <rect x="216" y="22" width="64" height="84" rx="6" class="panel"/>
+                <path d="M248 30 v68 M224 56 h16 M256 56 h16" class="ln"/>
+                <path d="M222 28 L274 100 M274 28 L222 100" class="ln-red" stroke-width="4"/>
+                <text x="248" y="128" text-anchor="middle" font-weight="800" style="fill:var(--red)">LIFT ✗</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — Evacuation &amp; Warden role card · Pocket Guide — Key arrangements</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">11</span><h3>Silence Is Not "Clear"</h3></div>
+            <p class="stmt">A block is only clear when its warden reports it. Every block reports both areas checked AND areas not checked — an unchecked area is not a cleared area.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 128" role="img" aria-label="Row of block tiles: reported blocks turn green; one silent block stays grey with a question mark">
+                <rect x="12" y="30" width="66" height="60" rx="9" class="f-grn"/><text x="45" y="58" text-anchor="middle" class="wht" font-weight="800">BLOCK</text><text x="45" y="78" text-anchor="middle" class="wht small">reported ✓</text>
+                <rect x="90" y="30" width="66" height="60" rx="9" class="f-grn"/><text x="123" y="58" text-anchor="middle" class="wht" font-weight="800">BLOCK</text><text x="123" y="78" text-anchor="middle" class="wht small">reported ✓</text>
+                <rect x="168" y="30" width="66" height="60" rx="9" class="f-grn"/><text x="201" y="58" text-anchor="middle" class="wht" font-weight="800">BLOCK</text><text x="201" y="78" text-anchor="middle" class="wht small">reported ✓</text>
+                <rect x="246" y="30" width="66" height="60" rx="9" class="soft"/><text x="279" y="58" text-anchor="middle" font-weight="800">BLOCK</text><text x="279" y="80" text-anchor="middle" class="big" style="fill:var(--amber)">?</text>
+                <text x="160" y="114" text-anchor="middle" class="mut">no report = not clear</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide §4 · TTX Briefing — Fire Warden role card</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">12</span><h3>Report in a Fixed Shape</h3></div>
+            <p class="stmt">CERT reports back to the FCC in five parts, every time, in this order.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 150" role="img" aria-label="Five-part report card sent from the scene to the FCC">
+                <rect x="10" y="8" width="220" height="134" rx="9" class="panel"/>
+                <text x="22" y="30"><tspan font-weight="800">1</tspan> · Situation</text>
+                <text x="22" y="54"><tspan font-weight="800">2</tspan> · Exact location</text>
+                <text x="22" y="78"><tspan font-weight="800">3</tspan> · Fire type</text>
+                <text x="22" y="102"><tspan font-weight="800">4</tspan> · Firefighting status</text>
+                <text x="22" y="126"><tspan font-weight="800">5</tspan> · Casualties</text>
+                <path d="M238 52 q10 8 0 16 M246 44 q18 16 0 32 M254 36 q26 24 0 48" class="ln-grn"/>
+                <rect x="272" y="48" width="42" height="52" rx="7" class="f-blu"/>
+                <text x="293" y="80" text-anchor="middle" class="wht" font-weight="800">FCC</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide §4</span></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== D · Safety of the exercise itself ===== -->
+      <section class="group" id="gD">
+        <div class="ghead">
+          <span class="letter">D</span>
+          <h2>Safety of the Exercise Itself</h2>
+          <p class="g-sub">The exercise must never create the emergency it is practising for.</p>
+        </div>
+        <div class="cards">
+
+          <article class="card">
+            <div class="top"><span class="num">13</span><h3>First Response Has Hard Limits</h3></div>
+            <p class="stmt">Fight a fire only if you are trained, it is small, you have the right equipment, and your exit is behind you. Never put water on burning cooking oil. If it cannot be controlled safely: pull back, close the door only if safe, and report.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 150" role="img" aria-label="Decision diamond: trained, small, right equipment, exit clear — any no leads to withdraw">
+                <path d="M110 12 L196 62 L110 112 L24 62 Z" class="bg-amb" style="stroke:var(--amber)" stroke-width="2"/>
+                <text x="110" y="48" text-anchor="middle" class="small" font-weight="800">Trained?</text>
+                <text x="110" y="64" text-anchor="middle" class="small" font-weight="800">Small fire?</text>
+                <text x="110" y="80" text-anchor="middle" class="small" font-weight="800">Right gear? Exit clear?</text>
+                <path d="M196 62 L252 62" class="ln-grn"/>
+                <text x="224" y="52" text-anchor="middle" class="small" style="fill:var(--green)" font-weight="800">ALL YES</text>
+                <rect x="252" y="44" width="60" height="36" rx="8" class="f-grn"/>
+                <text x="282" y="67" text-anchor="middle" class="wht" font-weight="800">FIGHT</text>
+                <path d="M110 112 L110 134 L252 134" class="ln-red"/>
+                <text x="150" y="128" class="small" style="fill:var(--red)" font-weight="800">ANY “NO” →</text>
+                <rect x="252" y="118" width="66" height="30" rx="8" class="f-red"/>
+                <text x="285" y="138" text-anchor="middle" class="wht small" font-weight="800">WITHDRAW</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — CERT role card · Pocket Guide §2</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">14</span><h3>ABORT Means Stop — Safety Still First</h3></div>
+            <p class="stmt">On ABORT, everyone stops and holds position — but only where it is safe. If there is real danger, move to safety and follow the real emergency procedure.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 132" role="img" aria-label="Stop sign over the exercise timeline, with a side arrow: real danger means the real procedure">
+                <path d="M30 96 L250 96" class="ln"/>
+                <circle cx="60" cy="96" r="5" class="f-mut"/><circle cx="140" cy="96" r="5" class="f-mut"/><circle cx="220" cy="96" r="5" class="f-mut"/>
+                <path d="M118 14 L162 14 L176 28 L176 62 L162 76 L118 76 L104 62 L104 28 Z" class="f-red"/>
+                <text x="140" y="52" text-anchor="middle" class="wht" font-weight="800">ABORT</text>
+                <text x="140" y="120" text-anchor="middle" class="small mut">stop · hold position</text>
+                <path d="M196 40 L262 40" class="ln-red"/>
+                <path d="M252 32 L266 40 L252 48" class="ln-red"/>
+                <text x="262" y="26" text-anchor="middle" class="small" style="fill:var(--red)" font-weight="800">REAL DANGER?</text>
+                <text x="262" y="62" text-anchor="middle" class="small">move to safety —</text>
+                <text x="262" y="76" text-anchor="middle" class="small">real procedure</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Runbook Readiness, Check 8 · Pocket Guide §3 &amp; §5</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">15</span><h3>A Real Emergency Overrides Everything</h3></div>
+            <p class="stmt">If a real emergency happens at any point, the exercise stops at once. Everyone switches to the actual plan and calls 995. A stopped exercise never just resumes — a new session must be authorised.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 138" role="img" aria-label="A red real-emergency bar cuts through the exercise line and diverts everyone to the actual emergency plan">
+                <path d="M14 44 L306 44" class="ln dash"/>
+                <text x="14" y="30" class="small mut">THE EXERCISE</text>
+                <rect x="138" y="16" width="16" height="104" class="f-red"/>
+                <text x="146" y="134" text-anchor="middle" class="small" style="fill:var(--red)" font-weight="800">REAL EMERGENCY</text>
+                <path d="M60 44 C 110 44, 120 92, 180 92 L196 92" class="ln-red"/>
+                <rect x="196" y="68" width="114" height="48" rx="8" class="bg-red"/>
+                <text x="253" y="88" text-anchor="middle" font-weight="800">ACTUAL PLAN</text>
+                <text x="253" y="106" text-anchor="middle" font-weight="800">CALL 995</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide §5 · TTX Briefing — Points to note</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">16</span><h3>If a System Fails, Hold — Never Improvise</h3></div>
+            <p class="stmt">If the alarm does not sound, or the announcement system fails, the exercise holds or aborts. Only the backup arrangement agreed and checked beforehand may be used — and the failure is recorded as a critical finding.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 140" role="img" aria-label="Paused belt with a HOLD sign; only the pre-agreed fallback path is open; a second improvised switch is crossed out">
+                <rect x="14" y="30" width="150" height="40" rx="9" class="panel"/>
+                <text x="89" y="56" text-anchor="middle" font-weight="800">⏸ HOLD</text>
+                <path d="M30 96 L150 96" class="ln-grn"/>
+                <path d="M140 88 L156 96 L140 104" class="ln-grn"/>
+                <text x="30" y="86" class="small" style="fill:var(--green)" font-weight="800">pre-agreed fallback only</text>
+                <rect x="206" y="30" width="66" height="52" rx="8" class="panel"/>
+                <circle cx="239" cy="50" r="9" class="f-mut"/>
+                <path d="M239 59 v14" class="ln"/>
+                <path d="M212 34 L266 78" class="ln-red" stroke-width="4"/>
+                <text x="239" y="104" text-anchor="middle" class="small" style="fill:var(--red)" font-weight="800">no improvised</text>
+                <text x="239" y="118" text-anchor="middle" class="small" style="fill:var(--red)" font-weight="800">second try</text>
+                <text x="160" y="130" text-anchor="middle" class="small mut">the failure is recorded as a critical finding</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide §5</span></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== E · Control & roles ===== -->
+      <section class="group" id="gE">
+        <div class="ghead">
+          <span class="letter">E</span>
+          <h2>Control &amp; Roles</h2>
+          <p class="g-sub">Who decides, who acts, who reports — with no overlap.</p>
+        </div>
+        <div class="cards">
+
+          <article class="card">
+            <div class="top"><span class="num">17</span><h3>One Person, One Job</h3></div>
+            <p class="stmt">Nobody holds two roles. The FSM runs the exercise — facilitates, coordinates, observes, advises — and is not a responder.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 140" role="img" aria-label="Four separate chairs for SMC, SIC, CERT and Warden; the FSM stands beside the table with a clipboard">
+                <rect x="8" y="52" width="56" height="40" rx="8" class="f-blu"/><text x="36" y="77" text-anchor="middle" class="wht" font-weight="800">SMC</text>
+                <rect x="72" y="52" width="56" height="40" rx="8" class="f-grn"/><text x="100" y="77" text-anchor="middle" class="wht" font-weight="800">SIC</text>
+                <rect x="136" y="52" width="56" height="40" rx="8" class="f-red"/><text x="164" y="77" text-anchor="middle" class="wht" font-weight="800">CERT</text>
+                <rect x="200" y="52" width="62" height="40" rx="8" class="f-amb"/><text x="231" y="77" text-anchor="middle" class="wht small" font-weight="800">WARDEN</text>
+                <text x="135" y="116" text-anchor="middle" class="small mut">four chairs · four people · no doubling</text>
+                <circle cx="294" cy="34" r="10" class="f-mut"/>
+                <rect x="284" y="46" width="20" height="34" rx="5" class="f-mut"/>
+                <rect x="276" y="52" width="14" height="20" rx="2" class="panel"/>
+                <text x="294" y="98" text-anchor="middle" class="small" font-weight="800">FSM</text>
+                <text x="294" y="112" text-anchor="middle" class="small mut">clipboard,</text>
+                <text x="294" y="125" text-anchor="middle" class="small mut">not a hose</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — Team slide</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">18</span><h3>A Clear Command Chain</h3></div>
+            <p class="stmt">The SMC owns the big decisions — evacuation, stand-down, re-entry. The SIC runs the incident from the FCC and directs CERT and the wardens. CERT is first at the scene. Wardens guide people out and account for them.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 150" role="img" aria-label="Pyramid: SMC at top, SIC below, CERT and Wardens at the base; direction flows down, reports flow up">
+                <rect x="118" y="8" width="84" height="30" rx="8" class="f-blu"/><text x="160" y="28" text-anchor="middle" class="wht" font-weight="800">SMC</text>
+                <text x="160" y="52" text-anchor="middle" class="small mut">big decisions</text>
+                <rect x="118" y="58" width="84" height="30" rx="8" class="f-grn"/><text x="160" y="78" text-anchor="middle" class="wht" font-weight="800">SIC · FCC</text>
+                <rect x="34" y="106" width="104" height="30" rx="8" class="f-red"/><text x="86" y="126" text-anchor="middle" class="wht" font-weight="800">CERT</text>
+                <rect x="182" y="106" width="104" height="30" rx="8" class="f-amb"/><text x="234" y="126" text-anchor="middle" class="wht" font-weight="800">WARDENS</text>
+                <path d="M104 24 L60 100" class="ln"/><path d="M216 24 L260 100" class="ln"/>
+                <text x="18" y="70" class="small" style="fill:var(--blue)" font-weight="800">orders ↓</text>
+                <text x="262" y="70" class="small" style="fill:var(--green)" font-weight="800">↑ reports</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — Team slide &amp; the four role cards</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">19</span><h3>Both Vendors on Site, in Person</h3></div>
+            <p class="stmt">The fire protection vendor and the lift vendor must both be physically at the FCC for the drill. If either is missing, it is a NO-GO — you do not "skip that part".</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 132" role="img" aria-label="Two vendor badges at the FCC desk; an empty chair stamped NO-GO">
+                <rect x="14" y="44" width="180" height="18" rx="5" class="f-mut"/>
+                <text x="104" y="34" text-anchor="middle" font-weight="800">FCC DESK</text>
+                <rect x="22" y="66" width="82" height="42" rx="8" class="bg-grn" style="stroke:var(--green)" stroke-width="1.5"/>
+                <text x="63" y="85" text-anchor="middle" class="small" font-weight="800">FIRE VENDOR</text>
+                <text x="63" y="100" text-anchor="middle" class="small" style="fill:var(--green)" font-weight="800">✓ on site</text>
+                <rect x="112" y="66" width="82" height="42" rx="8" class="bg-grn" style="stroke:var(--green)" stroke-width="1.5"/>
+                <text x="153" y="85" text-anchor="middle" class="small" font-weight="800">LIFT VENDOR</text>
+                <text x="153" y="100" text-anchor="middle" class="small" style="fill:var(--green)" font-weight="800">✓ on site</text>
+                <rect x="228" y="52" width="56" height="48" rx="8" class="soft"/>
+                <text x="256" y="72" text-anchor="middle" class="small mut">empty</text>
+                <text x="256" y="88" text-anchor="middle" class="small mut">chair</text>
+                <rect x="216" y="104" width="80" height="24" rx="6" class="f-red" transform="rotate(-4 256 116)"/>
+                <text x="256" y="120" text-anchor="middle" class="wht" font-weight="800" transform="rotate(-4 256 116)">= NO-GO</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide §1 &amp; §3 — readiness checks 4 and 5</span></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== F · Ready or not — the readiness gate ===== -->
+      <section class="group" id="gF">
+        <div class="ghead">
+          <span class="letter">F</span>
+          <h2>Ready or Not — the Readiness Gate</h2>
+          <p class="g-sub">Before anything runs, the day itself must be proven safe to run.</p>
+        </div>
+        <div class="cards">
+
+          <article class="card">
+            <div class="top"><span class="num">20</span><h3>Nine Checks, All Confirmed, or NO-GO</h3></div>
+            <p class="stmt">One master checklist of nine checks decides readiness. If any check fails, is not verified, or later changes — the gate is NO-GO. A changed check is revoked and must be re-confirmed.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 150" role="img" aria-label="Gate with nine bolts; eight are green and one is red, so the gate stays shut">
+                <rect x="60" y="14" width="200" height="104" rx="8" class="panel"/>
+                <path d="M160 14 v104 M60 66 h200" class="ln"/>
+                <circle cx="95" cy="40" r="10" class="f-grn"/><circle cx="160" cy="40" r="10" class="f-grn"/><circle cx="225" cy="40" r="10" class="f-grn"/>
+                <circle cx="95" cy="66" r="10" class="f-grn"/><circle cx="160" cy="66" r="10" class="f-red"/><circle cx="225" cy="66" r="10" class="f-grn"/>
+                <circle cx="95" cy="92" r="10" class="f-grn"/><circle cx="160" cy="92" r="10" class="f-grn"/><circle cx="225" cy="92" r="10" class="f-grn"/>
+                <text x="160" y="140" text-anchor="middle" font-weight="800">9 bolts — one red bolt keeps the gate SHUT</text>
+              </svg>
+            </div>
+            <p class="stmt" style="font-size:.98rem;font-weight:500;color:var(--muted)">The nine: monitoring &amp; notification · management authorisation · activation method · fire protection vendor · lift vendor · people &amp; posts · site conditions · exercise safety · assembly area.</p>
+            <p class="src"><span>Source: Runbook Readiness §1 · Pocket Guide §3</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">21</span><h3>Unverified Means Blocked</h3></div>
+            <p class="stmt">Three checks are still waiting on proof, and each one blocks the GO on its own: the SMC's second-stage evacuation authority, fire curtains deploying on detector activation, and lifts homing to Level 1.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 140" role="img" aria-label="Three padlocks chained across the gate, one for each unverified item">
+                <rect x="20" y="20" width="280" height="14" rx="7" class="f-mut"/>
+                <rect x="20" y="106" width="280" height="14" rx="7" class="f-mut"/>
+                <g>
+                  <rect x="42" y="48" width="52" height="44" rx="8" class="f-amb"/>
+                  <path d="M54 48 v-10 a14 14 0 0 1 28 0 v10" fill="none" style="stroke:var(--amber)" stroke-width="5"/>
+                  <text x="68" y="130" text-anchor="middle" class="small" font-weight="800">SMC authority</text>
+                </g>
+                <g>
+                  <rect x="134" y="48" width="52" height="44" rx="8" class="f-amb"/>
+                  <path d="M146 48 v-10 a14 14 0 0 1 28 0 v10" fill="none" style="stroke:var(--amber)" stroke-width="5"/>
+                  <text x="160" y="130" text-anchor="middle" class="small" font-weight="800">Fire curtains</text>
+                </g>
+                <g>
+                  <rect x="226" y="48" width="52" height="44" rx="8" class="f-amb"/>
+                  <path d="M238 48 v-10 a14 14 0 0 1 28 0 v10" fill="none" style="stroke:var(--amber)" stroke-width="5"/>
+                  <text x="252" y="130" text-anchor="middle" class="small" font-weight="800">Lift homing</text>
+                </g>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Runbook Readiness — Checks 2, 3 &amp; 5 · Pocket Guide §3</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">22</span><h3>The Checklist Is Not the GO</h3></div>
+            <p class="stmt">Finishing the nine checks does not start the drill. The drill starts only on a separate final GO — given just before the alarm, and recorded on its own: authorised by, and the time.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 132" role="img" aria-label="Two keys in order: nine checks complete, then final GO signed and timed, opening the drill door">
+                <g>
+                  <circle cx="52" cy="52" r="16" fill="none" style="stroke:var(--blue)" stroke-width="5"/>
+                  <path d="M64 64 L88 88 M78 78 l10 -4 M84 84 l10 -4" style="stroke:var(--blue)" stroke-width="5" fill="none"/>
+                  <text x="52" y="112" text-anchor="middle" class="small" font-weight="800">KEY 1</text>
+                  <text x="52" y="126" text-anchor="middle" class="small mut">9 checks done</text>
+                </g>
+                <text x="118" y="60" class="big mut">then</text>
+                <g>
+                  <circle cx="168" cy="52" r="16" fill="none" style="stroke:var(--green)" stroke-width="5"/>
+                  <path d="M180 64 L204 88 M194 78 l10 -4 M200 84 l10 -4" style="stroke:var(--green)" stroke-width="5" fill="none"/>
+                  <text x="168" y="112" text-anchor="middle" class="small" font-weight="800">KEY 2</text>
+                  <text x="168" y="126" text-anchor="middle" class="small mut">final GO — signed, timed</text>
+                </g>
+                <rect x="248" y="22" width="56" height="84" rx="7" class="panel"/>
+                <circle cx="294" cy="64" r="4" class="f-mut"/>
+                <text x="276" y="122" text-anchor="middle" class="small" font-weight="800">DRILL</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Runbook Readiness §1 · Pocket Guide §3</span></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== G · Ending properly — the five stand-down gates ===== -->
+      <section class="group" id="gG">
+        <div class="ghead">
+          <span class="letter">G</span>
+          <h2>Ending Properly — Five Stand-Down Gates</h2>
+          <p class="g-sub">The exercise ends through five gates, always in this order. Roll call alone never leads straight to stand-down.</p>
+        </div>
+        <div class="cards">
+
+          <article class="card">
+            <div class="top"><span class="num">23</span><h3>Stand-Down Runs Through Five Gates, in Order</h3></div>
+            <p class="stmt">Five gates, always in this order, none skipped: accountability → completion decision → system restoration → monitoring handback → authorised re-entry.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 148" role="img" aria-label="Five numbered doors in a row; each unlocks only after the one before it">
+                <g font-weight="800">
+                  <rect x="6" y="26" width="56" height="86" rx="7" class="f-blu"/><text x="34" y="66" text-anchor="middle" class="wht big">01</text><text x="34" y="128" text-anchor="middle" class="small">Counted</text>
+                  <rect x="70" y="26" width="56" height="86" rx="7" class="f-grn"/><text x="98" y="66" text-anchor="middle" class="wht big">02</text><text x="98" y="128" text-anchor="middle" class="small">Decided</text>
+                  <rect x="134" y="26" width="56" height="86" rx="7" class="f-amb"/><text x="162" y="66" text-anchor="middle" class="wht big">03</text><text x="162" y="128" text-anchor="middle" class="small">Restored</text>
+                  <rect x="198" y="26" width="56" height="86" rx="7" class="f-blu"/><text x="226" y="66" text-anchor="middle" class="wht big">04</text><text x="226" y="128" text-anchor="middle" class="small">Handback</text>
+                  <rect x="262" y="26" width="56" height="86" rx="7" class="f-red"/><text x="290" y="66" text-anchor="middle" class="wht big">05</text><text x="290" y="128" text-anchor="middle" class="small">Re-entry</text>
+                </g>
+                <path d="M34 20 L290 20" class="ln-amb dash"/>
+                <text x="160" y="13" text-anchor="middle" class="small mut">each door opens only after the one before it closes</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide §6 · Form 6 · Runbook Readiness §4</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">24</span><h3>Completion Is Not Re-Entry</h3></div>
+            <p class="stmt">The SMC saying "exercise complete" does NOT let anyone back in. Re-entry is authorised separately, at Gate 05 — only after everyone is accounted for, systems are restored, and monitoring is handed back. Restoration must be confirmed by the person who did it — a logged defect is not a restoration.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 140" role="img" aria-label="Finish line with people still waiting behind a barrier; a second separate gate beyond it for re-entry">
+                <path d="M20 20 v84 M20 20 h44 M20 62 h44" class="ln"/>
+                <text x="20" y="122" class="small" font-weight="800">“EXERCISE COMPLETE”</text>
+                <text x="133" y="24" text-anchor="middle" class="small mut">people still wait</text>
+                <circle cx="120" cy="52" r="10" class="f-blu"/><circle cx="146" cy="52" r="10" class="f-grn"/><circle cx="120" cy="82" r="10" class="f-amb"/><circle cx="146" cy="82" r="10" class="f-red"/>
+                <rect x="188" y="26" width="12" height="72" class="f-red"/>
+                <rect x="218" y="18" width="90" height="88" rx="8" class="panel"/>
+                <text x="263" y="48" text-anchor="middle" font-weight="800">GATE 05</text>
+                <text x="263" y="68" text-anchor="middle" class="small">re-entry —</text>
+                <text x="263" y="84" text-anchor="middle" class="small">authorised</text>
+                <text x="263" y="98" text-anchor="middle" class="small">separately</text>
+                <text x="263" y="122" text-anchor="middle" class="small mut">a defect ≠ restored</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Pocket Guide §6 — Gates 02, 03 &amp; 05 · Runbook Readiness §4</span></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== H · The learning loop ===== -->
+      <section class="group" id="gH">
+        <div class="ghead">
+          <span class="letter">H</span>
+          <h2>The Learning Loop</h2>
+          <p class="g-sub">What the exercise leaves behind: fixed problems and proof on paper.</p>
+        </div>
+        <div class="cards">
+
+          <article class="card">
+            <div class="top"><span class="num">25</span><h3>Every Finding Leaves With a Fix, an Owner and a Date</h3></div>
+            <p class="stmt">The debrief covers both the TTX and the drill — what worked, what to fix, who owns it. Any finding that affects drill safety must be fixed before the drill starts. Finished reports go to the SMC for endorsement, then are filed.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 140" role="img" aria-label="Loop arrow carrying findings, each tagged fix owner date, back into the plan document">
+                <rect x="16" y="26" width="104" height="88" rx="8" class="panel"/>
+                <text x="68" y="48" text-anchor="middle" font-weight="800">FINDINGS</text>
+                <path d="M30 62 L106 62 M30 78 L106 78 M30 94 L88 94" class="ln"/>
+                <path d="M120 44 C 190 6, 268 20, 282 62" class="ln-grn"/>
+                <path d="M272 52 L283 68 L292 50" class="ln-grn"/>
+                <rect x="238" y="86" width="72" height="44" rx="7" class="soft"/>
+                <text x="274" y="106" text-anchor="middle" class="small" font-weight="800">THE PLAN</text>
+                <text x="274" y="122" text-anchor="middle" class="small mut">updated</text>
+                <rect x="106" y="104" width="126" height="24" rx="12" class="f-amb"/>
+                <text x="169" y="120" text-anchor="middle" style="font-size:10px;fill:#fff" font-weight="800">FIX · OWNER · DATE</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: TTX Briefing — Evaluation &amp; Debrief · Pocket Guide §2 &amp; §6</span></p>
+          </article>
+
+          <article class="card">
+            <div class="top"><span class="num">26</span><h3>Records Are the Evidence</h3></div>
+            <p class="stmt">The paperwork is the proof: attendance signed, notifications logged before the drill, roll-call sheets during evacuation. And the timing log keeps four milestones separate — investigation, evacuation, accountability, overall completion — never merged, never written up as done when they are not.</p>
+            <div class="diagram">
+              <svg viewBox="0 0 320 140" role="img" aria-label="Folder of five forms feeding one timeline with four separate timing marks">
+                <path d="M12 34 h36 l8 12 h46 v74 a6 6 0 0 1 -6 6 h-84 a6 6 0 0 1 -6 -6 z" class="bg-amb" style="stroke:var(--amber)" stroke-width="1.5"/>
+                <text x="57" y="82" text-anchor="middle" font-weight="800">5 FORMS</text>
+                <text x="57" y="100" text-anchor="middle" class="small mut">the evidence pack</text>
+                <path d="M106 82 L136 82" class="ln"/>
+                <path d="M128 74 L142 82 L128 90" class="ln"/>
+                <path d="M148 82 L312 82" class="ln"/>
+                <circle cx="178" cy="82" r="7" class="f-blu"/>
+                <circle cx="222" cy="82" r="7" class="f-red"/>
+                <circle cx="264" cy="82" r="7" class="f-amb"/>
+                <circle cx="300" cy="82" r="7" class="f-grn"/>
+                <g font-weight="800" style="font-size:9.5px">
+                  <text x="178" y="108" text-anchor="middle">Investigate</text>
+                  <text x="264" y="108" text-anchor="middle">Account</text>
+                  <text x="222" y="126" text-anchor="middle">Evacuate</text>
+                  <text x="312" y="126" text-anchor="end">Complete</text>
+                </g>
+                <text x="228" y="34" text-anchor="middle" class="small mut">four timings — kept separate,</text>
+                <text x="228" y="50" text-anchor="middle" class="small mut">never merged</text>
+              </svg>
+            </div>
+            <p class="src"><span>Source: Forms 1, 2, 4, 5 &amp; 6 · Runbook Readiness §1 &amp; §3</span></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== Cross-links ===== -->
+      <section class="group" id="xlinks">
+        <div class="ghead">
+          <span class="letter">⇄</span>
+          <h2>How They Link — Cross-Connections</h2>
+          <p class="g-sub">The joints that hold the whole chain together.</p>
+        </div>
+        <div class="xlinks">
+          <div class="xlink">
+            <p class="pair">TTX ↔ Readiness Gate</p>
+            <p>The TTX tests <b>decisions</b> on paper; the gate tests <b>conditions</b> on site. Passing one never passes the other — each gate must be passed on its own terms.</p>
+          </div>
+          <div class="xlink">
+            <p class="pair">Accountability ↔ Gate 01</p>
+            <p>The drill only produces reports. Reconciliation at the assembly area turns those reports into <b>Gate 01</b> — and because accountability is for <b>every</b> person, Gate 01 cannot close while anyone is unresolved. It blocks every gate after it.</p>
+          </div>
+          <div class="xlink">
+            <p class="pair">Restoration (Gate 03) → Re-Entry (Gate 05)</p>
+            <p>People only go back into a building whose fire systems and lifts are <b>verified working</b> again. Restoration must come first — and a logged defect is not a restoration, so a defect can hold re-entry closed.</p>
+          </div>
+          <div class="xlink">
+            <p class="pair">Monitoring Bookends the Drill</p>
+            <p>The same monitoring arrangement appears at both ends: its <b>acknowledgement</b> is readiness Check 1, before the alarm — and its <b>handback</b> is Gate 04, after restoration. The loop opened before the drill closes after it.</p>
+          </div>
+          <div class="xlink">
+            <p class="pair">A Good TTX Never Authorises the Drill</p>
+            <p>Even with all nine checks green and the TTX done well, the drill still waits for the <b>separate final GO</b>, given just before alarm activation and recorded on its own.</p>
+          </div>
+          <div class="xlink">
+            <p class="pair">ABORT / Real Emergency Breaks the Chain</p>
+            <p>At any point — mid-TTX, mid-drill, mid-stand-down — an <b>ABORT</b> stops the exercise, and a <b>real emergency</b> ends it: the actual plan takes over and 995 is called. The chain never resumes where it stopped.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>About the plan:</b> the Emergency Response Plan behind this exercise is a draft. The procedures on this page are the exercise's working basis — its unverified parts stay flagged as open items, not facts.</p>
+        <p>Built from the exercise package: FSM Pocket Guide V5.4 · TTX Briefing V5.4 · Exercise Paperwork Forms 1, 2, 4, 5, 6 · Runbook Readiness Section V5.4. Roles only — no personal details. In a real emergency, call 995.</p>
+      </footer>
+
+    </div>
+  <div style="margin:32px auto;max-width:900px;padding:16px 20px;border-top:2px solid #ddd;font-family:Arial,sans-serif;font-size:15px;line-height:1.7;text-align:center;"><strong>More pages:</strong> <a href="https://ferrisljh93.github.io/ferris-pages/mds-first-principles.html" style="color:#0b5fff;">MDS First Principles</a> · <a href="https://ferrisljh93.github.io/ferris-pages/iso-50001-first-principles.html" style="color:#0b5fff;">ISO 50001 First Principles</a> · <a href="https://ferrisljh93.github.io/ferris-pages/coliwoo-fire-drill-ttx-first-principles.html" style="color:#0b5fff;">Coliwoo Fire Drill & TTX First Principles</a> · <a href="https://ferrisljh93.github.io/ferris-pages/avengers-doomsday-simple-guide.html" style="color:#0b5fff;">Avengers: Doomsday Simple Guide</a> · <a href="https://ferrisljh93.github.io/ferris-pages/wsh-appreciation-snack-order-summary.html" style="color:#0b5fff;">WSH Appreciation Snack</a><br><a href="https://ferrisljh93.github.io/ferris-pages/index.html" style="color:#0b5fff;">All pages (home)</a></div></body>
+</html>
