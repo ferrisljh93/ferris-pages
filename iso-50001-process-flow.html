@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 50001:2018 — Engineering Process Flow</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#0f172a; color:#e2e8f0; padding:16px 12px 48px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 26px; text-align:center; margin: 10px 0 4px; }
+  .sub { text-align:center; color:#94a3b8; font-size:14px; margin-bottom: 22px; }
+  h2 { font-size: 20px; margin: 34px 0 6px; }
+  .h2sub { color:#94a3b8; font-size:13px; margin-bottom:14px; }
+
+  /* PDCA band headers */
+  .band { border-radius:14px; padding:14px 14px 6px; margin-bottom:10px; }
+  .band-head { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .band-letter { font-size:30px; font-weight:800; width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; flex:0 0 auto; }
+  .band-title { font-size:19px; font-weight:700; }
+  .band-note { color:#cbd5e1; font-size:12.5px; }
+  .plan { background: rgba(37,99,235,.13); border:1.5px solid #2563eb; }
+  .plan .band-letter { background:#2563eb; }
+  .do { background: rgba(22,163,74,.13); border:1.5px solid #16a34a; }
+  .do .band-letter { background:#16a34a; }
+  .check { background: rgba(217,119,6,.13); border:1.5px solid #d97706; }
+  .check .band-letter { background:#d97706; }
+  .act { background: rgba(220,38,38,.13); border:1.5px solid #dc2626; }
+  .act .band-letter { background:#dc2626; }
+
+  .flow { display:flex; flex-direction:column; align-items:stretch; }
+  .step { background:#1e293b; border:1px solid #334155; border-radius:12px; padding:12px 14px; }
+  .step .cl { display:inline-block; font-weight:800; font-size:12px; color:#0f172a; background:#facc15; border-radius:6px; padding:2px 8px; margin-bottom:6px; }
+  .step .t { font-weight:700; font-size:16px; margin-bottom:4px; }
+  .step .d { font-size:13px; color:#cbd5e1; line-height:1.45; }
+  .step .io { font-size:12px; color:#93c5fd; margin-top:6px; line-height:1.5; }
+  .step .io b { color:#bfdbfe; }
+  .arrow { text-align:center; font-size:22px; color:#64748b; line-height:1; padding:5px 0; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:640px){ .row2 { grid-template-columns:1fr; } }
+
+  .loopback { text-align:center; background:#312e81; border:1.5px dashed #818cf8; border-radius:12px; padding:12px; font-weight:700; font-size:15px; margin-top:6px; }
+  .loopback span { display:block; font-weight:400; font-size:12.5px; color:#c7d2fe; margin-top:4px; }
+
+  /* centre hub for diagram 2 */
+  .hub { background:#7c2d12; border:2px solid #f97316; border-radius:14px; padding:14px; text-align:center; }
+  .hub .t { font-size:18px; font-weight:800; }
+  .hub .d { font-size:13px; color:#ffedd5; margin-top:4px; line-height:1.5; }
+
+  .legend { display:flex; flex-wrap:wrap; gap:8px; margin: 8px 0 4px; }
+  .chip { font-size:12px; font-weight:700; border-radius:999px; padding:4px 12px; color:#fff; }
+  .c-plan { background:#2563eb; } .c-do { background:#16a34a; } .c-check { background:#d97706; } .c-act { background:#dc2626; }
+  .foot { text-align:center; color:#64748b; font-size:12px; margin-top:36px; line-height:1.6; }
+  .kicker { text-align:center; font-size:12px; letter-spacing:2px; color:#facc15; font-weight:700; margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">ENERGY MANAGEMENT SYSTEM · EnMS</div>
+  <h1>ISO 50001:2018 — Engineering Process Flow</h1>
+  <p class="sub">The whole standard as one working machine. Follow the arrows: <b>Plan → Do → Check → Act</b>, then loop back and improve. Clause numbers are on every box.</p>
+
+  <div class="legend">
+    <span class="chip c-plan">PLAN — Clauses 4 · 5 · 6</span>
+    <span class="chip c-do">DO — Clauses 7 · 8</span>
+    <span class="chip c-check">CHECK — Clause 9</span>
+    <span class="chip c-act">ACT — Clause 10</span>
+  </div>
+
+  <h2>Diagram 1 — The EnMS Process Flow (PDCA Loop)</h2>
+  <p class="h2sub">Inputs come in at the top. Energy performance comes out at the bottom — then the loop starts again.</p>
+
+  <!-- ============ PLAN ============ -->
+  <div class="band plan">
+    <div class="band-head">
+      <div class="band-letter">P</div>
+      <div>
+        <div class="band-title">PLAN — Understand, lead, plan</div>
+        <div class="band-note">Set the direction before touching any equipment.</div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <span class="cl">4.1 + 4.2</span>
+        <div class="t">Understand the organisation</div>
+        <div class="d">List the internal and external issues that affect energy use. List interested parties (regulator, landlord, customers) and what they require.</div>
+        <div class="io"><b>IN:</b> business context, legal &amp; other requirements &nbsp;→&nbsp; <b>OUT:</b> issues list, compliance obligations</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <span class="cl">4.3 + 4.4</span>
+        <div class="t">Set the scope and boundaries</div>
+        <div class="d">Decide which sites, processes and energy types the EnMS covers. No exclusions that fake the results. Build the EnMS as one system, not loose papers.</div>
+        <div class="io"><b>OUT:</b> documented scope &amp; boundaries</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="row2">
+        <div class="step">
+          <span class="cl">5.1 + 5.3</span>
+          <div class="t">Leadership &amp; energy team</div>
+          <div class="d">Top management commits, gives resources, and appoints an energy management team with clear roles.</div>
+        </div>
+        <div class="step">
+          <span class="cl">5.2</span>
+          <div class="t">Energy policy</div>
+          <div class="d">One signed policy: commit to continual improvement of energy performance, provide resources and information, comply with law, support efficient design and buying.</div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <span class="cl">6.1</span>
+        <div class="t">Risks and opportunities</div>
+        <div class="d">Work out what could help or hurt energy performance — and plan actions for it.</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <span class="cl">6.3 → 6.6</span>
+        <div class="t">⚙️ The Energy Review — the engineering core</div>
+        <div class="d">Measure and analyse energy use → find the Significant Energy Uses (SEUs) → get their relevant variables → set EnPIs and baselines → plan the data collection. <b>Full detail in Diagram 2 below.</b></div>
+        <div class="io"><b>OUT:</b> SEU list, EnPIs, energy baselines (EnBs), energy data collection plan</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <span class="cl">6.2</span>
+        <div class="t">Objectives, energy targets &amp; action plans</div>
+        <div class="d">Set objectives and measurable energy targets. For each one, an action plan: <b>what</b> will be done, <b>what resources</b>, <b>who</b> is responsible, <b>when</b> it finishes, and <b>how results are verified</b>.</div>
+        <div class="io"><b>OUT:</b> objectives, targets, action plans (documented)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <!-- ============ DO ============ -->
+  <div class="band do">
+    <div class="band-head">
+      <div class="band-letter">D</div>
+      <div>
+        <div class="band-title">DO — Support it, then run it</div>
+        <div class="band-note">Give people the skill and tools, then control the real work.</div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="row2">
+        <div class="step">
+          <span class="cl">7.1</span>
+          <div class="t">Resources</div>
+          <div class="d">People, meters, money and time to run the EnMS.</div>
+        </div>
+        <div class="step">
+          <span class="cl">7.2 + 7.3</span>
+          <div class="t">Competence &amp; awareness</div>
+          <div class="d">People who affect SEUs must be trained and competent. Everyone knows the policy and what their actions do to energy use.</div>
+        </div>
+        <div class="step">
+          <span class="cl">7.4</span>
+          <div class="t">Communication</div>
+          <div class="d">Who tells what, to whom, when — inside and outside. Anyone can suggest an energy improvement.</div>
+        </div>
+        <div class="step">
+          <span class="cl">7.5</span>
+          <div class="t">Documented information</div>
+          <div class="d">Create, update and control the documents and records the system needs.</div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <span class="cl">8.1</span>
+        <div class="t">Operational planning and control</div>
+        <div class="d">Set operating criteria for the SEUs (setpoints, schedules, maintenance). Run and maintain plant to those criteria. Control planned changes; review unintended ones.</div>
+        <div class="io"><b>IN:</b> action plans, SEU criteria &nbsp;→&nbsp; <b>OUT:</b> controlled day-to-day operation</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="row2">
+        <div class="step">
+          <span class="cl">8.2</span>
+          <div class="t">Design</div>
+          <div class="d">For new, changed or renovated plant: consider energy performance over the whole working life, and put the results into the specs.</div>
+        </div>
+        <div class="step">
+          <span class="cl">8.3</span>
+          <div class="t">Procurement</div>
+          <div class="d">When buying equipment, energy and services that affect SEUs: judge them partly on energy performance, and tell suppliers this counts.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <!-- ============ CHECK ============ -->
+  <div class="band check">
+    <div class="band-head">
+      <div class="band-letter">C</div>
+      <div>
+        <div class="band-title">CHECK — Prove it with numbers</div>
+        <div class="band-note">No claim without measured data.</div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <span class="cl">9.1</span>
+        <div class="t">Monitoring, measurement, analysis &amp; evaluation</div>
+        <div class="d">Follow the data collection plan. Measure the SEUs and their variables. Compare EnPI values against the baselines. Check: did the action plans work? Did energy performance improve? Investigate any big deviation. Meters must be calibrated. Also evaluate compliance with legal requirements.</div>
+        <div class="io"><b>IN:</b> meter data, EnPIs, EnBs &nbsp;→&nbsp; <b>OUT:</b> energy performance results, deviations to investigate</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <span class="cl">9.2</span>
+        <div class="t">Internal audit</div>
+        <div class="d">Planned audits by people who do not audit their own work: is the EnMS doing what it says, and is energy performance improving?</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <span class="cl">9.3</span>
+        <div class="t">Management review</div>
+        <div class="d">Top management reviews: audit results, EnPI trends, target progress, risks, resources. Decisions come out: new objectives, changed baselines, more resources.</div>
+        <div class="io"><b>OUT:</b> decisions &amp; actions → feed straight back into PLAN</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <!-- ============ ACT ============ -->
+  <div class="band act">
+    <div class="band-head">
+      <div class="band-letter">A</div>
+      <div>
+        <div class="band-title">ACT — Fix it, then raise the bar</div>
+        <div class="band-note">Every problem found becomes a fix. Every fix becomes the new normal.</div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="row2">
+        <div class="step">
+          <span class="cl">10.1</span>
+          <div class="t">Nonconformity &amp; corrective action</div>
+          <div class="d">React → find the root cause → fix it → check the fix worked → change the system so it cannot happen again.</div>
+        </div>
+        <div class="step">
+          <span class="cl">10.2</span>
+          <div class="t">Continual improvement</div>
+          <div class="d">Show, with data, that energy performance keeps getting better over time. Not once — continually.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loopback">↺ LOOP BACK TO PLAN
+    <span>New targets, updated baselines, fresh action plans. The cycle never stops — that is the point of the standard.</span>
+  </div>
+
+  <!-- ============ DIAGRAM 2 ============ -->
+  <h2>Diagram 2 — Inside the Energy Review (Clause 6)</h2>
+  <p class="h2sub">This is the engineering engine room. Data flows down; each step feeds the next.</p>
+
+  <div class="flow">
+    <div class="row2">
+      <div class="step">
+        <div class="t">⚡ Energy sources</div>
+        <div class="d">Electricity, gas, diesel, steam, compressed air, chilled water — every energy type inside the scope.</div>
+      </div>
+      <div class="step">
+        <div class="t">🧾 Past &amp; present data</div>
+        <div class="d">Bills, meter readings, sub-meters, BMS logs — at least 12 months where possible.</div>
+      </div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="step">
+      <span class="cl">6.6</span>
+      <div class="t">Energy data collection plan</div>
+      <div class="d">What to measure, where, how often, with which meter — and how accuracy is checked. Reviewed and updated at defined intervals.</div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="step">
+      <span class="cl">6.3 a)</span>
+      <div class="t">Analyse energy use &amp; consumption</div>
+      <div class="d">Where does the energy go? Which systems, which hours, which loads? Split the total into parts that add back to the whole.</div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="hub">
+      <span class="cl">6.3 b)</span>
+      <div class="t">★ Significant Energy Uses (SEUs)</div>
+      <div class="d">The few systems that use most of the energy — or hold the biggest saving chance. These get the meters, the criteria, the controls and the attention.</div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="row2">
+      <div class="step">
+        <span class="cl">6.3 c)</span>
+        <div class="t">For each SEU, find:</div>
+        <div class="d">• Relevant variables (weather, production volume, operating hours)<br>• Current energy performance<br>• The persons whose work affects it</div>
+      </div>
+      <div class="step">
+        <span class="cl">6.3 d) + e)</span>
+        <div class="t">Then:</div>
+        <div class="d">• List improvement opportunities, ranked by priority<br>• Estimate future energy use &amp; consumption</div>
+      </div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="row2">
+      <div class="step">
+        <span class="cl">6.4</span>
+        <div class="t">Energy Performance Indicators — EnPIs</div>
+        <div class="d">The scoreboard numbers. Simple ratio (kWh/unit), measured value, or a statistical model — must be fit for proving improvement.</div>
+        <div class="io"><b>Example:</b> kWh per tonne of product · chiller kW/RT · kWh per m² per day</div>
+      </div>
+      <div class="step">
+        <span class="cl">6.5</span>
+        <div class="t">Energy Baselines — EnBs</div>
+        <div class="d">The "before" line each EnPI is compared against, from a set period. Normalise for the variables. Revise the baseline when the plant, the pattern or the variables change in a big way.</div>
+        <div class="io"><b>Rule:</b> improvement = EnPI now vs EnB, adjusted fairly</div>
+      </div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="step">
+      <span class="cl">6.2</span>
+      <div class="t">Objectives, targets &amp; action plans</div>
+      <div class="d">Built from the SEUs, EnPIs and baselines above. Each action plan states how its result will be verified — the method is fixed <i>before</i> the work starts.</div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="step">
+      <span class="cl">8 + 9.1</span>
+      <div class="t">Run it, then measure again</div>
+      <div class="d">Do the work (Clause 8). Collect the same data the same way (Clause 9.1). Compare new EnPI vs baseline.</div>
+      <div class="io"><b>Improved?</b> → keep going, set the next target &nbsp;|&nbsp; <b>Not improved?</b> → investigate the deviation, fix, re-measure</div>
+    </div>
+  </div>
+
+  <div class="loopback">↺ REVIEW AGAIN
+    <span>The energy review is updated at defined intervals — and whenever there is a major change to the plant, the SEUs or how the site runs.</span>
+  </div>
+
+  <p class="foot">Built from the structure of ISO 50001:2018 (Clauses 4–10) for study use.<br>Clause titles and flow follow the standard; wording is a plain-language summary, not the standard's text.</p>
+
+</div>
+</body>
+</html>
