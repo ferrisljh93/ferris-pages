@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 50001:2018 — Learn It Like an Auditor</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:#f4f6f8; color:#212121; padding:14px 10px 44px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  .banner { background:linear-gradient(180deg,#4fc3f7,#0288d1); color:#fff; text-align:center; font-size:26px; font-weight:800; padding:16px 10px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+  .sub { text-align:center; color:#455a64; font-size:14.5px; margin:12px 4px 4px; line-height:1.55; }
+  h2 { font-size:21px; margin:30px 0 4px; color:#01579b; }
+  .h2sub { color:#607d8b; font-size:13.5px; margin-bottom:10px; line-height:1.5; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 5px rgba(0,0,0,.15); padding:16px 16px 12px; margin-bottom:14px; }
+  .foot { text-align:center; color:#78909c; font-size:12px; margin-top:30px; line-height:1.6; }
+  /* PDCA strip */
+  .pdca { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+  .pd { flex:1 1 200px; border-radius:12px; padding:12px 14px; color:#212121; box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  .pd b { font-size:17px; display:block; margin-bottom:3px; }
+  .pd span { font-size:13px; line-height:1.45; display:block; }
+  .plan { background:#90caf9; } .do { background:#a5d6a7; } .check { background:#ffcc80; } .act { background:#ef9a9a; }
+  /* key words */
+  .words { display:flex; flex-wrap:wrap; gap:8px; }
+  .word { flex:1 1 160px; background:#e3f2fd; border:1.5px solid #0288d1; border-radius:12px; padding:10px 12px; }
+  .word b { color:#01579b; font-size:15px; display:block; margin-bottom:2px; }
+  .word span { font-size:13px; line-height:1.45; display:block; color:#37474f; }
+  /* clause cards */
+  .clause { border-left:8px solid #0288d1; }
+  .chead { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .cnum { background:#0288d1; color:#fff; font-weight:800; font-size:20px; border-radius:10px; padding:6px 13px; white-space:nowrap; }
+  .cname { font-size:19px; font-weight:800; color:#212121; }
+  .cmean { font-size:14.5px; color:#37474f; line-height:1.55; margin:2px 0 10px; }
+  .lbl { font-weight:800; font-size:13px; letter-spacing:.4px; margin:12px 0 5px; color:#01579b; }
+  .lbl.ev { color:#2e7d32; } .lbl.nc { color:#c62828; }
+  ul.tick { list-style:none; }
+  ul.tick li { margin:5px 0; font-size:14.5px; line-height:1.5; }
+  ul.tick li label { display:flex; gap:9px; align-items:flex-start; cursor:pointer; }
+  ul.tick input { width:18px; height:18px; margin-top:2px; flex:none; accent-color:#0288d1; }
+  ul.plain { margin:4px 0 4px 20px; }
+  ul.plain li { font-size:14px; line-height:1.55; margin:3px 0; color:#37474f; }
+  .prog { font-size:13px; color:#607d8b; margin-top:10px; font-weight:700; }
+  .prog b { color:#0288d1; }
+  .bar { height:10px; background:#eceff1; border-radius:99px; overflow:hidden; margin-top:12px; }
+  .bar i { display:block; height:100%; width:0%; background:#0288d1; transition:width .3s; }
+  .bigbar { height:14px; }
+  .grade { display:flex; flex-wrap:wrap; gap:8px; }
+  .g { flex:1 1 200px; border-radius:12px; padding:11px 13px; }
+  .g b { display:block; font-size:15.5px; margin-bottom:3px; }
+  .g span { font-size:13.5px; line-height:1.5; display:block; }
+  .major { background:#ffebee; border:1.5px solid #c62828; }
+  .minor { background:#fff8e1; border:1.5px solid #f9a825; }
+  .ofi { background:#e8f5e9; border:1.5px solid #2e7d32; }
+  .star { background:#fffde7; border:1.5px solid #f9a825; border-radius:12px; padding:12px 14px; }
+  .star li { font-size:14.5px; line-height:1.55; margin:4px 0 4px 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">⚡ ISO 50001:2018 — Learn It Like an Auditor</div>
+  <p class="sub">The standard is a <b>rulebook</b> for an Energy Management System (EnMS).<br>
+  Auditors turn every rule into a <b>checklist question</b>: <i>Is it done? Show me the proof.</i><br>
+  Learn it clause by clause below — tick each box when you can say what it means and what proof to ask for.</p>
+
+  <div class="bar bigbar"><i id="totalFill"></i></div>
+  <p class="prog" style="text-align:center;font-size:14px;">Your progress: <b id="totalCount">0 / 0</b> boxes ticked</p>
+
+  <h2>The Big Picture — Plan · Do · Check · Act</h2>
+  <p class="h2sub">All 7 clauses form one loop. The loop never stops — energy performance must keep improving.</p>
+  <div class="pdca">
+    <div class="pd plan"><b>PLAN — Clauses 4 · 5 · 6</b><span>Understand the site, set the policy, study the energy, set targets.</span></div>
+    <div class="pd do"><b>DO — Clauses 7 · 8</b><span>Train people, control the work, buy and design for energy saving.</span></div>
+    <div class="pd check"><b>CHECK — Clause 9</b><span>Measure the results, audit yourself, bosses review it.</span></div>
+    <div class="pd act"><b>ACT — Clause 10</b><span>Fix what went wrong. Improve. Loop back to Plan.</span></div>
+  </div>
+
+  <h2>5 Words You Must Know Cold</h2>
+  <p class="h2sub">Examiners and auditors use these in almost every question.</p>
+  <div class="words">
+    <div class="word"><b>Energy Review (6.3)</b><span>The big study of how the site uses energy. Finds where the energy goes.</span></div>
+    <div class="word"><b>SEU — Significant Energy Use</b><span>The machines or areas that use the most energy, or can save the most.</span></div>
+    <div class="word"><b>EnPI — Energy Performance Indicator</b><span>The score that shows energy performance, e.g. kWh per tonne produced.</span></div>
+    <div class="word"><b>EnB — Energy Baseline</b><span>The "before" picture. Savings are measured against this line.</span></div>
+    <div class="word"><b>Normalisation</b><span>Adjusting the numbers for things like weather or production volume, so the comparison is fair.</span></div>
+  </div>
+
+  <h2>Clause by Clause — The Auditor's Checklist</h2>
+  <p class="h2sub">For every clause: what it means, what must be in place (tick them), what proof to ask for, and what auditors commonly find wrong.</p>
+
+  <div class="card clause" data-clause>
+    <div class="chead"><span class="cnum">4</span><span class="cname">Context of the Organisation</span></div>
+    <p class="cmean">Know your site first: what affects its energy use, who cares about it, and where the EnMS starts and ends.</p>
+    <p class="lbl">✅ MUST BE IN PLACE</p>
+    <ul class="tick">
+      <li><label><input type="checkbox"> Internal and external issues that affect energy performance are identified — <b>including climate change</b> (Amendment 1:2024)</label></li>
+      <li><label><input type="checkbox"> Interested parties listed (regulators, customers, bosses) with their energy needs and requirements</label></li>
+      <li><label><input type="checkbox"> Legal and other requirements identified — and the organisation can show how they are met</label></li>
+      <li><label><input type="checkbox"> EnMS <b>scope and boundaries</b> are set and written down (which sites, which energy types)</label></li>
+      <li><label><input type="checkbox"> No energy type inside the scope is excluded unless it truly does not affect energy performance</label></li>
+    </ul>
+    <p class="lbl ev">🔍 EVIDENCE TO ASK FOR</p>
+    <ul class="plain"><li>Scope statement document</li><li>Legal register (energy laws, e.g. ECA requirements)</li><li>Issues / interested-party list or meeting records</li></ul>
+    <p class="lbl nc">⚠️ COMMON FINDINGS</p>
+    <ul class="plain"><li>Scope written so loosely it excludes a big energy user</li><li>Legal register out of date</li><li>Climate change not considered at all</li></ul>
+    <p class="prog">Clause progress: <b data-count>0 / 5</b></p>
+  </div>
+
+  <div class="card clause" data-clause>
+    <div class="chead"><span class="cnum">5</span><span class="cname">Leadership</span></div>
+    <p class="cmean">Top management must own the EnMS — not just sign papers. They set the policy and give the people and money.</p>
+    <p class="lbl">✅ MUST BE IN PLACE</p>
+    <ul class="tick">
+      <li><label><input type="checkbox"> Top management shows commitment: resources given, EnMS pushed, results reviewed</label></li>
+      <li><label><input type="checkbox"> An <b>Energy Policy</b> exists, signed by top management, and communicated</label></li>
+      <li><label><input type="checkbox"> Policy commits to: continual improvement of energy performance, having information and resources, meeting legal requirements, and supporting energy-saving design and purchasing</label></li>
+      <li><label><input type="checkbox"> Roles and responsibilities are assigned and communicated</label></li>
+      <li><label><input type="checkbox"> An <b>Energy Management Team</b> is appointed, with a team leader</label></li>
+    </ul>
+    <p class="lbl ev">🔍 EVIDENCE TO ASK FOR</p>
+    <ul class="plain"><li>Signed energy policy</li><li>Appointment letter / org chart for the energy team</li><li>Management meeting minutes showing energy discussed</li></ul>
+    <p class="lbl nc">⚠️ COMMON FINDINGS</p>
+    <ul class="plain"><li>Policy is a copy-paste template, staff have never seen it</li><li>Energy team exists on paper only — no meetings, no actions</li></ul>
+    <p class="prog">Clause progress: <b data-count>0 / 5</b></p>
+  </div>
+
+  <div class="card clause" data-clause>
+    <div class="chead"><span class="cnum">6</span><span class="cname">Planning — the Heart of the Standard</span></div>
+    <p class="cmean">Study the energy, find the big users, set targets, and plan how to hit them. Auditors spend the most time here.</p>
+    <p class="lbl">✅ MUST BE IN PLACE</p>
+    <ul class="tick">
+      <li><label><input type="checkbox"> <b>6.1</b> Risks and opportunities for the EnMS are considered when planning</label></li>
+      <li><label><input type="checkbox"> <b>6.2</b> Objectives and energy targets are set — with action plans: what, who, when, resources, and how results are checked</label></li>
+      <li><label><input type="checkbox"> <b>6.3 Energy Review</b> is done: energy use and consumption analysed from measurements and data</label></li>
+      <li><label><input type="checkbox"> <b>SEUs</b> identified, with their relevant variables, current performance, and the people who affect them</label></li>
+      <li><label><input type="checkbox"> Improvement opportunities listed and prioritised; future energy use estimated</label></li>
+      <li><label><input type="checkbox"> Energy review is <b>updated</b> at set intervals and after major changes</label></li>
+      <li><label><input type="checkbox"> <b>6.4 EnPIs</b> are set — they fit the organisation and take variables into account (normalised where needed)</label></li>
+      <li><label><input type="checkbox"> <b>6.5 Energy Baseline (EnB)</b> is set from the review — and revised after major changes or when it no longer reflects reality</label></li>
+      <li><label><input type="checkbox"> <b>6.6 Data collection plan</b>: what data, how it is gathered, how often, and how accuracy is kept (meters calibrated)</label></li>
+    </ul>
+    <p class="lbl ev">🔍 EVIDENCE TO ASK FOR</p>
+    <ul class="plain"><li>Energy review report</li><li>SEU list with data behind it</li><li>EnPI and EnB calculations</li><li>Action plans with owners and dates</li><li>Meter list and calibration records</li></ul>
+    <p class="lbl nc">⚠️ COMMON FINDINGS</p>
+    <ul class="plain"><li>Energy review is old — never updated after new machines were installed</li><li>EnPI does not account for production volume, so "savings" are fake</li><li>Baseline never revised, so all comparisons are meaningless</li><li>Action plans with no owner or no date</li></ul>
+    <p class="prog">Clause progress: <b data-count>0 / 9</b></p>
+  </div>
+
+  <div class="card clause" data-clause>
+    <div class="chead"><span class="cnum">7</span><span class="cname">Support</span></div>
+    <p class="cmean">Give the system what it needs to run: people, skills, awareness, communication, and controlled documents.</p>
+    <p class="lbl">✅ MUST BE IN PLACE</p>
+    <ul class="tick">
+      <li><label><input type="checkbox"> Resources for the EnMS are provided (people, meters, budget)</label></li>
+      <li><label><input type="checkbox"> People who affect SEUs are <b>competent</b> — training or experience records kept</label></li>
+      <li><label><input type="checkbox"> Staff are <b>aware</b>: the policy, their part in it, and what happens if they don't follow it</label></li>
+      <li><label><input type="checkbox"> Internal and external <b>communication</b> about the EnMS is planned — including a way for staff to suggest improvements</label></li>
+      <li><label><input type="checkbox"> <b>Documented information</b> is controlled: right version, approved, protected, old versions removed</label></li>
+    </ul>
+    <p class="lbl ev">🔍 EVIDENCE TO ASK FOR</p>
+    <ul class="plain"><li>Training records for SEU operators</li><li>Briefing / toolbox-talk records</li><li>Document register with versions</li></ul>
+    <p class="lbl nc">⚠️ COMMON FINDINGS</p>
+    <ul class="plain"><li>Old, unapproved work instructions still used at the machine</li><li>New operator never trained, no record</li></ul>
+  </div>
+
+  <div class="card clause" data-clause>
+    <div class="chead"><span class="cnum">8</span><span class="cname">Operation</span></div>
+    <p class="cmean">Run the plant the energy-saving way — every day, not just on audit day. Includes design and buying.</p>
+    <p class="lbl">✅ MUST BE IN PLACE</p>
+    <ul class="tick">
+      <li><label><input type="checkbox"> Operating criteria are set for SEUs (e.g. setpoints, schedules, load limits) so they run efficiently</label></li>
+      <li><label><input type="checkbox"> Criteria are <b>communicated</b> to the people who run the equipment</label></li>
+      <li><label><input type="checkbox"> Operations are controlled to the criteria — and records kept so the organisation is confident it happened</label></li>
+      <li><label><input type="checkbox"> Planned changes are controlled; unintended changes are reviewed for energy impact</label></li>
+      <li><label><input type="checkbox"> <b>8.2 Design:</b> for new or renovated facilities and equipment, energy performance over the working life is considered — and results documented</label></li>
+      <li><label><input type="checkbox"> <b>8.3 Procurement:</b> energy performance is one of the buying criteria for energy-using products, equipment and services — and suppliers are told this</label></li>
+    </ul>
+    <p class="lbl ev">🔍 EVIDENCE TO ASK FOR</p>
+    <ul class="plain"><li>Operating procedures / setpoint lists for SEUs</li><li>Design review records for the last big project</li><li>Purchase specs showing energy criteria</li></ul>
+    <p class="lbl nc">⚠️ COMMON FINDINGS</p>
+    <ul class="plain"><li>Cheapest motor bought with no energy check — costs more for 15 years</li><li>Setpoints exist but night shift runs different settings</li></ul>
+    <p class="prog">Clause progress: <b data-count>0 / 6</b></p>
+  </div>
+
+  <div class="card clause" data-clause>
+    <div class="chead"><span class="cnum">9</span><span class="cname">Performance Evaluation</span></div>
+    <p class="cmean">Check the system actually works: measure the numbers, audit yourself, and let the bosses review it.</p>
+    <p class="lbl">✅ MUST BE IN PLACE</p>
+    <ul class="tick">
+      <li><label><input type="checkbox"> <b>9.1</b> Monitoring and measurement plan is followed: EnPIs, SEU operation, action plan progress, actual vs expected consumption</label></li>
+      <li><label><input type="checkbox"> Significant deviations from expected energy performance are <b>investigated</b> and acted on</label></li>
+      <li><label><input type="checkbox"> Measuring equipment is accurate and calibrated</label></li>
+      <li><label><input type="checkbox"> <b>9.1.2</b> Compliance with legal and other requirements is evaluated at planned intervals</label></li>
+      <li><label><input type="checkbox"> <b>9.2 Internal audit</b> done at planned intervals: programme set, auditors impartial, results reported to management, corrections made</label></li>
+      <li><label><input type="checkbox"> <b>9.3 Management review</b> held: inputs include EnPI trends, audit results, compliance status, action plan progress</label></li>
+      <li><label><input type="checkbox"> Management review outputs recorded: improvement actions, changes to policy/objectives, resources needed</label></li>
+    </ul>
+    <p class="lbl ev">🔍 EVIDENCE TO ASK FOR</p>
+    <ul class="plain"><li>EnPI trend charts vs baseline</li><li>Deviation investigation notes</li><li>Internal audit programme and reports</li><li>Management review minutes</li></ul>
+    <p class="lbl nc">⚠️ COMMON FINDINGS</p>
+    <ul class="plain"><li>Data collected but nobody looks at it — a big deviation sat unexplained for months</li><li>Internal audit done by the same person who runs the system (not impartial)</li><li>Management review held but no decisions recorded</li></ul>
+    <p class="prog">Clause progress: <b data-count>0 / 7</b></p>
+  </div>
+
+  <div class="card clause" data-clause>
+    <div class="chead"><span class="cnum">10</span><span class="cname">Improvement</span></div>
+    <p class="cmean">When something goes wrong, fix the root cause — and prove energy performance keeps getting better.</p>
+    <p class="lbl">✅ MUST BE IN PLACE</p>
+    <ul class="tick">
+      <li><label><input type="checkbox"> <b>10.1</b> Nonconformities are reacted to: correction made and consequences handled</label></li>
+      <li><label><input type="checkbox"> Root cause is found — and checked whether the same problem exists elsewhere</label></li>
+      <li><label><input type="checkbox"> Corrective action is reviewed to confirm it worked</label></li>
+      <li><label><input type="checkbox"> <b>10.2</b> The organisation can <b>demonstrate continual improvement</b> of energy performance — the EnPI vs EnB trend proves it</label></li>
+    </ul>
+    <p class="lbl ev">🔍 EVIDENCE TO ASK FOR</p>
+    <ul class="plain"><li>Nonconformity / corrective action records</li><li>Year-on-year EnPI vs baseline comparison</li></ul>
+    <p class="lbl nc">⚠️ COMMON FINDINGS</p>
+    <ul class="plain"><li>Same finding closed three times — root cause never fixed</li><li>Claims improvement but the numbers show none</li></ul>
+    <p class="prog">Clause progress: <b data-count>0 / 4</b></p>
+  </div>
+
+  <h2>Audit Basics — Know These Too</h2>
+  <div class="card">
+    <p class="lbl" style="margin-top:0;">WHO AUDITS WHOM</p>
+    <ul class="plain">
+      <li><b>1st party</b> — you audit your own organisation (internal audit)</li>
+      <li><b>2nd party</b> — a customer audits its supplier</li>
+      <li><b>3rd party</b> — an independent certification body audits you (this is how certificates are issued)</li>
+    </ul>
+    <p class="lbl">HOW FINDINGS ARE GRADED (CQI / IRCA)</p>
+    <div class="grade">
+      <div class="g major"><b>🔴 Major Nonconformity</b><span>A whole requirement is missing or broken — or many small failures add up. The system cannot be trusted. Certificate blocked until fixed.</span></div>
+      <div class="g minor"><b>🟡 Minor Nonconformity</b><span>One isolated lapse. The system mostly works. Fix it by an agreed date.</span></div>
+      <div class="g ofi"><b>🟢 OFI — Opportunity for Improvement</b><span>Not a failure. A suggestion that would make the system better.</span></div>
+    </div>
+  </div>
+
+  <h2>⭐ Exam Favourites</h2>
+  <div class="star">
+    <ul>
+      <li><b>Clause 6 is the heart</b> — energy review (6.3), EnPIs (6.4), baseline (6.5), data plan (6.6). Most exam questions live here.</li>
+      <li>Know the difference: <b>EnPI</b> = the score now · <b>EnB</b> = the "before" line you compare against.</li>
+      <li>A baseline must be <b>revised</b> after major changes — an old baseline makes every "saving" a lie.</li>
+      <li><b>Continual improvement of energy performance</b> must be demonstrated with numbers, not words (Clause 10.2).</li>
+      <li>Design (8.2) and Procurement (8.3) are small clauses that examiners love — cheap to learn, easy marks.</li>
+      <li>Amendment 1:2024 — <b>climate change</b> now appears in Clauses 4.1 and 4.2.</li>
+    </ul>
+  </div>
+
+  <p class="foot">Built for Ferris — from ISO 50001:2018 (Energy management systems — Requirements with guidance for use).<br>
+  Companion pages: <a href="iso-50001-first-principles.html">First Principles</a> · <a href="iso-50001-process-flow.html">Process Flow</a></p>
+
+</div>
+<script>
+  function refresh(){
+    var all = document.querySelectorAll('ul.tick input[type=checkbox]');
+    var done = 0; all.forEach(function(b){ if(b.checked) done++; });
+    document.getElementById('totalCount').textContent = done + ' / ' + all.length;
+    document.getElementById('totalFill').style.width = (all.length ? (done/all.length*100) : 0) + '%';
+    document.querySelectorAll('[data-clause]').forEach(function(card){
+      var boxes = card.querySelectorAll('ul.tick input[type=checkbox]');
+      var d = 0; boxes.forEach(function(b){ if(b.checked) d++; });
+      var el = card.querySelector('[data-count]');
+      if(el) el.textContent = d + ' / ' + boxes.length;
+    });
+  }
+  document.querySelectorAll('ul.tick input[type=checkbox]').forEach(function(b){ b.addEventListener('change', refresh); });
+  refresh();
+</script>
+</body>
+</html>
