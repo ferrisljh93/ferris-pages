@@ -6,22 +6,27 @@
 <title>ISO 50001 Lead Auditor — Workshop Answers 1–20</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.55; padding: 16px; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.65; padding: 12px; font-size: 15.5px; }
   .wrap { max-width: 860px; margin: 0 auto; }
   header { text-align: center; padding: 22px 10px 8px; }
   header h1 { font-size: 26px; color: #facc15; }
   header p { color: #94a3b8; font-size: 14px; margin-top: 6px; }
-  nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 14px 0 20px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 14px 0 12px; position: sticky; top: 0; background: #0f172a; padding: 8px 0; z-index: 20; }
   nav a { background: #1e293b; color: #7dd3fc; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; }
-  section { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
-  section h2 { font-size: 19px; color: #facc15; margin-bottom: 4px; }
+  details { background: #1e293b; border: 1px solid #334155; border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+  summary { font-size: 17px; font-weight: 700; color: #facc15; padding: 15px 16px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "▸"; float: right; color: #7dd3fc; }
+  details[open ] summary::after { content: "▾"; }
+  details[open ] summary { border-bottom: 1px solid #334155; }
+  .body { padding: 14px 16px 16px; }
   .want { background: #0f172a; border-left: 4px solid #38bdf8; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin: 10px 0 12px; }
   .want b { color: #7dd3fc; }
   h3 { font-size: 15px; color: #7dd3fc; margin: 14px 0 6px; }
-  p, li { font-size: 14.5px; }
+  p, li { font-size: 15px; }
   ul, ol { margin: 6px 0 6px 20px; }
   li { margin-bottom: 4px; }
-  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; display: block; overflow-x: auto; }
   th, td { border: 1px solid #334155; padding: 7px 9px; text-align: left; vertical-align: top; }
   th { background: #0f172a; color: #facc15; }
   .term { color: #facc15; font-weight: 700; white-space: nowrap; }
@@ -53,9 +58,15 @@
 <nav>
   <a href="#w1">W1 Terms</a><a href="#w2">W2 Policy</a><a href="#w3">W3 Cl 4·5·6</a><a href="#w4">W4 Cl 7·8</a><a href="#w5">W5 Turtle</a><a href="#w6">W6 Cert/Accred</a><a href="#w7">W7 Flash Cards</a><a href="#w8">W8 Competence</a><a href="#w9">W9 Cl 9·10</a><a href="#w10">W10 Stage 1</a><a href="#w11">W11 Audit Plan</a><a href="#w12">W12 Opening</a><a href="#w13">W13 Cert Process</a><a href="#w14">W14 Role Play</a><a href="#w15">W15 Evidence</a><a href="#w16">W16 Findings</a><a href="#w19">W19 Cl 8·9·10</a><a href="#w20">W20 Closing</a>
 </nav>
+<div style="text-align:center;margin-bottom:14px">
+  <button onclick="document.querySelectorAll('details').forEach(function(d){d.open=true})" style="background:#1e293b;color:#7dd3fc;border:1px solid #334155;border-radius:999px;padding:7px 16px;font-size:13.5px;margin:0 4px;cursor:pointer">Open all</button>
+  <button onclick="document.querySelectorAll('details').forEach(function(d){d.open=false})" style="background:#1e293b;color:#7dd3fc;border:1px solid #334155;border-radius:999px;padding:7px 16px;font-size:13.5px;margin:0 4px;cursor:pointer">Close all</button>
+  <p style="font-size:13px;color:#94a3b8;margin-top:8px">Tap a workshop title to open it — one at a time, no long scroll.</p>
+</div>
 
-<section>
-  <h2>The Whole Standard in One Picture — PDCA</h2>
+<details open>
+  <summary>The Whole Standard in One Picture — PDCA</summary>
+  <div class="body">
   <svg viewBox="0 0 420 300" style="width:100%;max-width:430px;display:block;margin:10px auto" role="img" aria-label="PDCA cycle of ISO 50001">
     <path d="M210,150 L210,55 A95,95 0 0 1 305,150 Z" fill="#1d4ed8"/>
     <path d="M210,150 L305,150 A95,95 0 0 1 210,245 Z" fill="#15803d"/>
@@ -77,10 +88,11 @@
     <text x="210" y="172" text-anchor="middle" font-size="9" fill="#e2e8f0">performance</text>
     <text x="210" y="282" text-anchor="middle" font-size="11" fill="#94a3b8">The wheel never stops — every turn should improve energy performance.</text>
   </svg>
-</section>
+</div></details>
 
-<section id="w1">
-  <h2>Workshop 1 — Terms &amp; Definitions (Matching)</h2>
+<details id="w1">
+  <summary>Workshop 1 — Terms &amp; Definitions (Matching)</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Match each term (A–T) to its correct ISO 50001:2018 Clause 3 definition.</div>
   <table>
     <tr><th>Term</th><th>Definition</th></tr>
@@ -106,10 +118,11 @@
     <tr><td class="term">T — Continual improvement</td><td>Recurring activity to enhance performance</td></tr>
   </table>
   <div class="tip"><b>Exam hooks:</b> Performance = the <b>results</b>; EnPI = the <b>ruler</b>. Energy <b>use</b> = how energy is applied; energy <b>consumption</b> = how much. Relevant variable <b>changes</b> routinely; static factor does <b>not</b>.</div>
-</section>
+</div></details>
 
-<section id="w2">
-  <h2>Workshop 2 — Star Engineering Energy Policy vs Clause 5.2</h2>
+<details id="w2">
+  <summary>Workshop 2 — Star Engineering Energy Policy vs Clause 5.2</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Read the Star Engineering Co. Ltd energy policy and identify what is missing or not conforming against ISO 50001:2018 Clause 5.2.</div>
   <h3>What conforms</h3>
   <ul>
@@ -131,10 +144,11 @@
     <li><b>Availability to interested parties not addressed</b> — no statement that the policy is communicated within the organisation and available to interested parties, as appropriate.</li>
   </ol>
   <div class="tip"><b>Auditor's line:</b> "A policy can sound good and still fail 5.2 — check it commitment by commitment against the clause, not by feel."</div>
-</section>
+</div></details>
 
-<section id="w3">
-  <h2>Workshop 3 — What to Verify: Clauses 4, 5 and 6</h2>
+<details id="w3">
+  <summary>Workshop 3 — What to Verify: Clauses 4, 5 and 6</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> As an EnMS auditor, list what you would verify when auditing Clauses 4, 5 and 6.</div>
   <h3>Clause 4 — Context of the organisation</h3>
   <ul>
@@ -169,10 +183,11 @@
     <div class="fbox"><b>6.2 Objectives, targets &amp; action plans</b><br>What will improve, by when, by whom</div>
   </div>
   <p style="font-size:13.5px;color:#94a3b8;text-align:center">The <b>6.6 energy data collection plan</b> feeds every step — no data, no chain. Break one link (e.g. no EnB) and performance can never be proven.</p>
-</section>
+</div></details>
 
-<section id="w4">
-  <h2>Workshop 4 — What to Verify: Clauses 7 and 8</h2>
+<details id="w4">
+  <summary>Workshop 4 — What to Verify: Clauses 7 and 8</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> As an EnMS auditor, list what you would verify when auditing Clauses 7 and 8.</div>
   <h3>Clause 7 — Support</h3>
   <ul>
@@ -190,10 +205,11 @@
     <li><b>8.2 Design</b> — energy performance considered in design of new, modified and renovated facilities, equipment and processes; design results retained</li>
     <li><b>8.3 Procurement</b> — purchasing specifications include energy performance; suppliers informed that energy performance is an evaluation criterion; lifetime operating cost considered for major purchases</li>
   </ul>
-</section>
+</div></details>
 
-<section id="w5">
-  <h2>Workshop 5 — Turtle Diagram: Chilled Water System (SEU)</h2>
+<details id="w5">
+  <summary>Workshop 5 — Turtle Diagram: Chilled Water System (SEU)</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Draw a turtle diagram (process approach) for one SEU — here, the chilled water system.</div>
   <svg viewBox="0 0 420 580" style="width:100%;max-width:560px;display:block;margin:14px auto" role="img" aria-label="Turtle diagram for the chilled water system">
     <!-- neck and spine -->
@@ -277,10 +293,11 @@
     <tr><td class="term">RESULTS — Performance measures</td><td>System efficiency in <b>kW/RT</b> · chiller COP · approach temperatures · EnPI trend against the EnB · number of breakdowns / complaints</td></tr>
   </table>
   <div class="tip"><b>How to say it:</b> "Inputs in, outputs out, with what, with whom, how controlled, and how we know it performed — that is the whole turtle."</div>
-</section>
+</div></details>
 
-<section id="w6">
-  <h2>Workshop 6 — Certification vs Accreditation</h2>
+<details id="w6">
+  <summary>Workshop 6 — Certification vs Accreditation</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Explain the difference between certification and accreditation, and the process for each.</div>
   <table>
     <tr><th></th><th>Certification</th><th>Accreditation</th></tr>
@@ -319,10 +336,11 @@
     <li>Annual surveillance and periodic reassessment</li>
   </ol>
   <div class="tip"><b>Do not mix up:</b> CQI/IRCA certifies <b>auditors</b> (people). Accreditation bodies sit above CBs. IAF is the global association of accreditation bodies. Short version: <b>"CBs certify companies; ABs accredit CBs."</b></div>
-</section>
+</div></details>
 
-<section id="w7">
-  <h2>Workshop 7 — Flash Cards: Who Does What (ISO 19011)</h2>
+<details id="w7">
+  <summary>Workshop 7 — Flash Cards: Who Does What (ISO 19011)</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Sort each statement under the correct role: Auditor, Audit Team, Auditee, or Audit Client.</div>
   <div class="cols">
     <div class="mini"><h4>AUDIT CLIENT</h4>
@@ -367,10 +385,11 @@
       </ul>
     </div>
   </div>
-</section>
+</div></details>
 
-<section id="w8">
-  <h2>Workshop 8 — Auditor Competence (ISO 19011 Clause 7)</h2>
+<details id="w8">
+  <summary>Workshop 8 — Auditor Competence (ISO 19011 Clause 7)</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Show what an auditor must <b>know</b> (competence/knowledge), what an auditor must be able to <b>do</b> (skills), and the personal <b>behaviours</b> an auditor must show.</div>
   <div class="cols">
     <div class="mini"><h4>KNOW — Knowledge</h4>
@@ -396,10 +415,11 @@
   <h3>BE — Personal behaviours (ISO 19011:2018 — all 13)</h3>
   <p>Ethical · Open-minded · Diplomatic · Observant · Perceptive · Versatile · Tenacious · Decisive · Self-reliant · Acting with fortitude · Open to improvement · Culturally sensitive · Collaborative</p>
   <div class="tip"><b>How competence is gained:</b> education, training, work experience and audit experience — then evaluated against set criteria and maintained through continuing development and regular audits.</div>
-</section>
+</div></details>
 
-<section id="w9">
-  <h2>Workshop 9 — What to Verify: Clauses 9 and 10</h2>
+<details id="w9">
+  <summary>Workshop 9 — What to Verify: Clauses 9 and 10</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> As an EnMS auditor, list what you would verify when auditing Clauses 9 and 10.</div>
   <h3>Clause 9 — Performance evaluation</h3>
   <ul>
@@ -413,10 +433,11 @@
     <li><b>10.1 Nonconformity and corrective action</b> — NC log; corrections made; root cause determined; corrective action implemented; effectiveness of the action reviewed</li>
     <li><b>10.2 Continual improvement</b> — energy performance data over time showing the EnMS and energy performance continually improve (EnPI trend against EnB)</li>
   </ul>
-</section>
+</div></details>
 
-<section id="w10">
-  <h2>Workshop 10 — Stage 1 Document Review</h2>
+<details id="w10">
+  <summary>Workshop 10 — Stage 1 Document Review</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> You are the audit team leader preparing a Stage 1 audit. List the documents you would ask the organisation to present, and what Stage 1 must achieve.</div>
   <h3>Purpose of Stage 1</h3>
   <ul>
@@ -441,10 +462,11 @@
     <li>Site layout, process flow diagram and energy flow diagram</li>
   </ol>
   <div class="tip"><b>Output:</b> a Stage 1 report listing areas of concern, and a readiness decision — proceed to Stage 2, or correct the gaps first. Stage 1 findings are "areas of concern", not yet NCs.</div>
-</section>
+</div></details>
 
-<section id="w11">
-  <h2>Workshop 11 — Two-Day Stage 2 Audit Plan (Best Engineering)</h2>
+<details id="w11">
+  <summary>Workshop 11 — Two-Day Stage 2 Audit Plan (Best Engineering)</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Prepare a 2-day Stage 2 audit plan for the case study company, covering all clauses, with times, auditors and areas.</div>
   <table>
     <tr><th style="width:16%">Time</th><th>Day 1</th><th>Day 2</th></tr>
@@ -458,10 +480,11 @@
     <tr><td>17:00–17:30</td><td>Day 1 summary to the auditee</td><td><b>Closing meeting</b></td></tr>
   </table>
   <div class="tip"><b>Plan rules:</b> nobody audits their own work · the auditee provides guides · every clause and every SEU is covered · times are a guide — the team leader adjusts and informs the auditee.</div>
-</section>
+</div></details>
 
-<section id="w12">
-  <h2>Workshop 12 — Opening Meeting</h2>
+<details id="w12">
+  <summary>Workshop 12 — Opening Meeting</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> State the purpose of the opening meeting and what it must cover (ISO 19011:2018).</div>
   <h3>Purpose</h3>
   <p>Confirm that everyone agrees on the audit objectives, scope, criteria and plan before the audit starts — so there are <b>no surprises</b> later.</p>
@@ -483,10 +506,11 @@
   </ol>
   <div class="script"><b>Opening line:</b> "Good morning. Thank you for your time. The purpose of this audit is to determine whether your energy management system conforms to ISO 50001:2018, and whether it is effectively implemented and maintained."</div>
   <div class="script"><b>If they ask "Will we pass?":</b> "The audit team does not decide. We report our findings and make a recommendation — the certification decision is made by the certification body."</div>
-</section>
+</div></details>
 
-<section id="w13">
-  <h2>Workshop 13 — The Certification Process</h2>
+<details id="w13">
+  <summary>Workshop 13 — The Certification Process</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Describe the full certification process, from application to recertification.</div>
   <ol>
     <li><b>Application and review</b> — the CB confirms scope, sites and headcount, and calculates audit duration (ISO 50003)</li>
@@ -510,10 +534,11 @@
     <div class="fbox"><b>8 · Recertification audit</b><br>Before expiry — the 3-year cycle repeats</div>
   </div>
   <div class="tip"><b>Key point:</b> the audit team only <b>recommends</b>. The certification body <b>decides</b>. A certificate can be suspended or withdrawn if Major NCs are not closed or surveillance is refused.</div>
-</section>
+</div></details>
 
-<section id="w14">
-  <h2>Workshop 14 — Role Play: Opening Meeting (Demonstration)</h2>
+<details id="w14">
+  <summary>Workshop 14 — Role Play: Opening Meeting (Demonstration)</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> In groups, prepare and present an opening meeting. The tutor nominates one presenter and plays the role of management. The presenter must state the audit objectives.</div>
   <h3>The 4 audit objectives — say these</h3>
   <ol>
@@ -526,10 +551,11 @@
   <p>Introductions → purpose → confirm objectives, scope and criteria → confirm the audit plan → guides and facilities → sampling method → findings grading (Major / Minor / OFI) and "no surprises" → confidentiality → safety and logistics → daily debriefs and communication channel → closing meeting time → after the audit: report, corrective action timelines, certification decision is made by the CB → questions.</p>
   <div class="script"><b>Opening line:</b> "Good morning, I am the audit team leader. Thank you for receiving us. The purpose of this audit is to determine whether your energy management system conforms to ISO 50001:2018, whether it is effectively implemented, and whether energy performance is improving."</div>
   <div class="script"><b>Closing line:</b> "Findings will be based only on objective evidence. There will be no surprises at the closing meeting — anything we find, we will discuss with you as we go."</div>
-</section>
+</div></details>
 
-<section id="w15">
-  <h2>Workshop 15 — Audit Evidence &amp; Audit Trail</h2>
+<details id="w15">
+  <summary>Workshop 15 — Audit Evidence &amp; Audit Trail</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Part 1 — as Team Leader at Stage 2, list the evidence you would seek for the Energy Review, EnPIs and EnBs. Part 2 — build the audit trail for the boiler scenario.</div>
   <h3>Part 1 — Evidence to seek</h3>
   <p><b>Energy Review <span class="cl">(6.3)</span></b></p>
@@ -581,10 +607,11 @@
     <div class="fbox"><b>6 · Maintenance plan &amp; records?</b> <span class="cl">(8.1)</span></div>
   </div>
   <div class="tip"><b>Likely finding:</b> an SEU operated with no operating criteria established or communicated — <span class="cl">NC, Clause 8.1</span>. Minor if isolated to this boiler; Major if the same gap appears on other SEUs.</div>
-</section>
+</div></details>
 
-<section id="w16">
-  <h2>Workshop 16 — Classification of Findings (10 Scenarios)</h2>
+<details id="w16">
+  <summary>Workshop 16 — Classification of Findings (10 Scenarios)</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> For each scenario give the clause reference, NCR Yes or No, and — if Yes — the NCR statement; if No — the additional information you would need. Then complete NCR forms for any two NCs.</div>
   <h3>The three grades — how serious is it?</h3>
   <div class="bar" style="background:#dc2626;width:100%">MAJOR NC — requirement not met, or the system is broken / absent. Blocks certification.</div>
@@ -615,10 +642,11 @@
   <i>Sample root cause:</i> Contractor induction does not cover EnMS awareness.<br>
   <i>Sample corrective action:</i> Add EnMS awareness to contractor induction; brief all current contract staff; verify by interview.</p>
   <div class="tip"><b>Form rule:</b> the auditor fills the audit details, description, evidence and clause. <b>Root cause and corrective action are the auditee's boxes.</b> Follow-up audit, verification and NCR status stay blank until the follow-up.</div>
-</section>
+</div></details>
 
-<section id="w19">
-  <h2>Workshop 19 — Audit Role Play: Clauses 8, 9 and 10 (Best Engineering)</h2>
+<details id="w19">
+  <summary>Workshop 19 — Audit Role Play: Clauses 8, 9 and 10 (Best Engineering)</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Audit the case study documents for Clauses 8, 9 and 10. Collect evidence, compare it with the audit criteria, raise NCs if required, and declare your audit conclusion as a group. The tutor plays the auditee.</div>
   <h3>Findings — Clauses 8, 9, 10</h3>
   <table>
@@ -642,10 +670,11 @@
     <li><span class="cl">10.2</span> — Show me energy performance improving over time, EnPI against EnB</li>
   </ul>
   <div class="tip"><b>Group conclusion for Clauses 8, 9, 10:</b> one Major NC (9.1.2) — compliance evaluation, a legal-risk area, has never been performed. These clauses are <b>not effectively implemented</b>. Full findings for all clauses: the Stage 1 findings page — 25 findings, 3 Major, 16 Minor, 6 OFI.</div>
-</section>
+</div></details>
 
-<section id="w20">
-  <h2>Workshop 20 — Case Study Presentation: Closing Meeting &amp; Audit Conclusion</h2>
+<details id="w20">
+  <summary>Workshop 20 — Case Study Presentation: Closing Meeting &amp; Audit Conclusion</summary>
+  <div class="body">
   <div class="want"><b>What they want:</b> Using the evidence and findings from the earlier exercises, hold a formal closing meeting and declare your audit conclusion in front of the class. Others may ask questions on the findings.</div>
   <h3>Closing meeting — run it in this order</h3>
   <ol>
@@ -663,12 +692,15 @@
   <h3>The audit conclusion — Best Engineering</h3>
   <div class="script">"Based on the evidence sampled, the energy management system is documented but <b>not effectively implemented</b>. We raised <b>25 findings: 3 Major nonconformities</b> — the energy review has never been properly documented (6.3), no energy baseline has been established (6.5), and evaluation of compliance has never been performed (9.1.2) — together with 16 Minor nonconformities and 6 opportunities for improvement. Because Major nonconformities are open, the audit team <b>cannot recommend certification</b> at this time. Once the Major nonconformities are corrected and the corrective actions are verified as effective, a follow-up audit can be arranged. The final certification decision rests with the certification body."</div>
   <div class="tip"><b>If challenged on a finding:</b> answer with the formula — <b>requirement</b> (quote the clause) + <b>evidence</b> (what you saw) + <b>gap</b> (the difference between the two). Never argue from opinion.</div>
-</section>
+</div></details>
 
 <footer>
   Workshops 17 and 18 sheets were not in the photos sent — send them and they will be added here.<br>
   Companion page: ISO 50001 Audit Checklist · Best Engineering Stage 1 Findings (25 findings with evidence photos)
 </footer>
 </div>
+<script>
+document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){var t=document.querySelector(a.getAttribute('href'));if(t&&t.tagName==='DETAILS'){t.open=true;}});});
+</script>
 </body>
 </html>
