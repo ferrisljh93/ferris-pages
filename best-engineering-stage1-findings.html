@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Engineering Pte Ltd — Stage 1 Findings (ISO 50001:2018)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f4f6f8; color: #1c262c; line-height: 1.45; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 48px; }
+  h1 { font-size: 26px; margin: 6px 0 4px; }
+  h2 { font-size: 20px; margin: 30px 0 10px; border-bottom: 3px solid #1565c0; padding-bottom: 4px; }
+  .sub { color: #5a6b74; font-size: 15px; margin: 0 0 14px; }
+  .info { background: #fff; border: 1px solid #d7dee3; border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+  .info b { color: #0d47a1; }
+  .counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 4px; }
+  .chip { border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px; color: #fff; }
+  .chip.major { background: #c62828; }
+  .chip.minor { background: #ef6c00; }
+  .chip.ofi { background: #546e7a; }
+  .chip.total { background: #1565c0; }
+  .card { background: #fff; border: 1px solid #d7dee3; border-left: 8px solid #90a4ae; border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+  .card.major { border-left-color: #c62828; }
+  .card.minor { border-left-color: #ef6c00; }
+  .card.ofi { border-left-color: #546e7a; }
+  .card h3 { margin: 2px 0 6px; font-size: 17px; }
+  .badges { margin-bottom: 6px; }
+  .badge { display: inline-block; border-radius: 6px; padding: 2px 9px; font-size: 13px; font-weight: 700; color: #fff; margin-right: 6px; }
+  .badge.clause { background: #1565c0; }
+  .badge.major { background: #c62828; }
+  .badge.minor { background: #ef6c00; }
+  .badge.ofi { background: #546e7a; }
+  .card p { margin: 5px 0; font-size: 15px; }
+  .lbl { font-weight: 700; color: #37474f; }
+  .conclusion { background: #ffebee; border: 2px solid #c62828; border-radius: 10px; padding: 14px 18px; margin-top: 28px; }
+  .conclusion h2 { border: none; margin-top: 0; color: #b71c1c; }
+  .script { background: #e8f5e9; border: 1px solid #66bb6a; border-radius: 10px; padding: 14px 18px; margin-top: 20px; }
+  .script h2 { border: none; margin-top: 0; color: #2e7d32; }
+  ul { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 3px 0; font-size: 15px; }
+  .foot { color: #78909c; font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🔍 Best Engineering Pte Ltd — Stage 1 Document Review</h1>
+<p class="sub">Findings by the Lead Auditor · ISO 50001:2018 Energy Management System</p>
+
+<div class="info">
+  <b>Organisation:</b> Best Engineering Pte Ltd (BEPL) — manufacturing and supply of automobile components<br>
+  <b>Audit type:</b> Stage 1 — documentation review (readiness check for Stage 2)<br>
+  <b>Documents reviewed:</b> EnMS Apex Manual (EnMS/MNL, Issue 01) · Legal Register EnMS/D/01 · Process Flow EnMS/D/02 · Process Mapping EnMS/D/03 · Energy Team EnMS/D/04 · Risk Matrix EnMS/D/05 · Operating Procedures EnMS/D/07-1 to 07-4 · Procurement EnMS/D/08 · Energy Review Method EnMS/D/09 · EnPI Method EnMS/D/10 · Data Collection Plan EnMS/D/11 · Audit Schedule EnMS/D/12 · Audit Plan EnMS/D/13 · Forms EnMS/F/01 to F/08<br>
+  <b>How to read the grades:</b> At Stage 1 these are <b>areas of concern</b>. The grade shown is the grade each one would carry at Stage 2 if it is still there.
+</div>
+
+<div class="counts">
+  <span class="chip total">24 findings</span>
+  <span class="chip major">3 Major</span>
+  <span class="chip minor">19 Minor</span>
+  <span class="chip ofi">2 OFI</span>
+</div>
+
+<h2>🔴 The Major Findings — the system is not ready for Stage 2</h2>
+
+<div class="card major">
+  <div class="badges"><span class="badge clause">Clause 6.3</span><span class="badge major">MAJOR</span></div>
+  <h3>F-01 · The energy review was never actually done — the records are blank forms</h3>
+  <p><span class="lbl">Evidence:</span> EnMS/F/02 (past energy consumption data sheets for 2017 and 2018 — electricity, furnace oil, coal, LPG) is completely empty. EnMS/F/03 (identification of SEUs), F/04 (variables affecting SEUs), F/05 (current energy performance of SEUs) and F/06 (opportunities for improvement) are also blank templates. Only F/01 holds summary totals.</p>
+  <p><span class="lbl">Requirement:</span> Clause 6.3 — the organisation shall conduct and document an energy review: analyse energy use, identify SEUs, determine their energy performance and variables, and identify improvement opportunities.</p>
+  <p><span class="lbl">Why it matters:</span> The energy review is the heart of the whole EnMS. Without it, there is no proof the SEUs, baselines and objectives are based on real data.</p>
+</div>
+
+<div class="card major">
+  <div class="badges"><span class="badge clause">Clause 6.5</span><span class="badge major">MAJOR</span></div>
+  <h3>F-02 · No energy baseline (EnB) has been established</h3>
+  <p><span class="lbl">Evidence:</span> EnMS/F/08 (Energy Baselines — facility level and SEU level, electricity and furnace oil) is a completely blank form. No baseline value exists for any energy source.</p>
+  <p><span class="lbl">Requirement:</span> Clause 6.5 — the organisation shall establish an energy baseline using the information from the energy review.</p>
+  <p><span class="lbl">Why it matters:</span> With no baseline, energy performance improvement cannot be measured at all — the main promise of ISO 50001 cannot be shown.</p>
+</div>
+
+<div class="card major">
+  <div class="badges"><span class="badge clause">Clause 9.1.2</span><span class="badge major">MAJOR</span></div>
+  <h3>F-03 · Compliance with legal requirements was never evaluated</h3>
+  <p><span class="lbl">Evidence:</span> The Compliance Evaluation Checklist inside EnMS/D/01 is completely blank — no requirement is listed, nothing is ticked Yes or No, no remarks. The manual (§9.1.2) promises this evaluation will be done, but there is no record it ever happened.</p>
+  <p><span class="lbl">Requirement:</span> Clause 9.1.2 — the organisation shall evaluate compliance with legal and other requirements at planned intervals and retain documented information of the results.</p>
+  <p><span class="lbl">Why it matters:</span> The company cannot show it is meeting its Energy Conservation Act duties — a legal risk, not just a paperwork gap.</p>
+</div>
+
+<h2>🟠 Minor Findings</h2>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 7.5.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-04 · No document is approved — "Prepared By / Approved By" is blank everywhere</h3>
+  <p><span class="lbl">Evidence:</span> Every page of the Apex Manual and every D and F document has empty Prepared By and Approved By boxes. The manual's own §3.2 says the Director approves the cover page — the cover page approval is blank too.</p>
+  <p><span class="lbl">Requirement:</span> Clause 7.5.2 — documented information shall be reviewed and approved for suitability and adequacy.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 7.5.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-05 · Version identity is broken — and the manual is older than the standard</h3>
+  <p><span class="lbl">Evidence:</span> The cover page says Issue 01, issued 27.04.2018, while every page header says REV 00 dated 27/04/2019. The Revision Record Sheet is blank. ISO 50001:2018 was only published in August 2018 — a manual issued in April 2018, and a policy dated 1 July 2018, cannot have been written against it.</p>
+  <p><span class="lbl">Requirement:</span> Clause 7.5.2 — documented information shall have identification and description (e.g. date, version) and changes shall be controlled.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 7.5.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-06 · Pages cannot be identified — page numbers blank, section wrong</h3>
+  <p><span class="lbl">Evidence:</span> The "Page :" box is empty in every document header, and the "Section" box shows "0.1" on all pages, including the supporting documents.</p>
+  <p><span class="lbl">Requirement:</span> Clause 7.5.2 — documented information shall be identified so the right version of the right page can be found.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 7.5.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-07 · Annexure numbering is mixed up — and one annexure is missing</h3>
+  <p><span class="lbl">Evidence:</span> The contents page says Annexure-II is the Glossary, but two different lists (documented information D/09–D/13, and the Glossary itself) are both labelled Annexure-II. The organisation structure is promised as Annexure-IV (manual §3.1 and §5.3) but was not in the document set.</p>
+  <p><span class="lbl">Requirement:</span> Clause 7.5.2 / 7.5.3 — documented information shall be identified and controlled without confusion.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 4.3</span><span class="badge minor">MINOR</span></div>
+  <h3>F-08 · The EnMS scope has no boundaries</h3>
+  <p><span class="lbl">Evidence:</span> Manual §4.3 gives only one line — "Manufacturing and supply of Automobile components". No site or address, no facilities or areas inside the boundary, and no energy types included are stated.</p>
+  <p><span class="lbl">Requirement:</span> Clause 4.3 — the organisation shall determine the boundaries and applicability of the EnMS, and the scope shall be available as documented information.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 4.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-09 · Interested parties are listed, but their needs are not determined</h3>
+  <p><span class="lbl">Evidence:</span> Manual §4.2 lists 8 parties (government agency, customers, employees, suppliers…) but only describes ways needs *could* be found out. The actual needs and expectations of each party are not recorded, and it is not stated which of them become compliance obligations.</p>
+  <p><span class="lbl">Requirement:</span> Clause 4.2 — the organisation shall determine the interested parties and their relevant needs and expectations, and which become its compliance obligations.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 5.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-10 · Energy policy is unsigned and misses two required commitments</h3>
+  <p><span class="lbl">Evidence:</span> The policy page shows only the word "Director" with no signature, dated 1st July 2018. The policy does not commit to support **design activities** that consider energy performance improvement, and does not commit to support the **procurement of energy-efficient products and services**.</p>
+  <p><span class="lbl">Requirement:</span> Clause 5.2 — the energy policy shall include those commitments, be communicated, and be available as documented information.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 5.3</span><span class="badge minor">MINOR</span></div>
+  <h3>F-11 · The energy management team has no names</h3>
+  <p><span class="lbl">Evidence:</span> EnMS/D/04 lists 9 energy team roles (Energy Coordinator, SEU owners, HODs) but the Name column is blank for every row. Two different roles are both numbered "Sr. No. 2". The manual (§3.0) names John Adan as Energy Coordinator, but D/04 does not.</p>
+  <p><span class="lbl">Requirement:</span> Clause 5.3 — top management shall ensure responsibilities and authorities are assigned and communicated, and an energy management team is established.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 6.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-12 · One objective allows the company to break the law twice a year</h3>
+  <p><span class="lbl">Evidence:</span> The energy objectives table (manual §5.2 / §6.2) sets the target for "Compliance of Legal and other requirement" as "**Not more than 2 Per Year**" non-compliances.</p>
+  <p><span class="lbl">Requirement:</span> Clause 6.2 — objectives shall take into account compliance obligations. An objective that plans for legal non-compliance is not acceptable; the target must be zero.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 6.3 / 7.5</span><span class="badge minor">MINOR</span></div>
+  <h3>F-13 · Documents were copied from other companies' templates and never made site-specific</h3>
+  <p><span class="lbl">Evidence:</span> Energy costs are in Indian Rupees (EnMS/F/01); the energy review method refers to the "Business plan of BEPL Ltd, Nashik" (EnMS/D/09 — Nashik is in India); §6.2.1 talks about "conformity of food products" and "interested parties in food chain" (copied from a food-safety manual); the EnPI method lists "4 Roll Mixing and Extruding" machines (EnMS/D/10) that are not in this plant's process list; diesel is listed as an energy type (EnMS/D/03) but appears in no consumption record.</p>
+  <p><span class="lbl">Requirement:</span> Clause 6.3 — the energy review shall be based on this organisation's own data. Clause 7.5.2 — documents shall be reviewed for adequacy before use.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 6.4</span><span class="badge minor">MINOR</span></div>
+  <h3>F-14 · No EnPI values are recorded for any SEU</h3>
+  <p><span class="lbl">Evidence:</span> EnMS/F/07 (EnPI Evaluation Sheet) is completely blank. EnMS/D/10 describes EnPI *types* (e.g. kWh per kg of finished product) but no actual EnPI value is calculated anywhere for any SEU.</p>
+  <p><span class="lbl">Requirement:</span> Clause 6.4 — the organisation shall determine EnPIs that are appropriate for measuring and demonstrating energy performance.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 6.6</span><span class="badge minor">MINOR</span></div>
+  <h3>F-15 · The energy data collection plan is too thin, and calibration is not shown</h3>
+  <p><span class="lbl">Evidence:</span> EnMS/D/11 covers only 4 measurement points for the whole plant. Calibration status is recorded as "NA" (oil measuring stick, VMC meter) or just "OK" (weighing scale) — no calibration dates, certificates or accuracy evidence for any instrument.</p>
+  <p><span class="lbl">Requirement:</span> Clause 6.6 — the plan shall specify the data to be collected, how, and how accuracy and repeatability are ensured.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 7.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-16 · Competence needed for SEU work is not defined</h3>
+  <p><span class="lbl">Evidence:</span> Manual §7.2 talks about competence in general but sets no competence criteria for the roles that affect SEUs (furnace operators, compressor operators, energy team). The company's own risk matrix (EnMS/D/05, item 8) admits the risk of a "non-qualified and non-competent team of internal auditors".</p>
+  <p><span class="lbl">Requirement:</span> Clause 7.2 — the organisation shall determine the necessary competence of persons whose work affects energy performance and the EnMS.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 7.4</span><span class="badge minor">MINOR</span></div>
+  <h3>F-17 · Communication section is mixed up, and staff have no way to suggest improvements</h3>
+  <p><span class="lbl">Evidence:</span> The manual has two sections numbered 7.4.2. The one headed "External Communication" actually contains the internal communication content. Nothing in §7.4 gives people working for the company a way to comment on or suggest improvements to the EnMS.</p>
+  <p><span class="lbl">Requirement:</span> Clause 7.4.1 — internal communication shall include a process for persons to make comments or suggest improvements to the EnMS.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 9.1.1</span><span class="badge minor">MINOR</span></div>
+  <h3>F-18 · The "significant deviation" trigger is set far too wide — ±20%</h3>
+  <p><span class="lbl">Evidence:</span> Manual §8.1 and §9.1 both set the significant deviation criteria at ±20% of the baseline value. Action is only required after energy performance has already drifted by one fifth.</p>
+  <p><span class="lbl">Requirement:</span> Clause 9.1.1 — the organisation shall investigate and respond to significant deviations in energy performance. A 20% trigger cannot catch real problems in time.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 6.1.3</span><span class="badge minor">MINOR</span></div>
+  <h3>F-19 · The legal register is not reliable</h3>
+  <p><span class="lbl">Evidence:</span> EnMS/D/01 names the "Energy Conservation Act **2013**" (the Act is from 2012); the requirement column is left as "Section ...." with the actual sections blank; the bottom list is the amendment history of the Energy Market Authority Act copied from a statute page, not this company's obligations; one consent document's validity ended 31/12/2019 with no update; remarks contradict each other ("Not Applicable as not yet enacted" vs "Complied").</p>
+  <p><span class="lbl">Requirement:</span> Clause 6.1.3 — the organisation shall determine and have access to its compliance obligations and determine how they apply.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 9.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-20 · Internal audit planning has gaps — and breaks the company's own 6-month rule</h3>
+  <p><span class="lbl">Evidence:</span> In the audit schedule (EnMS/D/12), Maintenance is audited in April 2019 only — no October audit — while the manual (§9.2) says no department may go more than six months between audits. The audit plan (EnMS/D/13, dated 25/08/2019 — a Sunday) ends with report writing and has **no closing meeting**. Auditors are not named ("Refer Internal Auditor List"), so impartiality — nobody auditing their own work — cannot be checked.</p>
+  <p><span class="lbl">Requirement:</span> Clause 9.2 — internal audits shall be conducted at planned intervals, with criteria and scope defined, and auditors selected to ensure objectivity and impartiality.</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 8.3 / 7.5.2</span><span class="badge minor">MINOR</span></div>
+  <h3>F-21 · A controlled document carries the wrong title</h3>
+  <p><span class="lbl">Evidence:</span> EnMS/D/08 is titled in its header "Control of compressed air leakages" — the same title as EnMS/D/07-4 — but its content is the procurement procedure for SEUs and energy sources.</p>
+  <p><span class="lbl">Requirement:</span> Clause 7.5.2 — documented information shall be correctly identified. (A user looking for the procurement rules will not find them under this title.)</p>
+</div>
+
+<div class="card minor">
+  <div class="badges"><span class="badge clause">Clause 8.1</span><span class="badge minor">MINOR</span></div>
+  <h3>F-22 · SEU operating procedures do not agree with each other</h3>
+  <p><span class="lbl">Evidence:</span> The furnace procedure (EnMS/D/07-1) says furnace performance is monitored only "every three years", while the compressor procedure (EnMS/D/07-3) requires a performance check every quarter. The procedures' distribution lists start at item "2." — item 1 is missing — and the procedures carry revision "R00" with no date and no approval.</p>
+  <p><span class="lbl">Requirement:</span> Clause 8.1 — the organisation shall establish criteria for operating and maintaining SEUs effectively, and control them as planned.</p>
+</div>
+
+<h2>🔵 Opportunities for Improvement (OFI)</h2>
+
+<div class="card ofi">
+  <div class="badges"><span class="badge clause">Clause 8.1</span><span class="badge ofi">OFI</span></div>
+  <h3>F-23 · Control of outsourced SEUs is promised only as "try level best"</h3>
+  <p><span class="lbl">Evidence:</span> Manual §8.1: "BEPL shall try level best that the outsourced SEUs or processes related to its SEUs are controlled." Clause 8.1 requires outsourced SEUs to actually be controlled or influenced — "trying" is not a control.</p>
+</div>
+
+<div class="card ofi">
+  <div class="badges"><span class="badge clause">Clause 4.1 / 4.2</span><span class="badge ofi">OFI</span></div>
+  <h3>F-24 · Climate change is not considered in the issues list</h3>
+  <p><span class="lbl">Evidence:</span> The internal/external issues list in §4.1 (market, brand, technology, weather damage to products) never considers climate change. ISO 50001:2018 Amendment 1:2024 requires the organisation to determine whether climate change is a relevant issue.</p>
+</div>
+
+<div class="conclusion">
+  <h2>🧑‍⚖️ Lead Auditor's Conclusion — Stage 1</h2>
+  <p><b>Recommendation: NOT READY for Stage 2 yet.</b></p>
+  <p>The manual describes a system, but the records show the system has not been run. The core of the EnMS is missing: the energy review records are blank (F-01), no baseline exists (F-02), and legal compliance was never evaluated (F-03). Fix these first:</p>
+  <ul>
+    <li>Complete the energy review for real — fill F/02 to F/06 from actual meter and bill data</li>
+    <li>Set the EnBs (F/08) and calculate the EnPI values (F/07) for every SEU</li>
+    <li>Do the compliance evaluation and correct the legal register</li>
+    <li>Approve the documents, fix the policy (sign it, add the two missing commitments), name the energy team</li>
+    <li>Change the legal-compliance objective target to zero</li>
+  </ul>
+  <p>Once the Major findings are closed, Stage 2 can be planned. The Minor findings can be corrected in the same round.</p>
+</div>
+
+<div class="script">
+  <h2>🎤 If you present this (1 minute)</h2>
+  <p>"We reviewed the Apex Manual and the D and F documents against ISO 50001:2018. We raised 24 findings — 3 Major, 19 Minor, 2 OFI. The 3 Majors are one story: the energy review forms are blank, no energy baseline was set, and legal compliance was never evaluated — so the system exists on paper but has not been run. Our recommendation is: not ready for Stage 2. Close the Majors first, then plan Stage 2."</p>
+</div>
+
+<p class="foot">Prepared for Workshop 10 — Stage 1 Document Review, Best Engineering Pte Ltd case study · ISO 50001:2018 Lead Auditor course (Avanta PR366) · 26 Dec 2026</p>
+
+</div>
+</body>
+</html>
