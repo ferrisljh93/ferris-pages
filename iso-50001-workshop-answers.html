@@ -40,6 +40,7 @@
   .fbox { background: #0f172a; border: 1px solid #38bdf8; border-radius: 10px; padding: 9px 10px; font-size: 14px; }
   .fbox b { color: #facc15; }
   .farr { color: #facc15; font-size: 18px; line-height: 1.25; }
+  .bar { border-radius: 6px; margin: 6px 0; padding: 5px 10px; font-size: 13px; font-weight: 700; color: #ffffff; }
   footer { text-align: center; color: #64748b; font-size: 13px; padding: 10px 0 26px; }
 </style>
 </head>
@@ -52,6 +53,31 @@
 <nav>
   <a href="#w1">W1 Terms</a><a href="#w2">W2 Policy</a><a href="#w3">W3 Cl 4·5·6</a><a href="#w4">W4 Cl 7·8</a><a href="#w5">W5 Turtle</a><a href="#w6">W6 Cert/Accred</a><a href="#w7">W7 Flash Cards</a><a href="#w8">W8 Competence</a><a href="#w9">W9 Cl 9·10</a><a href="#w10">W10 Stage 1</a><a href="#w11">W11 Audit Plan</a><a href="#w12">W12 Opening</a><a href="#w13">W13 Cert Process</a><a href="#w14">W14 Role Play</a><a href="#w15">W15 Evidence</a><a href="#w16">W16 Findings</a><a href="#w19">W19 Cl 8·9·10</a><a href="#w20">W20 Closing</a>
 </nav>
+
+<section>
+  <h2>The Whole Standard in One Picture — PDCA</h2>
+  <svg viewBox="0 0 420 300" style="width:100%;max-width:430px;display:block;margin:10px auto" role="img" aria-label="PDCA cycle of ISO 50001">
+    <path d="M210,150 L210,55 A95,95 0 0 1 305,150 Z" fill="#1d4ed8"/>
+    <path d="M210,150 L305,150 A95,95 0 0 1 210,245 Z" fill="#15803d"/>
+    <path d="M210,150 L210,245 A95,95 0 0 1 115,150 Z" fill="#b45309"/>
+    <path d="M210,150 L115,150 A95,95 0 0 1 210,55 Z" fill="#7c3aed"/>
+    <path d="M222,38 A112,112 0 0 1 322,88" fill="none" stroke="#facc15" stroke-width="4" marker-end="url(#arr)"/>
+    <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#facc15"/></marker></defs>
+    <text x="256" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">PLAN</text>
+    <text x="256" y="114" text-anchor="middle" font-size="10.5" fill="#dbeafe">Clauses 4 · 5 · 6</text>
+    <text x="256" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">DO</text>
+    <text x="256" y="212" text-anchor="middle" font-size="10.5" fill="#dcfce7">Clauses 7 · 8</text>
+    <text x="164" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">CHECK</text>
+    <text x="164" y="212" text-anchor="middle" font-size="10.5" fill="#fef3c7">Clause 9</text>
+    <text x="164" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">ACT</text>
+    <text x="164" y="114" text-anchor="middle" font-size="10.5" fill="#ede9fe">Clause 10</text>
+    <circle cx="210" cy="150" r="42" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+    <text x="210" y="144" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#facc15">EnMS</text>
+    <text x="210" y="160" text-anchor="middle" font-size="9" fill="#e2e8f0">improve energy</text>
+    <text x="210" y="172" text-anchor="middle" font-size="9" fill="#e2e8f0">performance</text>
+    <text x="210" y="282" text-anchor="middle" font-size="11" fill="#94a3b8">The wheel never stops — every turn should improve energy performance.</text>
+  </svg>
+</section>
 
 <section id="w1">
   <h2>Workshop 1 — Terms &amp; Definitions (Matching)</h2>
@@ -134,6 +160,15 @@
     <li><b>EnBs</b> — baseline values and period, based on a representative period, with revision records</li>
     <li><b>Energy data collection plan</b> — what data, how, when, by whom; measurement accuracy and calibration</li>
   </ul>
+  <h3>How Clause 6 fits together — the planning chain</h3>
+  <div class="flow">
+    <div class="fbox"><b>6.3 Energy Review</b><br>Measure and analyse energy use &amp; consumption</div><div class="farr">↓</div>
+    <div class="fbox"><b>SEUs identified</b><br>Biggest uses / biggest improvement potential</div><div class="farr">↓</div>
+    <div class="fbox"><b>6.4 EnPIs</b><br>The measures of energy performance</div><div class="farr">↓</div>
+    <div class="fbox"><b>6.5 EnBs</b><br>The baseline reference to compare against</div><div class="farr">↓</div>
+    <div class="fbox"><b>6.2 Objectives, targets &amp; action plans</b><br>What will improve, by when, by whom</div>
+  </div>
+  <p style="font-size:13.5px;color:#94a3b8;text-align:center">The <b>6.6 energy data collection plan</b> feeds every step — no data, no chain. Break one link (e.g. no EnB) and performance can never be proven.</p>
 </section>
 
 <section id="w4">
@@ -255,6 +290,14 @@
     <tr><td class="term">Output</td><td>ISO 50001 certificate (valid 3 years)</td><td>Accreditation certificate and scope</td></tr>
     <tr><td class="term">Governing standards</td><td>ISO/IEC 17021-1 and ISO 50003 (audit duration)</td><td>ISO/IEC 17011</td></tr>
   </table>
+  <h3>Who sits above whom — the hierarchy</h3>
+  <div class="flow">
+    <div class="fbox"><b>IAF</b><br>Global association of accreditation bodies</div><div class="farr">↓ accredits</div>
+    <div class="fbox"><b>Accreditation Body</b><br>e.g. SAC in Singapore — checks the checkers</div><div class="farr">↓ accredits</div>
+    <div class="fbox"><b>Certification Body</b><br>Audits organisations and issues certificates</div><div class="farr">↓ certifies</div>
+    <div class="fbox"><b>Organisation</b><br>Certified to ISO 50001</div>
+  </div>
+  <p style="font-size:13.5px;color:#94a3b8;text-align:center">Off to the side: <b>CQI/IRCA</b> certifies <b>auditors</b> (people) — it does not certify companies and does not accredit CBs.</p>
   <h3>Certification process</h3>
   <ol>
     <li>Application and application review (scope, sites, headcount)</li>
@@ -528,12 +571,25 @@
     <li><b>Monitoring</b> — fuel use, efficiency tests, operating logs, EnPI for the boiler <span class="cl">(9.1)</span></li>
     <li><b>Maintenance</b> — plan and records for the boiler <span class="cl">(8.1)</span></li>
   </ol>
+  <h3>The trail as a picture</h3>
+  <div class="flow">
+    <div class="fbox"><b>1 · Is the boiler an SEU?</b> <span class="cl">(6.3)</span></div><div class="farr">↓</div>
+    <div class="fbox"><b>2 · Operating criteria?</b> <span class="cl">(8.1)</span></div><div class="farr">↓</div>
+    <div class="fbox"><b>3 · All shifts run it the same way?</b> <span class="cl">(8.1)</span></div><div class="farr">↓</div>
+    <div class="fbox"><b>4 · Competence records?</b> <span class="cl">(7.2)</span></div><div class="farr">↓</div>
+    <div class="fbox"><b>5 · Monitoring, fuel use, logs?</b> <span class="cl">(9.1)</span></div><div class="farr">↓</div>
+    <div class="fbox"><b>6 · Maintenance plan &amp; records?</b> <span class="cl">(8.1)</span></div>
+  </div>
   <div class="tip"><b>Likely finding:</b> an SEU operated with no operating criteria established or communicated — <span class="cl">NC, Clause 8.1</span>. Minor if isolated to this boiler; Major if the same gap appears on other SEUs.</div>
 </section>
 
 <section id="w16">
   <h2>Workshop 16 — Classification of Findings (10 Scenarios)</h2>
   <div class="want"><b>What they want:</b> For each scenario give the clause reference, NCR Yes or No, and — if Yes — the NCR statement; if No — the additional information you would need. Then complete NCR forms for any two NCs.</div>
+  <h3>The three grades — how serious is it?</h3>
+  <div class="bar" style="background:#dc2626;width:100%">MAJOR NC — requirement not met, or the system is broken / absent. Blocks certification.</div>
+  <div class="bar" style="background:#ea580c;width:62%">MINOR NC — a single lapse in an otherwise working system.</div>
+  <div class="bar" style="background:#2563eb;width:38%">OFI — clause is met; advice to improve.</div>
   <table>
     <tr><th style="width:5%">#</th><th>Scenario (short)</th><th style="width:11%">Clause</th><th style="width:14%">NCR?</th><th>Reason / additional information needed</th></tr>
     <tr><td>01</td><td>Cement plant — many compressed-air leaks; no objective, target or action plan to fix them; managers pass the job to each other</td><td class="cl">6.2.1</td><td><span class="min">YES — Minor</span></td><td>Objectives and targets shall <b>take into account opportunities</b> to improve energy performance. The opportunity was never taken into account at all — the Energy Manager's own words confirm it.</td></tr>
