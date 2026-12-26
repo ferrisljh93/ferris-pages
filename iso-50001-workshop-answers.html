@@ -36,6 +36,10 @@
   @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
   .mini { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
   .mini h4 { color: #7dd3fc; font-size: 14px; margin-bottom: 6px; }
+  .flow { max-width: 430px; margin: 12px auto; text-align: center; }
+  .fbox { background: #0f172a; border: 1px solid #38bdf8; border-radius: 10px; padding: 9px 10px; font-size: 14px; }
+  .fbox b { color: #facc15; }
+  .farr { color: #facc15; font-size: 18px; line-height: 1.25; }
   footer { text-align: center; color: #64748b; font-size: 13px; padding: 10px 0 26px; }
 </style>
 </head>
@@ -156,6 +160,77 @@
 <section id="w5">
   <h2>Workshop 5 — Turtle Diagram: Chilled Water System (SEU)</h2>
   <div class="want"><b>What they want:</b> Draw a turtle diagram (process approach) for one SEU — here, the chilled water system.</div>
+  <svg viewBox="0 0 420 580" style="width:100%;max-width:560px;display:block;margin:14px auto" role="img" aria-label="Turtle diagram for the chilled water system">
+    <!-- neck and spine -->
+    <line x1="210" y1="106" x2="210" y2="152" stroke="#38bdf8" stroke-width="7"/>
+    <line x1="210" y1="308" x2="210" y2="452" stroke="#38bdf8" stroke-width="7"/>
+    <!-- legs -->
+    <line x1="122" y1="162" x2="142" y2="178" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+    <line x1="298" y1="162" x2="278" y2="178" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+    <line x1="122" y1="298" x2="142" y2="284" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+    <line x1="298" y1="298" x2="278" y2="284" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+    <!-- head : inputs -->
+    <rect x="105" y="8" width="210" height="100" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="210" y="30" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#facc15">HEAD · INPUTS</text>
+    <text x="210" y="48" text-anchor="middle" font-size="11" fill="#e2e8f0">Electricity for chillers,</text>
+    <text x="210" y="62" text-anchor="middle" font-size="11" fill="#e2e8f0">pumps &amp; cooling towers</text>
+    <text x="210" y="76" text-anchor="middle" font-size="11" fill="#e2e8f0">Water + treatment chemicals</text>
+    <text x="210" y="90" text-anchor="middle" font-size="11" fill="#e2e8f0">Cooling load demand</text>
+    <text x="210" y="104" text-anchor="middle" font-size="11" fill="#e2e8f0">Chilled water return</text>
+    <!-- body : process -->
+    <ellipse cx="210" cy="230" rx="88" ry="78" fill="#422006" stroke="#facc15" stroke-width="2.5"/>
+    <text x="210" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#facc15">PROCESS</text>
+    <text x="210" y="222" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#ffffff">Chilled Water</text>
+    <text x="210" y="241" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#ffffff">System</text>
+    <text x="210" y="264" text-anchor="middle" font-size="10.5" fill="#e2e8f0">Generation &amp; distribution</text>
+    <text x="210" y="278" text-anchor="middle" font-size="10.5" fill="#e2e8f0">of chilled water</text>
+    <!-- leg box : with what -->
+    <rect x="2" y="118" width="122" height="128" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="63" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#7dd3fc">WITH WHAT</text>
+    <text x="63" y="153" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Equipment)</text>
+    <text x="10" y="172" font-size="10.5" fill="#e2e8f0">Chillers</text>
+    <text x="10" y="187" font-size="10.5" fill="#e2e8f0">Pumps (1° &amp; 2°)</text>
+    <text x="10" y="202" font-size="10.5" fill="#e2e8f0">Cooling towers</text>
+    <text x="10" y="217" font-size="10.5" fill="#e2e8f0">BMS / controls</text>
+    <text x="10" y="232" font-size="10.5" fill="#e2e8f0">Calibrated meters</text>
+    <!-- leg box : with whom -->
+    <rect x="296" y="118" width="122" height="128" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="357" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#7dd3fc">WITH WHOM</text>
+    <text x="357" y="153" text-anchor="middle" font-size="9.5" fill="#94a3b8">(People)</text>
+    <text x="304" y="172" font-size="10.5" fill="#e2e8f0">Plant operators</text>
+    <text x="304" y="187" font-size="10.5" fill="#e2e8f0">Maintenance techs</text>
+    <text x="304" y="202" font-size="10.5" fill="#e2e8f0">Energy team</text>
+    <text x="304" y="217" font-size="10.5" fill="#e2e8f0">Water treatment</text>
+    <text x="304" y="232" font-size="10.5" fill="#e2e8f0">Production users</text>
+    <!-- leg box : how -->
+    <rect x="2" y="298" width="122" height="140" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="63" y="319" text-anchor="middle" font-size="12" font-weight="bold" fill="#7dd3fc">HOW</text>
+    <text x="63" y="333" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Methods &amp; criteria)</text>
+    <text x="10" y="352" font-size="10.5" fill="#e2e8f0">Operating procedure</text>
+    <text x="10" y="367" font-size="10.5" fill="#e2e8f0">Chiller sequencing</text>
+    <text x="10" y="382" font-size="10.5" fill="#e2e8f0">Setpoint criteria</text>
+    <text x="10" y="397" font-size="10.5" fill="#e2e8f0">Maintenance plan</text>
+    <text x="10" y="412" font-size="10.5" fill="#e2e8f0">Water treatment prog.</text>
+    <text x="10" y="427" font-size="10.5" fill="#e2e8f0">Calibration plan</text>
+    <!-- leg box : results -->
+    <rect x="296" y="298" width="122" height="140" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="357" y="319" text-anchor="middle" font-size="12" font-weight="bold" fill="#7dd3fc">RESULTS</text>
+    <text x="357" y="333" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Measures)</text>
+    <text x="304" y="352" font-size="10.5" fill="#e2e8f0">kW/RT efficiency</text>
+    <text x="304" y="367" font-size="10.5" fill="#e2e8f0">Chiller COP</text>
+    <text x="304" y="382" font-size="10.5" fill="#e2e8f0">Approach temps</text>
+    <text x="304" y="397" font-size="10.5" fill="#e2e8f0">EnPI vs EnB trend</text>
+    <text x="304" y="412" font-size="10.5" fill="#e2e8f0">Breakdowns /</text>
+    <text x="304" y="427" font-size="10.5" fill="#e2e8f0">complaints</text>
+    <!-- tail : outputs -->
+    <rect x="105" y="452" width="210" height="116" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="210" y="478" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#facc15">TAIL · OUTPUTS</text>
+    <text x="210" y="500" text-anchor="middle" font-size="11" fill="#e2e8f0">Chilled water at setpoint</text>
+    <text x="210" y="516" text-anchor="middle" font-size="11" fill="#e2e8f0">temperature &amp; flow</text>
+    <text x="210" y="532" text-anchor="middle" font-size="11" fill="#e2e8f0">Cooled processes &amp; spaces</text>
+    <text x="210" y="548" text-anchor="middle" font-size="11" fill="#e2e8f0">Performance data &amp; records</text>
+  </svg>
+  <h3>Detail behind the diagram</h3>
   <table>
     <tr><th style="width:28%">Turtle element</th><th>Chilled Water System</th></tr>
     <tr><td class="term">PROCESS</td><td>Generation and distribution of chilled water for production and building cooling</td></tr>
@@ -380,6 +455,17 @@
     <li><b>Surveillance audits</b> — at least once every year to confirm the EnMS is maintained</li>
     <li><b>Recertification audit</b> — before the certificate expires; the 3-year cycle repeats</li>
   </ol>
+  <h3>The process as a flow diagram</h3>
+  <div class="flow">
+    <div class="fbox"><b>1 · Application &amp; review</b><br>Scope, sites, headcount — audit time set (ISO 50003)</div><div class="farr">↓</div>
+    <div class="fbox"><b>2 · Stage 1 audit</b><br>Documents + readiness</div><div class="farr">↓</div>
+    <div class="fbox"><b>3 · Stage 2 audit</b><br>Implementation &amp; effectiveness on site</div><div class="farr">↓</div>
+    <div class="fbox"><b>4 · Findings &amp; corrective action</b><br>Majors corrected &amp; verified · Minors need an accepted plan</div><div class="farr">↓</div>
+    <div class="fbox"><b>5 · Certification decision</b><br>By a person independent of the audit team</div><div class="farr">↓</div>
+    <div class="fbox"><b>6 · Certificate issued</b><br>Valid 3 years</div><div class="farr">↓</div>
+    <div class="fbox"><b>7 · Surveillance audits</b><br>At least once every year</div><div class="farr">↓</div>
+    <div class="fbox"><b>8 · Recertification audit</b><br>Before expiry — the 3-year cycle repeats</div>
+  </div>
   <div class="tip"><b>Key point:</b> the audit team only <b>recommends</b>. The certification body <b>decides</b>. A certificate can be suspended or withdrawn if Major NCs are not closed or surveillance is refused.</div>
 </section>
 
