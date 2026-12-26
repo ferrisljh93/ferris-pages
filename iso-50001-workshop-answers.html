@@ -56,7 +56,7 @@
   <p>Workshops 1–20 · Answers written from ISO 50001:2018 and ISO 19011:2018, the way a Lead Auditor would answer.<br>Case study company: <b>Best Engineering Pte Ltd</b> (EnMS Apex Manual ENMS/MNL).</p>
 </header>
 <nav>
-  <a href="#w1">W1 Terms</a><a href="#w2">W2 Policy</a><a href="#w3">W3 Cl 4·5·6</a><a href="#w4">W4 Cl 7·8</a><a href="#w5">W5 Turtle</a><a href="#w6">W6 Cert/Accred</a><a href="#w7">W7 Flash Cards</a><a href="#w8">W8 Competence</a><a href="#w9">W9 Cl 9·10</a><a href="#w10">W10 Stage 1</a><a href="#w11">W11 Audit Plan</a><a href="#w12">W12 Opening</a><a href="#w13">W13 Cert Process</a><a href="#w14">W14 Role Play</a><a href="#w15">W15 Evidence</a><a href="#w16">W16 Findings</a><a href="#w19">W19 Cl 8·9·10</a><a href="#w20">W20 Closing</a>
+  <a href="#w1">W1 Terms</a><a href="#w2">W2 Policy</a><a href="#w3">W3 Cl 4·5·6</a><a href="#w4">W4 Cl 7·8</a><a href="#w5">W5 Turtle</a><a href="#w6">W6 Cert/Accred</a><a href="#w7">W7 Flash Cards</a><a href="#w8">W8 Competence</a><a href="#w9">W9 Cl 9·10</a><a href="#w10">W10 Stage 1</a><a href="#w11">W11 Audit Plan</a><a href="#w12">W12 Opening</a><a href="#w13">W13 Cert Process</a><a href="#w14">W14 Role Play</a><a href="#w15">W15 Evidence</a><a href="#w16">W16 Findings</a><a href="#w17">W17 Stage 2 Case</a><a href="#w18">W18 Cl 4·5·6·7</a><a href="#w19">W19 Cl 8·9·10</a><a href="#w20">W20 Closing</a>
 </nav>
 <div style="text-align:center;margin-bottom:14px">
   <button onclick="document.querySelectorAll('details').forEach(function(d){d.open=true})" style="background:#1e293b;color:#7dd3fc;border:1px solid #334155;border-radius:999px;padding:7px 16px;font-size:13.5px;margin:0 4px;cursor:pointer">Open all</button>
@@ -644,6 +644,75 @@
   <div class="tip"><b>Form rule:</b> the auditor fills the audit details, description, evidence and clause. <b>Root cause and corrective action are the auditee's boxes.</b> Follow-up audit, verification and NCR status stay blank until the follow-up.</div>
 </div></details>
 
+<details id="w17">
+  <summary>Workshop 17 — Stage-2 Audit Case Study Briefing (Best Engineering)</summary>
+  <div class="body">
+  <div class="want"><b>What they want:</b> Study the case study pack — EnMS system procedures, documented information and all relevant records. Note down the discrepancies you observe. Each group then presents its <b>documentary evidence</b>. Total 40 minutes including preparation and presentations. This case study is the same Best Engineering pack used across the course.</div>
+  <h3>How to work it — the Stage 2 document audit method</h3>
+  <ol>
+    <li>Split the clauses among your group — one person per clause area</li>
+    <li>For every document, ask four questions: <b>What does the clause require? What does the document say? What record proves it was done? Where is the gap?</b></li>
+    <li>Evidence means naming the document and the gap exactly — "Form F/02, all four fuel tables blank" beats "records are incomplete"</li>
+    <li>Note every discrepancy, then grade it: requirement missing or system broken = <span class="maj">Major</span> · single lapse = <span class="min">Minor</span> · advice only = <span class="ofi">OFI</span></li>
+    <li>Present in this order: evidence first, clause second, grade last</li>
+  </ol>
+  <h3>The answer — what the full case study audit finds</h3>
+  <p>Auditing the whole pack (manual ENMS/MNL, documents D/01–D/13, forms F/01–F/08) against ISO 50001:2018 gives <b>25 findings: 3 Major, 16 Minor, 6 OFI</b>. The discrepancies that matter most:</p>
+  <table>
+    <tr><th style="width:10%">Ref</th><th style="width:11%">Clause</th><th style="width:14%">Grade</th><th>Discrepancy and documentary evidence</th></tr>
+    <tr><td>F-01</td><td class="cl">6.3</td><td><span class="maj">MAJOR</span></td><td>Energy review never documented — forms F/02 to F/06 are blank. The only data anywhere is the F/01 summary totals: undated, unapproved, marked "retained for the graphical representation".</td></tr>
+    <tr><td>F-02</td><td class="cl">6.5</td><td><span class="maj">MAJOR</span></td><td>No energy baseline established — form F/08 is completely blank, even though F/01 held enough data to set one.</td></tr>
+    <tr><td>F-03</td><td class="cl">9.1.2</td><td><span class="maj">MAJOR</span></td><td>Evaluation of compliance never performed — the checklist is blank and the register's one-word "Complied" (against a requirement written as "Section....") is a claim, not an evaluation.</td></tr>
+    <tr><td>F-10</td><td class="cl">5.2</td><td><span class="min">Minor</span></td><td>Energy policy unsigned, unnamed and version 0.0 — and it misses three required commitments: availability of information and resources, support for design, and support for energy-efficient procurement.</td></tr>
+    <tr><td>F-14</td><td class="cl">6.4</td><td><span class="min">Minor</span></td><td>No EnPI values recorded anywhere (F/07 blank) — and the manual's own EnPI table defines only electricity; the fuel EnPI cells are empty.</td></tr>
+    <tr><td>F-19</td><td class="cl">6.1.3</td><td><span class="min">Minor</span></td><td>Legal register unreliable — "Energy Conservation Act 2013" (the Act is 2012), "Section...." blanks, validity expired 31/12/2019, and remarks that contradict each other.</td></tr>
+    <tr><td>F-04</td><td class="cl">7.5.2</td><td><span class="min">Minor</span></td><td>No document in the pack is approved — Prepared By / Approved By boxes are blank on every page of the manual.</td></tr>
+    <tr><td>F-20</td><td class="cl">9.2</td><td><span class="min">Minor</span></td><td>Maintenance missing from the October 2019 internal audit round, breaking the company's own 6-month rule; the audit plan names no auditors and has no closing meeting.</td></tr>
+  </table>
+  <div class="tip"><b>Presenting it:</b> the full set of 25 findings, each with a photo of the evidence page, is on the Best Engineering findings page. The Stage 2 conclusion for this case study: the EnMS is documented on paper but <b>not effectively implemented</b> — with 3 Major NCs open, certification cannot be recommended.</div>
+</div></details>
+
+<details id="w18">
+  <summary>Workshop 18 — Audit Role Play: Clauses 4, 5, 6 and 7 (Best Engineering)</summary>
+  <div class="body">
+  <div class="want"><b>What they want:</b> Audit the case study documents for Clauses 4, 5, 6 and 7. Find the discrepancies, collect audit evidence, compare it with the audit criteria, raise NCs if required, and declare your audit conclusion as a group. Total 60 minutes. The tutor plays the auditee — assign one clause to each person in your group.</div>
+  <h3>Findings — Clauses 4, 5, 6, 7 (19 of the 25 findings)</h3>
+  <table>
+    <tr><th style="width:10%">Ref</th><th style="width:11%">Clause</th><th style="width:14%">Grade</th><th>Finding and evidence</th></tr>
+    <tr><td>F-08</td><td class="cl">4.3</td><td><span class="min">Minor</span></td><td>Scope has no boundaries — the scope statement names no sites and no energy types, so what is inside the EnMS cannot be determined.</td></tr>
+    <tr><td>F-09</td><td class="cl">4.2</td><td><span class="min">Minor</span></td><td>Interested parties are listed in general terms, but their needs and expectations are not determined party by party, and none are taken up as requirements.</td></tr>
+    <tr><td>F-24</td><td class="cl">4.1 / 4.2</td><td><span class="ofi">OFI</span></td><td>Climate change is not considered as an internal/external issue (Amendment 1:2024 expects it to be considered).</td></tr>
+    <tr><td>F-10</td><td class="cl">5.2</td><td><span class="min">Minor</span></td><td>Energy policy unsigned, unnamed, version 0.0 — and missing three required commitments: availability of information and resources, support for design, support for energy-efficient procurement.</td></tr>
+    <tr><td>F-11</td><td class="cl">5.3</td><td><span class="ofi">OFI</span></td><td>Energy team roles are assigned by job title in D/04 — that meets 5.3 — but no appointment record names the people who currently hold the roles.</td></tr>
+    <tr><td>F-01</td><td class="cl">6.3</td><td><span class="maj">MAJOR</span></td><td>Energy review never documented — forms F/02 to F/06 blank; only the F/01 summary totals exist, undated and unapproved.</td></tr>
+    <tr><td>F-02</td><td class="cl">6.5</td><td><span class="maj">MAJOR</span></td><td>No energy baseline established — F/08 blank, although F/01 held enough data to set one.</td></tr>
+    <tr><td>F-12</td><td class="cl">6.2</td><td><span class="min">Minor</span></td><td>The legal-compliance objective allows "not more than 2" non-compliances per year — an objective that plans to break the law twice a year.</td></tr>
+    <tr><td>F-13</td><td class="cl">6.3 / 7.5.2</td><td><span class="min">Minor</span></td><td>Documents copied from other templates and never adapted — INR costs in F/01, "BEPL Ltd, Nashik" in D/09, "food products / food chain" text in §6.2.1, diesel listed but never used.</td></tr>
+    <tr><td>F-14</td><td class="cl">6.4</td><td><span class="min">Minor</span></td><td>No EnPI values recorded (F/07 blank), and the manual's EnPI table defines only electricity — the fuel EnPI cells are empty.</td></tr>
+    <tr><td>F-25</td><td class="cl">6.4</td><td><span class="min">Minor</span></td><td>No normalisation method — EnPIs are simple ratios, and the baseline is revised only on a ±20% deviation or a management decision; the variables form F/04 is blank.</td></tr>
+    <tr><td>F-15</td><td class="cl">6.6</td><td><span class="min">Minor</span></td><td>Energy data collection plan is thin — four points only, calibration shown as "NA" / "OK", no dates, so data accuracy cannot be shown.</td></tr>
+    <tr><td>F-19</td><td class="cl">6.1.3</td><td><span class="min">Minor</span></td><td>Legal register unreliable — wrong Act year (2013, the Act is 2012), "Section...." blanks, validity expired 31/12/2019, contradictory remarks.</td></tr>
+    <tr><td>F-04</td><td class="cl">7.5.2</td><td><span class="min">Minor</span></td><td>No document approved — Prepared By / Approved By blank on every page of the manual.</td></tr>
+    <tr><td>F-05</td><td class="cl">7.5.2</td><td><span class="min">Minor</span></td><td>Version confusion — Issue 01 dated 27.04.2018 against page headers "REV: 00, 27/04/2019", and the revision record is blank.</td></tr>
+    <tr><td>F-07</td><td class="cl">7.5.2</td><td><span class="min">Minor</span></td><td>Two different lists are both labelled Annexure-II, and the org structure promised as Annexure-IV (§3.1 / §5.3) is not in the document set.</td></tr>
+    <tr><td>F-16</td><td class="cl">7.2</td><td><span class="min">Minor</span></td><td>Competence criteria for SEU roles and internal auditors are not defined — the company's own risk register (D/05, item 8) admits the risk of a non-qualified auditor.</td></tr>
+    <tr><td>F-17</td><td class="cl">7.4</td><td><span class="min">Minor</span></td><td>Two sections numbered 7.4.2 with the External/Internal headings swapped — and no channel exists for staff to comment or suggest energy improvements, which Clause 7.4 requires.</td></tr>
+    <tr><td>F-06</td><td class="cl">7.5.2</td><td><span class="ofi">OFI</span></td><td>Sloppy document headers — page numbers blank, "Section: 0.1" repeated everywhere, duplicate "Sr. No. 2" in D/04. Identification still works, so this is housekeeping advice, not an NC.</td></tr>
+  </table>
+  <h3>Trails to run with the auditee (tutor)</h3>
+  <ul>
+    <li><span class="cl">4.1–4.3</span> — Show me your issues, your interested parties and their requirements, and where the scope boundary is drawn</li>
+    <li><span class="cl">5.2</span> — Show me the signed policy, and walk me through each commitment in it</li>
+    <li><span class="cl">5.3</span> — Show me who holds each energy team role today, and the record that appointed them</li>
+    <li><span class="cl">6.3</span> — Walk me from last year's consumption data to how each SEU was chosen</li>
+    <li><span class="cl">6.4 / 6.5</span> — Show me one EnPI, its current value, and the baseline it is compared against</li>
+    <li><span class="cl">6.6</span> — Show me the data collection plan and the calibration record for one SEU meter</li>
+    <li><span class="cl">7.2</span> — Show me the competence criteria for the people who run the SEUs and for your internal auditors</li>
+    <li><span class="cl">7.4</span> — Show me how a shop-floor worker suggests an energy improvement today</li>
+  </ul>
+  <div class="tip"><b>Group conclusion for Clauses 4, 5, 6, 7:</b> "For Clauses 4 to 7 we raise <b>19 findings: 2 Major, 14 Minor and 3 OFI</b>. Both Majors sit in Clause 6 — the energy review has never been documented (6.3) and no energy baseline exists (6.5) — so the planning foundation of the EnMS has broken down: without a review and a baseline, energy performance cannot be measured or improved. Clauses 4, 5 and 7 are documented but carry repeated Minor lapses. Our conclusion: Clauses 4 to 7 are <b>not effectively implemented</b>, and certification cannot be recommended until the Major NCs are corrected and verified."</div>
+</div></details>
+
 <details id="w19">
   <summary>Workshop 19 — Audit Role Play: Clauses 8, 9 and 10 (Best Engineering)</summary>
   <div class="body">
@@ -695,7 +764,7 @@
 </div></details>
 
 <footer>
-  Workshops 17 and 18 sheets were not in the photos sent — send them and they will be added here.<br>
+  All 20 workshops are now included — Workshops 17 and 18 were added from the sheets sent on 26 Dec 2026.<br>
   Companion page: ISO 50001 Audit Checklist · Best Engineering Stage 1 Findings (25 findings with evidence photos)
 </footer>
 </div>
