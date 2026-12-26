@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 50001 — The Closed Loop</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f8; color: #1c2733; font-size: 19px; line-height: 1.5; }
+  header { background: #0d4d2e; color: #fff; padding: 22px 18px 16px; text-align: center; }
+  header h1 { font-size: 30px; line-height: 1.25; }
+  header p { font-size: 18px; opacity: .92; margin-top: 6px; }
+  nav { position: sticky; top: 0; background: #0d4d2e; padding: 8px 6px 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; z-index: 10; }
+  nav button { background: #ffffff22; color: #fff; border: 1px solid #ffffff55; border-radius: 999px; padding: 7px 13px; font-size: 16px; cursor: pointer; }
+  nav button:active { background: #fff; color: #0d4d2e; }
+  main { max-width: 880px; margin: 0 auto; padding: 14px 12px 40px; }
+  .card { background: #fff; border-radius: 14px; padding: 16px; margin: 14px 0; box-shadow: 0 1px 4px #0002; }
+  .oneline { font-size: 20px; }
+  .oneline b { color: #0d4d2e; }
+  svg { width: 100%; height: auto; display: block; }
+  details { background: #fff; border-radius: 14px; margin: 12px 0; box-shadow: 0 1px 4px #0002; overflow: hidden; }
+  summary { padding: 16px; font-size: 21px; font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary .n { background: #0d4d2e; color: #fff; border-radius: 50%; width: 34px; height: 34px; min-width: 34px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  summary .cl { margin-left: auto; background: #e8f3ec; color: #0d4d2e; border-radius: 8px; padding: 3px 10px; font-size: 16px; white-space: nowrap; }
+  .body { padding: 0 16px 16px; }
+  .body p { margin: 8px 0; }
+  .exam { background: #fff8e1; border-left: 5px solid #f2b705; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+  .exam b { color: #8a6400; }
+  .nc { background: #fdecec; border-left: 5px solid #c0392b; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+  .nc b { color: #922b21; }
+  .pdca { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pdca div { border-radius: 12px; padding: 14px; color: #fff; }
+  .pdca h3 { font-size: 22px; margin-bottom: 4px; }
+  .plan { background: #1565c0; } .do { background: #2e7d32; } .check { background: #ef6c00; } .act { background: #6a1b9a; }
+  .tools { display: flex; gap: 8px; justify-content: center; margin: 10px 0 0; }
+  .tools button { background: #0d4d2e; color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-size: 17px; cursor: pointer; }
+  footer { text-align: center; color: #667; font-size: 15px; padding: 10px 14px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ISO 50001 — The Closed Loop</h1>
+  <p>The whole Energy Management System is one circle. Nothing ends — every round must come out better than the last.</p>
+</header>
+<nav id="chips"></nav>
+<main>
+
+<div class="card oneline">
+  <b>The loop in one breath:</b> Policy sets the direction → Review finds where energy goes → EnPIs measure it → Baseline fixes the starting point → Objectives + action plans close the gap → People run it (operate, design, buy) → Monitoring checks the numbers → Audit checks the system → Management review decides → Problems get fixed at the root → <b>back to Policy, one level better.</b>
+</div>
+
+<div class="card">
+  <svg viewBox="0 0 820 820" role="img" aria-label="ISO 50001 closed loop diagram">
+    <defs>
+      <marker id="ah" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#0d4d2e"/>
+      </marker>
+    </defs>
+    <!-- outer wrap -->
+    <circle cx="410" cy="410" r="392" fill="none" stroke="#9db8a9" stroke-width="2" stroke-dasharray="8 8"/>
+    <text x="410" y="34" text-anchor="middle" font-size="19" fill="#476b58" font-weight="bold">WRAPPING THE LOOP: Context 4.1 / 4.2 · Leadership Clause 5 · Risks &amp; Opportunities 6.1</text>
+    <!-- loop path -->
+    <circle cx="410" cy="410" r="272" fill="none" stroke="#0d4d2e" stroke-width="5"/>
+    <!-- arrows on the circle (clockwise from top) -->
+    <g stroke="#0d4d2e" stroke-width="5" fill="none">
+      <path d="M 505 152 A 272 272 0 0 1 560 190" marker-end="url(#ah)"/>
+      <path d="M 640 300 A 272 272 0 0 1 668 345" marker-end="url(#ah)"/>
+      <path d="M 668 480 A 272 272 0 0 1 640 525" marker-end="url(#ah)"/>
+      <path d="M 545 640 A 272 272 0 0 1 500 672" marker-end="url(#ah)"/>
+      <path d="M 320 672 A 272 272 0 0 1 275 640" marker-end="url(#ah)"/>
+      <path d="M 180 525 A 272 272 0 0 1 152 480" marker-end="url(#ah)"/>
+      <path d="M 152 345 A 272 272 0 0 1 180 300" marker-end="url(#ah)"/>
+      <path d="M 262 192 A 272 272 0 0 1 315 152" marker-end="url(#ah)"/>
+    </g>
+    <!-- centre -->
+    <circle cx="410" cy="410" r="128" fill="#e8f3ec" stroke="#0d4d2e" stroke-width="3"/>
+    <text x="410" y="382" text-anchor="middle" font-size="23" font-weight="bold" fill="#0d4d2e">CONTINUAL</text>
+    <text x="410" y="412" text-anchor="middle" font-size="23" font-weight="bold" fill="#0d4d2e">IMPROVEMENT</text>
+    <text x="410" y="442" text-anchor="middle" font-size="17" fill="#1c2733">of energy performance</text>
+    <text x="410" y="466" text-anchor="middle" font-size="17" fill="#1c2733">and the EnMS (10.2)</text>
+    <!-- nodes -->
+    <g font-size="17" text-anchor="middle">
+      <!-- 1 Policy top -->
+      <rect x="300" y="96" width="220" height="76" rx="14" fill="#1565c0"/>
+      <text x="410" y="128" fill="#fff" font-weight="bold" font-size="19">1 · ENERGY POLICY</text>
+      <text x="410" y="154" fill="#fff">Clause 5.2</text>
+      <!-- 2 Review right-top -->
+      <rect x="586" y="196" width="220" height="76" rx="14" fill="#1565c0"/>
+      <text x="696" y="228" fill="#fff" font-weight="bold" font-size="19">2 · ENERGY REVIEW</text>
+      <text x="696" y="254" fill="#fff">Clause 6.3</text>
+      <!-- 3 EnPI/EnB right -->
+      <rect x="652" y="372" width="220" height="76" rx="14" fill="#1565c0" transform="translate(-60,0)"/>
+      <text x="702" y="404" fill="#fff" font-weight="bold" font-size="19">3 · EnPI + BASELINE</text>
+      <text x="702" y="430" fill="#fff">Clauses 6.4 + 6.5</text>
+      <!-- 4 Objectives right-bottom -->
+      <rect x="586" y="548" width="220" height="76" rx="14" fill="#1565c0"/>
+      <text x="696" y="580" fill="#fff" font-weight="bold" font-size="19">4 · OBJECTIVES + PLANS</text>
+      <text x="696" y="606" fill="#fff">Clause 6.2</text>
+      <!-- 5 Do bottom -->
+      <rect x="300" y="648" width="220" height="76" rx="14" fill="#2e7d32"/>
+      <text x="410" y="680" fill="#fff" font-weight="bold" font-size="19">5 · RUN IT (DO)</text>
+      <text x="410" y="706" fill="#fff">Clauses 7 + 8</text>
+      <!-- 6 Monitor left-bottom -->
+      <rect x="14" y="548" width="220" height="76" rx="14" fill="#ef6c00"/>
+      <text x="124" y="580" fill="#fff" font-weight="bold" font-size="19">6 · MONITOR + MEASURE</text>
+      <text x="124" y="606" fill="#fff">Clause 9.1</text>
+      <!-- 7 Audit left -->
+      <rect x="-52" y="372" width="220" height="76" rx="14" fill="#ef6c00" transform="translate(60,0)"/>
+      <text x="118" y="404" fill="#fff" font-weight="bold" font-size="19">7 · INTERNAL AUDIT</text>
+      <text x="118" y="430" fill="#fff">Clause 9.2</text>
+      <!-- 8 Mgmt review left-top -->
+      <rect x="14" y="196" width="220" height="76" rx="14" fill="#ef6c00"/>
+      <text x="124" y="228" fill="#fff" font-weight="bold" font-size="19">8 · MANAGEMENT REVIEW</text>
+      <text x="124" y="254" fill="#fff">Clause 9.3</text>
+      <!-- 9 Act top-left to top -->
+      <rect x="300" y="96" width="220" height="76" rx="14" fill="#6a1b9a" transform="translate(-215,88)"/>
+      <text x="195" y="216" fill="#fff" font-weight="bold" font-size="19">9 · FIX + IMPROVE</text>
+      <text x="195" y="242" fill="#fff">Clauses 10.1 + 10.2</text>
+    </g>
+  </svg>
+  <p style="margin-top:10px"><b>How to read it:</b> follow the arrows clockwise. Blue = PLAN, green = DO, orange = CHECK, purple = ACT. The loop only counts as closed when step 9 feeds its lessons back into a better Policy and a fresh Energy Review. Energy data flows through the whole loop under the <b>data collection plan (6.6)</b>.</p>
+</div>
+
+<div class="tools">
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Open all</button>
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Close all</button>
+</div>
+
+<details id="s1">
+  <summary><span class="n">1</span> Energy Policy <span class="cl">Clause 5.2 · PLAN</span></summary>
+  <div class="body">
+    <p><b>What it is:</b> Top management's signed promise that starts the loop. It must fit the organisation's purpose, give a framework for setting objectives and targets, and include commitments to: availability of information and resources, continual improvement of energy performance and the EnMS, compliance with legal and other requirements, and support for energy-efficient design and procurement.</p>
+    <p><b>In the loop:</b> Everything below must trace back to this policy. If an objective or action plan does not serve the policy, it does not belong in the loop.</p>
+    <div class="exam"><b>Write this:</b> "The energy policy shall include a commitment to continual improvement of energy performance and ensure the availability of information and resources necessary to achieve objectives and energy targets (Clause 5.2)."</div>
+    <div class="nc"><b>Typical finding:</b> Policy unsigned or undated, or missing a required commitment (e.g. no support for energy-efficient procurement) — Minor NC against 5.2.</div>
+  </div>
+</details>
+
+<details id="s2">
+  <summary><span class="n">2</span> Energy Review <span class="cl">Clause 6.3 · PLAN</span></summary>
+  <div class="body">
+    <p><b>What it is:</b> The fact-finding engine of the loop. Analyse energy use and consumption from measured data, identify the <b>Significant Energy Uses (SEUs)</b>, find the variables that affect them, assess current performance, name the people who influence each SEU, and list improvement opportunities.</p>
+    <p><b>In the loop:</b> The review feeds everything: SEUs decide where EnPIs, baselines, objectives and operational controls are needed. Review again at planned intervals and after major changes.</p>
+    <div class="exam"><b>Write this:</b> "The organisation shall develop and conduct an energy review, identify its SEUs and determine and prioritise opportunities for improving energy performance (Clause 6.3)."</div>
+    <div class="nc"><b>Typical finding:</b> Review forms exist but are blank, undated or never approved — the review was never actually done. If SEUs have no supporting data, this can be a <b>Major</b> NC.</div>
+  </div>
+</details>
+
+<details id="s3">
+  <summary><span class="n">3</span> EnPIs + Energy Baseline <span class="cl">Clauses 6.4 + 6.5 · PLAN</span></summary>
+  <div class="body">
+    <p><b>What it is:</b> The <b>EnPI</b> is the ruler — a measure or unit of energy performance (e.g. kWh per unit produced). The <b>EnB</b> is the starting line — the reference value from a past period that all future results are compared against.</p>
+    <p><b>In the loop:</b> No EnPI and no baseline means improvement can never be proven — the loop spins but shows nothing. Normalise EnPIs and baselines when variables (production, weather) change, and revise the baseline after major changes.</p>
+    <div class="exam"><b>Write this:</b> "Energy performance indicators (EnPIs) shall be appropriate for measuring and monitoring energy performance and shall enable the organisation to demonstrate energy performance improvement against the energy baseline (EnB) (Clauses 6.4 and 6.5)."</div>
+    <div class="nc"><b>Typical finding:</b> EnPI defined but no values ever recorded, or no baseline established at all despite data being available — missing baseline is a <b>Major</b> NC.</div>
+  </div>
+</details>
+
+<details id="s4">
+  <summary><span class="n">4</span> Objectives, Targets + Action Plans <span class="cl">Clause 6.2 · PLAN</span></summary>
+  <div class="body">
+    <p><b>What it is:</b> Where the loop aims. Objectives and energy targets must be consistent with the policy, measurable, monitored, communicated and updated. Every action plan states: <b>what</b> will be done, <b>what resources</b>, <b>who</b> is responsible, <b>when</b> it will finish, and <b>how the results will be evaluated</b> — including how energy performance improvement will be verified.</p>
+    <div class="exam"><b>Write this:</b> "Action plans shall state what will be done, what resources are needed, who is responsible, when it will be completed and how the results will be evaluated (Clause 6.2)."</div>
+    <div class="nc"><b>Typical finding:</b> A target that permits non-compliance (e.g. "not more than 2 legal breaches a year") conflicts with the policy's compliance commitment — NC against 6.2.</div>
+  </div>
+</details>
+
+<details id="s5">
+  <summary><span class="n">5</span> Run It — Support + Operation <span class="cl">Clauses 7 + 8 · DO</span></summary>
+  <div class="body">
+    <p><b>Support (Clause 7):</b> Resources (7.1), competence of people affecting SEUs (7.2), awareness (7.3), communication — including a way for <b>any worker to suggest improvements</b> (7.4), and control of documented information (7.5).</p>
+    <p><b>Operation (Clause 8):</b> Run SEUs to set criteria (8.1), consider energy performance in <b>design</b> of new or changed facilities and processes (8.2), and specify energy performance in <b>procurement</b> of energy, products, equipment and services (8.3).</p>
+    <div class="exam"><b>Write this:</b> "The organisation shall plan, implement and control the processes needed to meet requirements and implement the action plans, by establishing operating criteria for SEUs (Clause 8.1)."</div>
+    <div class="nc"><b>Typical finding:</b> No channel for staff to suggest energy improvements — NC against 7.4. Competence criteria for SEU roles never defined — NC against 7.2.</div>
+  </div>
+</details>
+
+<details id="s6">
+  <summary><span class="n">6</span> Monitor + Measure <span class="cl">Clause 9.1 · CHECK</span></summary>
+  <div class="body">
+    <p><b>What it is:</b> Where the loop tells the truth. Monitor and measure the EnMS's key characteristics: action plan progress, EnPI values versus the baseline, SEU operation, and actual versus expected consumption. Investigate and respond to <b>significant deviations</b>. Separately, evaluate compliance with legal and other requirements at planned intervals (9.1.2).</p>
+    <div class="exam"><b>Write this:</b> "The organisation shall monitor, measure, analyse and evaluate its energy performance and the EnMS, and shall investigate and respond to significant deviations in energy performance (Clause 9.1)."</div>
+    <div class="nc"><b>Typical finding:</b> Compliance checklist left blank — evaluation of compliance never performed (9.1.2). That is a <b>Major</b> NC: a whole required process missing.</div>
+  </div>
+</details>
+
+<details id="s7">
+  <summary><span class="n">7</span> Internal Audit <span class="cl">Clause 9.2 · CHECK</span></summary>
+  <div class="body">
+    <p><b>What it is:</b> The loop checks itself. Audits at planned intervals confirm the EnMS conforms to the standard and to the organisation's own requirements, and that it is effectively implemented and maintained — including whether energy performance is improving. Auditors must be objective and impartial; results go to management and to the people responsible for the area audited.</p>
+    <div class="exam"><b>Write this:</b> "Internal audits shall be conducted at planned intervals to provide information on whether the EnMS conforms to requirements and is effectively implemented and maintained (Clause 9.2)."</div>
+    <div class="nc"><b>Typical finding:</b> A department left out of the audit round, auditors not named, or no closing meeting held — Minor NC against 9.2.</div>
+  </div>
+</details>
+
+<details id="s8">
+  <summary><span class="n">8</span> Management Review <span class="cl">Clause 9.3 · CHECK → ACT</span></summary>
+  <div class="body">
+    <p><b>What it is:</b> Top management reviews the whole loop at planned intervals: status of past actions, changes inside and outside, energy performance results, audit results, compliance, and whether the policy is still suitable. <b>Outputs are decisions</b> — on improvement opportunities, changes to the EnMS, resources, and the policy itself.</p>
+    <div class="exam"><b>Write this:</b> "Top management shall review the EnMS at planned intervals to ensure its continuing suitability, adequacy, effectiveness and alignment with the strategic direction of the organisation (Clause 9.3)."</div>
+    <div class="nc"><b>Typical finding:</b> Review long overdue, or held but with no decisions or outputs recorded — NC against 9.3.</div>
+  </div>
+</details>
+
+<details id="s9">
+  <summary><span class="n">9</span> Fix + Improve — the loop closes <span class="cl">Clauses 10.1 + 10.2 · ACT</span></summary>
+  <div class="body">
+    <p><b>What it is:</b> When a nonconformity is found: react and control it, find the <b>root cause</b>, act so it does not happen again, and check the action worked (10.1). Then the bigger duty: <b>continually improve</b> the suitability, adequacy and effectiveness of the EnMS and demonstrate energy performance improvement (10.2).</p>
+    <p><b>Closing the loop:</b> Lessons from audits, deviations and reviews feed back into the Policy, a new Energy Review, new EnPIs and tougher objectives. If nothing changes at the top, the loop is not closed — it is just a circle drawn on paper.</p>
+    <div class="exam"><b>Write this:</b> "When a nonconformity occurs, the organisation shall react to it, evaluate the need for action to eliminate the root cause, implement the action needed and review its effectiveness (Clause 10.1)."</div>
+    <div class="nc"><b>Typical finding:</b> Same problem found again after "correction" — root cause was never eliminated, so the corrective action failed (10.1).</div>
+  </div>
+</details>
+
+<div class="card">
+  <h2 style="margin-bottom:10px">The same loop as PDCA</h2>
+  <div class="pdca">
+    <div class="plan"><h3>PLAN</h3>Context (4) · Leadership + Policy (5) · Planning (6): risks 6.1, objectives 6.2, review 6.3, EnPI 6.4, baseline 6.5, data plan 6.6</div>
+    <div class="do"><h3>DO</h3>Support (7): competence, awareness, communication, documents · Operation (8): control, design, procurement</div>
+    <div class="check"><h3>CHECK</h3>Performance evaluation (9): monitor 9.1, compliance 9.1.2, internal audit 9.2, management review 9.3</div>
+    <div class="act"><h3>ACT</h3>Improvement (10): nonconformity + corrective action 10.1, continual improvement 10.2 — then PLAN again</div>
+  </div>
+  <p style="margin-top:12px"><b>Exam trap:</b> the certification body decides whether to certify — the audit team only <b>recommends</b>. And a Major NC = a requirement missing or a system broken; a Minor NC = a single lapse in a system that otherwise works.</p>
+</div>
+
+</main>
+<footer>ISO 50001:2018 closed-loop study page · Built for Ferris · Exam day — good luck.</footer>
+<script>
+  const labels = [["s1","1 Policy"],["s2","2 Review"],["s3","3 EnPI + EnB"],["s4","4 Objectives"],["s5","5 Run it"],["s6","6 Monitor"],["s7","7 Audit"],["s8","8 Review by bosses"],["s9","9 Fix + improve"]];
+  const nav = document.getElementById('chips');
+  labels.forEach(([id, text]) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    b.onclick = () => { const d = document.getElementById(id); d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); };
+    nav.appendChild(b);
+  });
+</script>
+</body>
+</html>
