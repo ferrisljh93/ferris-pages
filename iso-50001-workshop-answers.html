@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 50001 Lead Auditor — Workshop Answers 1–20</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.55; padding: 16px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; padding: 22px 10px 8px; }
+  header h1 { font-size: 26px; color: #facc15; }
+  header p { color: #94a3b8; font-size: 14px; margin-top: 6px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 14px 0 20px; }
+  nav a { background: #1e293b; color: #7dd3fc; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; }
+  section { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+  section h2 { font-size: 19px; color: #facc15; margin-bottom: 4px; }
+  .want { background: #0f172a; border-left: 4px solid #38bdf8; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin: 10px 0 12px; }
+  .want b { color: #7dd3fc; }
+  h3 { font-size: 15px; color: #7dd3fc; margin: 14px 0 6px; }
+  p, li { font-size: 14.5px; }
+  ul, ol { margin: 6px 0 6px 20px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid #334155; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #0f172a; color: #facc15; }
+  .term { color: #facc15; font-weight: 700; white-space: nowrap; }
+  .cl { color: #f472b6; font-weight: 700; }
+  .maj { color: #f87171; font-weight: 700; }
+  .min { color: #fb923c; font-weight: 700; }
+  .ofi { color: #60a5fa; font-weight: 700; }
+  .no { color: #4ade80; font-weight: 700; }
+  .script { background: #14532d; border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 8px 0; }
+  .tip { background: #422006; border-left: 4px solid #facc15; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+  .mini { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+  .mini h4 { color: #7dd3fc; font-size: 14px; margin-bottom: 6px; }
+  footer { text-align: center; color: #64748b; font-size: 13px; padding: 10px 0 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>ISO 50001 Lead Auditor — Workshop Answers</h1>
+  <p>Workshops 1–20 · Answers written from ISO 50001:2018 and ISO 19011:2018, the way a Lead Auditor would answer.<br>Case study company: <b>Best Engineering Pte Ltd</b> (EnMS Apex Manual ENMS/MNL).</p>
+</header>
+<nav>
+  <a href="#w1">W1 Terms</a><a href="#w2">W2 Policy</a><a href="#w3">W3 Cl 4·5·6</a><a href="#w4">W4 Cl 7·8</a><a href="#w5">W5 Turtle</a><a href="#w6">W6 Cert/Accred</a><a href="#w7">W7 Flash Cards</a><a href="#w8">W8 Competence</a><a href="#w9">W9 Cl 9·10</a><a href="#w10">W10 Stage 1</a><a href="#w11">W11 Audit Plan</a><a href="#w12">W12 Opening</a><a href="#w13">W13 Cert Process</a><a href="#w14">W14 Role Play</a><a href="#w15">W15 Evidence</a><a href="#w16">W16 Findings</a><a href="#w19">W19 Cl 8·9·10</a><a href="#w20">W20 Closing</a>
+</nav>
+
+<section id="w1">
+  <h2>Workshop 1 — Terms &amp; Definitions (Matching)</h2>
+  <div class="want"><b>What they want:</b> Match each term (A–T) to its correct ISO 50001:2018 Clause 3 definition.</div>
+  <table>
+    <tr><th>Term</th><th>Definition</th></tr>
+    <tr><td class="term">A — Boundary</td><td>Physical or organisational limits</td></tr>
+    <tr><td class="term">B — Process</td><td>Set of interrelated or interacting activities which transforms inputs into outputs</td></tr>
+    <tr><td class="term">C — Monitoring</td><td>Determining the status of a system, a process or an activity</td></tr>
+    <tr><td class="term">D — EnMS scope</td><td>Set of activities which an organisation addresses through an energy management system</td></tr>
+    <tr><td class="term">E — Measurement</td><td>Process to determine a value</td></tr>
+    <tr><td class="term">F — Energy performance</td><td>Measurable <b>results</b> related to energy efficiency, energy use and energy consumption</td></tr>
+    <tr><td class="term">G — EnPI</td><td><b>Measure or unit</b> of energy performance, as defined by the organisation</td></tr>
+    <tr><td class="term">H — Static factor</td><td>Identified factor that significantly impacts energy performance and does <b>not</b> routinely change (e.g. facility size, installed equipment design, shift patterns)</td></tr>
+    <tr><td class="term">I — Relevant variable</td><td>Quantifiable factor that significantly impacts energy performance and <b>routinely changes</b> (e.g. production volume, weather, operating hours)</td></tr>
+    <tr><td class="term">J — Energy baseline (EnB)</td><td>Quantitative reference(s) providing a basis for comparison of energy performance</td></tr>
+    <tr><td class="term">K — Normalisation</td><td>Modification of data to account for changes, to enable comparison of energy performance under equivalent conditions</td></tr>
+    <tr><td class="term">L — Effectiveness</td><td>Extent to which planned activities are realised and planned results achieved</td></tr>
+    <tr><td class="term">M — Energy</td><td>Electricity, fuels, steam, heat, compressed air and other similar media</td></tr>
+    <tr><td class="term">N — Significant energy use (SEU)</td><td>Energy use accounting for substantial energy consumption and/or offering considerable potential for energy performance improvement</td></tr>
+    <tr><td class="term">O — Risk</td><td>Effect of uncertainty</td></tr>
+    <tr><td class="term">P — Energy use</td><td><b>Application</b> of energy (the manner or kind of application — lighting, heating, ventilation)</td></tr>
+    <tr><td class="term">Q — Objective</td><td>Result to be achieved</td></tr>
+    <tr><td class="term">R — Energy consumption</td><td><b>Quantity</b> of energy applied</td></tr>
+    <tr><td class="term">S — Energy efficiency</td><td>Ratio or other quantitative relationship between an output of performance, service, goods or energy, and an input of energy</td></tr>
+    <tr><td class="term">T — Continual improvement</td><td>Recurring activity to enhance performance</td></tr>
+  </table>
+  <div class="tip"><b>Exam hooks:</b> Performance = the <b>results</b>; EnPI = the <b>ruler</b>. Energy <b>use</b> = how energy is applied; energy <b>consumption</b> = how much. Relevant variable <b>changes</b> routinely; static factor does <b>not</b>.</div>
+</section>
+
+<section id="w2">
+  <h2>Workshop 2 — Star Engineering Energy Policy vs Clause 5.2</h2>
+  <div class="want"><b>What they want:</b> Read the Star Engineering Co. Ltd energy policy and identify what is missing or not conforming against ISO 50001:2018 Clause 5.2.</div>
+  <h3>What conforms</h3>
+  <ul>
+    <li>Signed and dated by top management (Executive Director, 01.12.18)</li>
+    <li>Covers awareness for personnel and interested parties</li>
+    <li>Mentions periodic audits and energy reviews to evaluate effectiveness</li>
+  </ul>
+  <h3>Gaps against Clause 5.2</h3>
+  <ol>
+    <li><b>No commitment to continual improvement of energy performance.</b> The policy only says "improve energy efficiency" — energy efficiency is only one part of energy performance.</li>
+    <li><b>No commitment to availability of information and resources</b> needed to achieve objectives and energy targets.</li>
+    <li><b>No framework for setting and reviewing objectives and energy targets</b> — the policy never mentions objectives or targets.</li>
+    <li><b>Compliance commitment is wrongly worded.</b> It says "legal and organisational requirements" — Clause 5.2 requires compliance with applicable legal requirements and <b>other requirements</b> related to energy efficiency, energy use and energy consumption.</li>
+    <li><b>No support for procurement</b> of energy-efficient products and services that impact energy performance. ("Manufacturing, Purchase, Sales &amp; Services" in the header is the company scope, not a procurement commitment.)</li>
+    <li><b>No support for design activities</b> that consider energy performance improvement.</li>
+    <li><b>Policy is a vague marketing statement</b> ("Energy sustainable approach for future generations") — not specific commitments appropriate to the organisation's purpose.</li>
+    <li><b>First bullet is incomplete</b> — "An Energy Management System." states no commitment to establish, implement or maintain the EnMS.</li>
+    <li><b>Dated 01.12.18 with no review evidence</b> — Clause 5.2 requires the policy to be periodically reviewed and updated; no review date or version control shown.</li>
+    <li><b>Availability to interested parties not addressed</b> — no statement that the policy is communicated within the organisation and available to interested parties, as appropriate.</li>
+  </ol>
+  <div class="tip"><b>Auditor's line:</b> "A policy can sound good and still fail 5.2 — check it commitment by commitment against the clause, not by feel."</div>
+</section>
+
+<section id="w3">
+  <h2>Workshop 3 — What to Verify: Clauses 4, 5 and 6</h2>
+  <div class="want"><b>What they want:</b> As an EnMS auditor, list what you would verify when auditing Clauses 4, 5 and 6.</div>
+  <h3>Clause 4 — Context of the organisation</h3>
+  <ul>
+    <li>EnMS <b>scope statement</b> — sites, activities, energy types and boundaries included; any exclusion justified and not affecting energy performance</li>
+    <li><b>Context analysis</b> — internal and external issues (e.g. SWOT / PESTLE), current and reviewed</li>
+    <li><b>Interested parties register</b> — who they are, their needs and expectations, and which become compliance obligations</li>
+    <li>Evidence the EnMS processes and their interactions are determined (4.4)</li>
+  </ul>
+  <h3>Clause 5 — Leadership</h3>
+  <ul>
+    <li><b>Energy policy</b> — signed by top management, current version, communicated, available to interested parties</li>
+    <li><b>Top management commitment</b> — chairs management review, approves resources, supports the energy management team</li>
+    <li><b>Energy management team appointed</b> — appointment letter / announcement naming the team and its responsibilities</li>
+    <li><b>Roles and responsibilities matrix</b> — assigned and communicated across the organisation</li>
+    <li>Actions to address <b>risks and opportunities</b> (6.1) arising from Clause 4 issues</li>
+  </ul>
+  <h3>Clause 6 — Planning</h3>
+  <ul>
+    <li><b>Objectives, energy targets and action plans</b> — measurable, with owners, resources, completion dates and how results are evaluated</li>
+    <li><b>Energy review</b> — documented method and criteria; analysis of energy use and consumption from measured data</li>
+    <li><b>SEU list</b> — with the basis/criteria used to determine them</li>
+    <li><b>EnPIs</b> — appropriate to measure energy performance, with documented method</li>
+    <li><b>EnBs</b> — baseline values and period, based on a representative period, with revision records</li>
+    <li><b>Energy data collection plan</b> — what data, how, when, by whom; measurement accuracy and calibration</li>
+  </ul>
+</section>
+
+<section id="w4">
+  <h2>Workshop 4 — What to Verify: Clauses 7 and 8</h2>
+  <div class="want"><b>What they want:</b> As an EnMS auditor, list what you would verify when auditing Clauses 7 and 8.</div>
+  <h3>Clause 7 — Support</h3>
+  <ul>
+    <li><b>7.1 Resources</b> — budget, manpower and equipment approvals for the EnMS</li>
+    <li><b>7.2 Competence</b> — competence criteria for SEU-related roles and internal auditors; training, qualification and evaluation records</li>
+    <li><b>7.3 Awareness</b> — induction and toolbox records; interview staff on the policy, their contribution to EnMS effectiveness, and the implications of not conforming</li>
+    <li><b>7.4 Communication</b> — communication matrix (what, when, with whom, how, who); a channel for staff to comment or suggest improvements to the EnMS</li>
+    <li><b>7.5 Documented information</b> — master list, approvals, current versions in use, obsolete documents removed, retention and access control</li>
+  </ul>
+  <h3>Clause 8 — Operation</h3>
+  <ul>
+    <li><b>8.1 Operational control</b> — operating criteria set for each SEU (setpoints, ranges, schedules); criteria communicated to operators; operating and maintenance records show the criteria are followed</li>
+    <li>Maintenance plans and records for SEU equipment</li>
+    <li>Control of planned changes and review of unintended changes; control of outsourced SEUs</li>
+    <li><b>8.2 Design</b> — energy performance considered in design of new, modified and renovated facilities, equipment and processes; design results retained</li>
+    <li><b>8.3 Procurement</b> — purchasing specifications include energy performance; suppliers informed that energy performance is an evaluation criterion; lifetime operating cost considered for major purchases</li>
+  </ul>
+</section>
+
+<section id="w5">
+  <h2>Workshop 5 — Turtle Diagram: Chilled Water System (SEU)</h2>
+  <div class="want"><b>What they want:</b> Draw a turtle diagram (process approach) for one SEU — here, the chilled water system.</div>
+  <table>
+    <tr><th style="width:28%">Turtle element</th><th>Chilled Water System</th></tr>
+    <tr><td class="term">PROCESS</td><td>Generation and distribution of chilled water for production and building cooling</td></tr>
+    <tr><td class="term">INPUTS — What goes in</td><td>Electricity (chillers, pumps, cooling towers) · water and treatment chemicals · cooling load demand from production/HVAC · ambient wet-bulb temperature · chilled water return from users</td></tr>
+    <tr><td class="term">OUTPUTS — What comes out</td><td>Chilled water supplied at the required temperature and flow · cooled processes and spaces · energy consumption and performance data (kW/RT) · maintenance and operating records</td></tr>
+    <tr><td class="term">WITH WHAT — Equipment &amp; resources</td><td>Chillers · primary and secondary pumps · cooling towers · BMS/controls · calibrated energy and temperature meters · maintenance tools and spares</td></tr>
+    <tr><td class="term">WITH WHOM — People</td><td>Chiller plant operators · maintenance technicians · energy management team · water treatment contractor · production users</td></tr>
+    <tr><td class="term">HOW — Methods &amp; criteria</td><td>Operating procedure and chiller sequencing · setpoint criteria (e.g. supply temperature) · preventive maintenance plan · water treatment programme · meter calibration plan · Clause 8.1 operating criteria</td></tr>
+    <tr><td class="term">RESULTS — Performance measures</td><td>System efficiency in <b>kW/RT</b> · chiller COP · approach temperatures · EnPI trend against the EnB · number of breakdowns / complaints</td></tr>
+  </table>
+  <div class="tip"><b>How to say it:</b> "Inputs in, outputs out, with what, with whom, how controlled, and how we know it performed — that is the whole turtle."</div>
+</section>
+
+<section id="w6">
+  <h2>Workshop 6 — Certification vs Accreditation</h2>
+  <div class="want"><b>What they want:</b> Explain the difference between certification and accreditation, and the process for each.</div>
+  <table>
+    <tr><th></th><th>Certification</th><th>Accreditation</th></tr>
+    <tr><td class="term">What it is</td><td>Third-party attestation that an organisation's EnMS conforms to ISO 50001</td><td>Formal recognition that a certification body is competent and impartial to certify</td></tr>
+    <tr><td class="term">Who does it</td><td>Certification body (CB)</td><td>Accreditation body (AB) — e.g. Singapore Accreditation Council (SAC)</td></tr>
+    <tr><td class="term">Who receives it</td><td>The organisation being audited</td><td>The certification body</td></tr>
+    <tr><td class="term">Output</td><td>ISO 50001 certificate (valid 3 years)</td><td>Accreditation certificate and scope</td></tr>
+    <tr><td class="term">Governing standards</td><td>ISO/IEC 17021-1 and ISO 50003 (audit duration)</td><td>ISO/IEC 17011</td></tr>
+  </table>
+  <h3>Certification process</h3>
+  <ol>
+    <li>Application and application review (scope, sites, headcount)</li>
+    <li>Stage 1 audit — documentation review and readiness</li>
+    <li>Stage 2 audit — implementation and effectiveness on site</li>
+    <li>Findings and corrective action</li>
+    <li>Independent certification decision</li>
+    <li>Certificate issued (3 years)</li>
+    <li>Surveillance audits (at least yearly)</li>
+    <li>Recertification audit before expiry</li>
+  </ol>
+  <h3>Accreditation process (for the CB)</h3>
+  <ol>
+    <li>CB applies to the accreditation body</li>
+    <li>Document review of the CB's system</li>
+    <li>Office assessment of the CB</li>
+    <li>Witnessed audits — the AB watches the CB's auditors audit real clients</li>
+    <li>Accreditation decision</li>
+    <li>Annual surveillance and periodic reassessment</li>
+  </ol>
+  <div class="tip"><b>Do not mix up:</b> CQI/IRCA certifies <b>auditors</b> (people). Accreditation bodies sit above CBs. IAF is the global association of accreditation bodies. Short version: <b>"CBs certify companies; ABs accredit CBs."</b></div>
+</section>
+
+<section id="w7">
+  <h2>Workshop 7 — Flash Cards: Who Does What (ISO 19011)</h2>
+  <div class="want"><b>What they want:</b> Sort each statement under the correct role: Auditor, Audit Team, Auditee, or Audit Client.</div>
+  <div class="cols">
+    <div class="mini"><h4>AUDIT CLIENT</h4>
+      <ul>
+        <li>Responsible for requesting an audit</li>
+        <li>Initiates the audit</li>
+        <li>Provides resources for the audit</li>
+        <li>Approves the audit programme</li>
+        <li>Approves the audit plan</li>
+        <li>Defines the audit objectives, scope and criteria</li>
+        <li>May be top management</li>
+        <li>May be the audited organisation itself</li>
+      </ul>
+      <p style="font-size:13px;color:#94a3b8">Working for the client, the person(s) managing the audit programme: establish and implement the programme, hold overall responsibility for it, appoint the audit team leader, determine audit feasibility, manage programme records, and review and improve the programme.</p>
+    </div>
+    <div class="mini"><h4>AUDIT TEAM</h4>
+      <ul>
+        <li>May be a group of people</li>
+        <li>May include technical experts</li>
+        <li>Leader assigns responsibilities to team members</li>
+        <li>Prepares for the audit (checklists, working documents)</li>
+        <li>Reviews audit findings before the closing meeting</li>
+        <li>Conducts follow-up activities</li>
+      </ul>
+    </div>
+    <div class="mini"><h4>AUDITOR</h4>
+      <ul>
+        <li>Conducts the audit within the assigned scope</li>
+        <li>Collects and verifies objective evidence</li>
+        <li>Documents observations and findings</li>
+        <li>Must be competent and impartial — never audits own work</li>
+      </ul>
+    </div>
+    <div class="mini"><h4>AUDITEE</h4>
+      <ul>
+        <li>May be the management system representative</li>
+        <li>May be a top management representative</li>
+        <li>May be any person within the scope of the audit</li>
+        <li>Provides guides to accompany the audit team</li>
+        <li>Responsibility and authority of its people are defined</li>
+        <li>Implements any corrective actions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="w8">
+  <h2>Workshop 8 — Auditor Competence (ISO 19011 Clause 7)</h2>
+  <div class="want"><b>What they want:</b> Show what an auditor must <b>know</b> (competence/knowledge), what an auditor must be able to <b>do</b> (skills), and the personal <b>behaviours</b> an auditor must show.</div>
+  <div class="cols">
+    <div class="mini"><h4>KNOW — Knowledge</h4>
+      <ul>
+        <li>ISO 50001:2018 requirements</li>
+        <li>Energy types, SEUs and energy performance concepts (EnPI, EnB)</li>
+        <li>Applicable legal and other requirements</li>
+        <li>Audit principles, methods and process (ISO 19011)</li>
+        <li>The organisation's processes and energy-using equipment</li>
+      </ul>
+    </div>
+    <div class="mini"><h4>CAN DO — Skills</h4>
+      <ul>
+        <li>Plan and organise the audit</li>
+        <li>Interview people at all levels</li>
+        <li>Sample and verify objective evidence</li>
+        <li>Analyse energy data and trends</li>
+        <li>Write clear nonconformity statements</li>
+        <li>Present findings at opening and closing meetings</li>
+      </ul>
+    </div>
+  </div>
+  <h3>BE — Personal behaviours (ISO 19011:2018 — all 13)</h3>
+  <p>Ethical · Open-minded · Diplomatic · Observant · Perceptive · Versatile · Tenacious · Decisive · Self-reliant · Acting with fortitude · Open to improvement · Culturally sensitive · Collaborative</p>
+  <div class="tip"><b>How competence is gained:</b> education, training, work experience and audit experience — then evaluated against set criteria and maintained through continuing development and regular audits.</div>
+</section>
+
+<section id="w9">
+  <h2>Workshop 9 — What to Verify: Clauses 9 and 10</h2>
+  <div class="want"><b>What they want:</b> As an EnMS auditor, list what you would verify when auditing Clauses 9 and 10.</div>
+  <h3>Clause 9 — Performance evaluation</h3>
+  <ul>
+    <li><b>9.1 Monitoring and measurement</b> — what is monitored for each SEU, EnPI results and trends, comparison against EnB, action taken on significant deviations, meter calibration records</li>
+    <li><b>9.1.2 Evaluation of compliance</b> — planned method and frequency, evaluation records, and action taken on any non-compliance</li>
+    <li><b>9.2 Internal audit</b> — audit programme covering all clauses and SEUs over the cycle; auditors competent and impartial (nobody audits own work); audit reports and findings followed up</li>
+    <li><b>9.3 Management review</b> — held at planned intervals with top management; all required inputs covered; outputs include decisions and actions on energy performance improvement</li>
+  </ul>
+  <h3>Clause 10 — Improvement</h3>
+  <ul>
+    <li><b>10.1 Nonconformity and corrective action</b> — NC log; corrections made; root cause determined; corrective action implemented; effectiveness of the action reviewed</li>
+    <li><b>10.2 Continual improvement</b> — energy performance data over time showing the EnMS and energy performance continually improve (EnPI trend against EnB)</li>
+  </ul>
+</section>
+
+<section id="w10">
+  <h2>Workshop 10 — Stage 1 Document Review</h2>
+  <div class="want"><b>What they want:</b> You are the audit team leader preparing a Stage 1 audit. List the documents you would ask the organisation to present, and what Stage 1 must achieve.</div>
+  <h3>Purpose of Stage 1</h3>
+  <ul>
+    <li>Confirm the EnMS scope and boundaries</li>
+    <li>Review the EnMS documentation against ISO 50001</li>
+    <li>Evaluate the energy planning — energy review, SEUs, EnPIs, EnBs</li>
+    <li>Confirm site conditions and readiness for Stage 2</li>
+    <li>Plan Stage 2 (areas, time, auditors)</li>
+  </ul>
+  <h3>Documents to request</h3>
+  <ol>
+    <li>EnMS manual and scope statement</li>
+    <li>Energy policy</li>
+    <li>Context of the organisation and interested parties</li>
+    <li>Legal register and evaluation of compliance records</li>
+    <li>Energy review report, with its method and criteria</li>
+    <li>SEU list, EnPIs and EnBs</li>
+    <li>Objectives, energy targets and action plans</li>
+    <li>Energy data collection plan</li>
+    <li>Operating procedures for the SEUs</li>
+    <li>Internal audit and management review records (where available)</li>
+    <li>Site layout, process flow diagram and energy flow diagram</li>
+  </ol>
+  <div class="tip"><b>Output:</b> a Stage 1 report listing areas of concern, and a readiness decision — proceed to Stage 2, or correct the gaps first. Stage 1 findings are "areas of concern", not yet NCs.</div>
+</section>
+
+<section id="w11">
+  <h2>Workshop 11 — Two-Day Stage 2 Audit Plan (Best Engineering)</h2>
+  <div class="want"><b>What they want:</b> Prepare a 2-day Stage 2 audit plan for the case study company, covering all clauses, with times, auditors and areas.</div>
+  <table>
+    <tr><th style="width:16%">Time</th><th>Day 1</th><th>Day 2</th></tr>
+    <tr><td>09:00</td><td><b>Opening meeting</b> (Team Leader, all)</td><td><b>HR / Admin</b> — competence, awareness, communication, documented information <span class="cl">(7.2, 7.3, 7.4, 7.5)</span></td></tr>
+    <tr><td>09:30–11:00</td><td><b>Top management</b> — leadership, policy, objectives, management review <span class="cl">(5.1, 5.2, 6.2, 9.3)</span></td><td rowspan="2"><b>Purchase / Stores &amp; Design</b> — procurement and design <span class="cl">(8.3, 8.2)</span></td></tr>
+    <tr><td>11:00–13:00</td><td><b>Energy Manager</b> — energy review, SEUs, EnPIs, EnBs, data collection <span class="cl">(6.3, 6.4, 6.5, 6.6)</span></td></tr>
+    <tr><td>13:00–14:00</td><td colspan="2" style="text-align:center">Lunch</td></tr>
+    <tr><td>14:00–15:30</td><td><b>Plant tour + Production</b> — operational control of SEUs, operator awareness <span class="cl">(8.1, 7.2, 7.3)</span></td><td><b>Internal audit &amp; improvement</b> <span class="cl">(9.2, 10.1, 10.2)</span></td></tr>
+    <tr><td>15:30–16:30</td><td><b>Maintenance</b> — SEU maintenance, monitoring, calibration <span class="cl">(8.1, 7.1, 9.1)</span></td><td>Follow up open trails and outstanding evidence</td></tr>
+    <tr><td>16:30–17:00</td><td>Audit team review of findings</td><td>Audit team meeting — finalise findings and audit conclusion</td></tr>
+    <tr><td>17:00–17:30</td><td>Day 1 summary to the auditee</td><td><b>Closing meeting</b></td></tr>
+  </table>
+  <div class="tip"><b>Plan rules:</b> nobody audits their own work · the auditee provides guides · every clause and every SEU is covered · times are a guide — the team leader adjusts and informs the auditee.</div>
+</section>
+
+<section id="w12">
+  <h2>Workshop 12 — Opening Meeting</h2>
+  <div class="want"><b>What they want:</b> State the purpose of the opening meeting and what it must cover (ISO 19011:2018).</div>
+  <h3>Purpose</h3>
+  <p>Confirm that everyone agrees on the audit objectives, scope, criteria and plan before the audit starts — so there are <b>no surprises</b> later.</p>
+  <h3>Agenda — in speaking order</h3>
+  <ol>
+    <li>Introductions — audit team and auditee management</li>
+    <li>Purpose of the audit</li>
+    <li>Confirm audit objectives, scope and criteria</li>
+    <li>Confirm the audit plan — schedule, areas, times</li>
+    <li>Guides, facilities and access needed</li>
+    <li>Methods — interviews, observation, document sampling (sampling explained)</li>
+    <li>How findings are graded — Major NC, Minor NC, opportunity for improvement</li>
+    <li>Confidentiality of information</li>
+    <li>Health, safety and logistics on site</li>
+    <li>Communication — who to contact, daily debrief/summary meetings</li>
+    <li>Closing meeting — date and time</li>
+    <li>After the audit — report, corrective action timelines, and that the <b>certification decision is made by the certification body</b>, not the audit team</li>
+    <li>Questions</li>
+  </ol>
+  <div class="script"><b>Opening line:</b> "Good morning. Thank you for your time. The purpose of this audit is to determine whether your energy management system conforms to ISO 50001:2018, and whether it is effectively implemented and maintained."</div>
+  <div class="script"><b>If they ask "Will we pass?":</b> "The audit team does not decide. We report our findings and make a recommendation — the certification decision is made by the certification body."</div>
+</section>
+
+<section id="w13">
+  <h2>Workshop 13 — The Certification Process</h2>
+  <div class="want"><b>What they want:</b> Describe the full certification process, from application to recertification.</div>
+  <ol>
+    <li><b>Application and review</b> — the CB confirms scope, sites and headcount, and calculates audit duration (ISO 50003)</li>
+    <li><b>Stage 1 audit</b> — documentation review, energy planning review, readiness for Stage 2</li>
+    <li><b>Stage 2 audit</b> — on-site audit of implementation and effectiveness, all clauses and SEUs</li>
+    <li><b>Findings</b> — Major NCs must be corrected and verified closed before certification; Minor NCs require an accepted corrective action plan</li>
+    <li><b>Certification decision</b> — made by a person independent of the audit team</li>
+    <li><b>Certificate issued</b> — valid for 3 years</li>
+    <li><b>Surveillance audits</b> — at least once every year to confirm the EnMS is maintained</li>
+    <li><b>Recertification audit</b> — before the certificate expires; the 3-year cycle repeats</li>
+  </ol>
+  <div class="tip"><b>Key point:</b> the audit team only <b>recommends</b>. The certification body <b>decides</b>. A certificate can be suspended or withdrawn if Major NCs are not closed or surveillance is refused.</div>
+</section>
+
+<section id="w14">
+  <h2>Workshop 14 — Role Play: Opening Meeting (Demonstration)</h2>
+  <div class="want"><b>What they want:</b> In groups, prepare and present an opening meeting. The tutor nominates one presenter and plays the role of management. The presenter must state the audit objectives.</div>
+  <h3>The 4 audit objectives — say these</h3>
+  <ol>
+    <li>Determine conformity of the EnMS to ISO 50001:2018</li>
+    <li>Determine the organisation's ability to meet applicable legal and other requirements</li>
+    <li>Evaluate the effectiveness of the EnMS, including energy performance improvement</li>
+    <li>Identify opportunities for improvement</li>
+  </ol>
+  <h3>Run the meeting in this order</h3>
+  <p>Introductions → purpose → confirm objectives, scope and criteria → confirm the audit plan → guides and facilities → sampling method → findings grading (Major / Minor / OFI) and "no surprises" → confidentiality → safety and logistics → daily debriefs and communication channel → closing meeting time → after the audit: report, corrective action timelines, certification decision is made by the CB → questions.</p>
+  <div class="script"><b>Opening line:</b> "Good morning, I am the audit team leader. Thank you for receiving us. The purpose of this audit is to determine whether your energy management system conforms to ISO 50001:2018, whether it is effectively implemented, and whether energy performance is improving."</div>
+  <div class="script"><b>Closing line:</b> "Findings will be based only on objective evidence. There will be no surprises at the closing meeting — anything we find, we will discuss with you as we go."</div>
+</section>
+
+<section id="w15">
+  <h2>Workshop 15 — Audit Evidence &amp; Audit Trail</h2>
+  <div class="want"><b>What they want:</b> Part 1 — as Team Leader at Stage 2, list the evidence you would seek for the Energy Review, EnPIs and EnBs. Part 2 — build the audit trail for the boiler scenario.</div>
+  <h3>Part 1 — Evidence to seek</h3>
+  <p><b>Energy Review <span class="cl">(6.3)</span></b></p>
+  <ul>
+    <li>The energy review document, with its documented method and criteria</li>
+    <li>Energy bills, meter data and consumption records for <b>all</b> energy types</li>
+    <li>Analysis — past and present consumption, trends, energy use patterns</li>
+    <li>SEU list and the basis for selecting each SEU</li>
+    <li>For each SEU: relevant variables, current performance, and the persons who influence it</li>
+    <li>Prioritised list of energy performance improvement opportunities</li>
+    <li>Estimate of future energy use and consumption</li>
+    <li>Evidence the review is updated — planned intervals and after major changes</li>
+    <li>Interview the Energy Manager on how the review was done</li>
+  </ul>
+  <p><b>EnPIs <span class="cl">(6.4)</span></b></p>
+  <ul>
+    <li>EnPI list — for the facility and for each SEU</li>
+    <li>Documented method for determining and updating EnPIs</li>
+    <li>Actual EnPI values recorded over time (not just the formula)</li>
+    <li>How normalisation is handled when variables change</li>
+    <li>Cross-check: EnPI ↔ SEU ↔ EnB all link together</li>
+    <li>Ask an operator: "What is your EnPI, and what is it today?"</li>
+  </ul>
+  <p><b>EnBs <span class="cl">(6.5)</span></b></p>
+  <ul>
+    <li>Baseline values and the baseline period</li>
+    <li>Source data — trace the baseline numbers back to the energy review data</li>
+    <li>Justification that the period is representative of normal operation</li>
+    <li>Revision records — when and why the baseline was revised</li>
+    <li>Records comparing EnPI against EnB (energy performance evaluation, management review inputs)</li>
+  </ul>
+  <h3>Part 2 — Boiler scenario: the audit trail</h3>
+  <p><b>Scenario:</b> chemical plant; the hot water (low-pressure) boiler has <b>no operating controls defined or documented</b>; the operator says he has 7 years' experience and knows how to run it.</p>
+  <ol>
+    <li><b>Is the boiler an SEU?</b> Check the SEU list and energy review <span class="cl">(6.3)</span></li>
+    <li><b>Operating criteria</b> — ask the Energy/Engineering Manager; check office documents, not only at the boiler <span class="cl">(8.1)</span></li>
+    <li><b>Other shifts</b> — do all operators run it the same way? <span class="cl">(8.1)</span></li>
+    <li><b>Competence</b> — training and authorisation records; experience alone is not documented competence <span class="cl">(7.2)</span></li>
+    <li><b>Monitoring</b> — fuel use, efficiency tests, operating logs, EnPI for the boiler <span class="cl">(9.1)</span></li>
+    <li><b>Maintenance</b> — plan and records for the boiler <span class="cl">(8.1)</span></li>
+  </ol>
+  <div class="tip"><b>Likely finding:</b> an SEU operated with no operating criteria established or communicated — <span class="cl">NC, Clause 8.1</span>. Minor if isolated to this boiler; Major if the same gap appears on other SEUs.</div>
+</section>
+
+<section id="w16">
+  <h2>Workshop 16 — Classification of Findings (10 Scenarios)</h2>
+  <div class="want"><b>What they want:</b> For each scenario give the clause reference, NCR Yes or No, and — if Yes — the NCR statement; if No — the additional information you would need. Then complete NCR forms for any two NCs.</div>
+  <table>
+    <tr><th style="width:5%">#</th><th>Scenario (short)</th><th style="width:11%">Clause</th><th style="width:14%">NCR?</th><th>Reason / additional information needed</th></tr>
+    <tr><td>01</td><td>Cement plant — many compressed-air leaks; no objective, target or action plan to fix them; managers pass the job to each other</td><td class="cl">6.2.1</td><td><span class="min">YES — Minor</span></td><td>Objectives and targets shall <b>take into account opportunities</b> to improve energy performance. The opportunity was never taken into account at all — the Energy Manager's own words confirm it.</td></tr>
+    <tr><td>02</td><td>SEUs, EnPIs, EnBs all fine, but no records of the relevant variables and no documented methodology or criteria for the energy review</td><td class="cl">6.3</td><td><span class="min">YES — Minor</span></td><td>6.3 requires the energy review to be developed using a documented methodology and criteria, and variables to be determined and analysed.</td></tr>
+    <tr><td>03</td><td>Small automobile company (45 staff) — context of the organisation is not documented</td><td class="cl">4.1</td><td><span class="no">NO</span></td><td>4.1 requires context to be <b>determined</b>, not documented. Additional information: interview top management; check business plans and meeting minutes to confirm the issues were determined.</td></tr>
+    <tr><td>04</td><td>Procedure requires a yearly energy review; the only record is 2 years old; major changes to energy-using processes last year were never reviewed (auditee: Mr James)</td><td class="cl">6.3</td><td><span class="maj">YES — MAJOR</span></td><td>The review must be updated at planned intervals and in response to major changes. SEUs, EnPIs and EnBs all rest on this review — the planning foundation of the EnMS cannot be trusted.</td></tr>
+    <tr><td>05</td><td>Petrochemical plant — contract employee operating the cracker furnace does not know the energy policy, his contribution to EnMS effectiveness, or the objectives and targets</td><td class="cl">7.3</td><td><span class="min">YES — Minor</span></td><td>7.3 covers <b>all persons working under the organisation's control</b>, including contractors. Sample more people — if widespread, escalate to Major.</td></tr>
+    <tr><td>06</td><td>SEU procurement — the supplier was never informed that energy performance is an evaluation criterion, although the procedure is defined and documented</td><td class="cl">8.3</td><td><span class="min">YES — Minor</span></td><td>8.3 requires suppliers to be informed that energy performance is part of the evaluation criteria. The procedure exists but was not implemented in this case.</td></tr>
+    <tr><td>07</td><td>Large heavy-engineering plant — sizable internal transport between processes is not covered in the EnMS scope</td><td class="cl">4.3</td><td><span class="min">YES — Minor</span></td><td>The scope must include all significant energy uses under the organisation's control. Escalate to Major if transport is a large share of total energy use.</td></tr>
+    <tr><td>08</td><td>Freshco — CEO absent from management review (out of station); no written approval of the decisions, but the CEO confirmed in interview that he had read the minutes and agreed</td><td class="cl">9.3</td><td><span class="no">NO</span></td><td>9.3 does not require the CEO to attend or sign. An interview with top management is valid objective evidence. At most an OFI: record the approval in the minutes.</td></tr>
+    <tr><td>09</td><td>FMCG office — 20 NCs on competence and awareness, 50% repeats from the internal audit 6 months earlier; the corrective action (training every 3 months) was verified as delivered</td><td class="cl">10.1</td><td><span class="maj">YES — MAJOR</span></td><td>The action was implemented but <b>not effective</b> — the root cause was not eliminated and the effectiveness of corrective action was not reviewed. Repeat NCs prove it.</td></tr>
+    <tr><td>10</td><td>Mr Richards engaged for design, supply, installation and commissioning of a coal-to-briquette boiler retrofit; energy-efficient design was "considered" but no design records exist — "not important to document"</td><td class="cl">8.2</td><td><span class="min">YES — Minor</span></td><td>8.2 requires the results of design activities related to energy performance to be retained as documented information.</td></tr>
+  </table>
+  <h3>The two NCR forms to complete</h3>
+  <p><b>NCR 1 — Scenario 04 · Clause 6.3 · MAJOR</b><br>
+  Department: Energy Management Team · Auditee: Mr James · Date: 26 Dec 2026<br>
+  <i>Statement:</i> The energy review was last updated two years ago and major changes to energy-using processes made last year were not reviewed, against the organisation's own procedure requiring a yearly review and Clause 6.3, which requires the review to be updated at planned intervals and in response to major changes.<br>
+  <i>Sample root cause (auditee's box):</i> No system to track and trigger the review update.<br>
+  <i>Sample corrective action (auditee's box):</i> Update the energy review now; fix a yearly review date with a named owner; review again after any major change.</p>
+  <p><b>NCR 2 — Scenario 05 · Clause 7.3 · Minor</b><br>
+  Department: Production (Cracker Furnace) · Date: 26 Dec 2026<br>
+  <i>Statement:</i> A contract employee operating the cracker furnace was not aware of the energy policy, his contribution to the effectiveness of the EnMS, or the objectives and targets, as required by Clause 7.3 for all persons working under the organisation's control.<br>
+  <i>Sample root cause:</i> Contractor induction does not cover EnMS awareness.<br>
+  <i>Sample corrective action:</i> Add EnMS awareness to contractor induction; brief all current contract staff; verify by interview.</p>
+  <div class="tip"><b>Form rule:</b> the auditor fills the audit details, description, evidence and clause. <b>Root cause and corrective action are the auditee's boxes.</b> Follow-up audit, verification and NCR status stay blank until the follow-up.</div>
+</section>
+
+<section id="w19">
+  <h2>Workshop 19 — Audit Role Play: Clauses 8, 9 and 10 (Best Engineering)</h2>
+  <div class="want"><b>What they want:</b> Audit the case study documents for Clauses 8, 9 and 10. Collect evidence, compare it with the audit criteria, raise NCs if required, and declare your audit conclusion as a group. The tutor plays the auditee.</div>
+  <h3>Findings — Clauses 8, 9, 10</h3>
+  <table>
+    <tr><th style="width:10%">Ref</th><th style="width:11%">Clause</th><th style="width:14%">Grade</th><th>Finding and evidence</th></tr>
+    <tr><td>F-03</td><td class="cl">9.1.2</td><td><span class="maj">MAJOR</span></td><td>Evaluation of compliance never done. The Compliance Evaluation Checklist is blank; the legal register's one-word "Complied" against a requirement written as "Section...." — with no date, evaluator or evidence — is a claim, not an evaluation.</td></tr>
+    <tr><td>F-20</td><td class="cl">9.2</td><td><span class="min">Minor</span></td><td>Maintenance is missing from the October 2019 internal audit round, breaking the company's own 6-month coverage rule. The audit plan (D/13) is dated 25/08/2019 — a Sunday — has no closing meeting, and names no auditors ("Refer Internal Auditor List").</td></tr>
+    <tr><td>F-21</td><td class="cl">8.3</td><td><span class="min">Minor</span></td><td>Document D/08 is titled "Control of compressed air leakages" but its content is the procurement procedure — the wrong document under the title, so neither control can be shown to be implemented as documented.</td></tr>
+    <tr><td>F-18</td><td class="cl">9.1.1</td><td><span class="ofi">OFI</span></td><td>The significant-deviation trigger is set at ±20% — very wide. The clause only requires a criterion to be set, and one is set, so this is advice, not an NC: tighten the trigger (e.g. to about 5%) so real deviations are caught.</td></tr>
+    <tr><td>F-22</td><td class="cl">8.1</td><td><span class="ofi">OFI</span></td><td>SEU performance checks are uneven — furnace checked every 3 years against the compressor's quarterly checks. Different intervals can be legitimate; question whether a 3-year gap fits monthly EnPI monitoring.</td></tr>
+    <tr><td>F-23</td><td class="cl">8.1</td><td><span class="ofi">OFI</span></td><td>For outsourced SEUs the manual only commits to "try level best" to control them — strengthen this into defined controls and communication to the outsourced provider.</td></tr>
+  </table>
+  <h3>Trails to run with the auditee (tutor)</h3>
+  <ul>
+    <li><span class="cl">8.1</span> — Show me the operating criteria for each SEU, and today's operating logs against them</li>
+    <li><span class="cl">8.2 / 8.3</span> — Show me one design file and one purchase where energy performance was evaluated</li>
+    <li><span class="cl">9.1.1</span> — Show me the latest EnPI results and what you did about the last significant deviation</li>
+    <li><span class="cl">9.1.2</span> — Show me the last compliance evaluation — who did it, when, against which sections of law</li>
+    <li><span class="cl">9.2</span> — Show me the audit programme and the last two audit reports</li>
+    <li><span class="cl">9.3</span> — Show me the management review minutes and the decisions taken</li>
+    <li><span class="cl">10.1</span> — Show me the NC log — pick one NC and walk me from correction to root cause to effectiveness check</li>
+    <li><span class="cl">10.2</span> — Show me energy performance improving over time, EnPI against EnB</li>
+  </ul>
+  <div class="tip"><b>Group conclusion for Clauses 8, 9, 10:</b> one Major NC (9.1.2) — compliance evaluation, a legal-risk area, has never been performed. These clauses are <b>not effectively implemented</b>. Full findings for all clauses: the Stage 1 findings page — 25 findings, 3 Major, 16 Minor, 6 OFI.</div>
+</section>
+
+<section id="w20">
+  <h2>Workshop 20 — Case Study Presentation: Closing Meeting &amp; Audit Conclusion</h2>
+  <div class="want"><b>What they want:</b> Using the evidence and findings from the earlier exercises, hold a formal closing meeting and declare your audit conclusion in front of the class. Others may ask questions on the findings.</div>
+  <h3>Closing meeting — run it in this order</h3>
+  <ol>
+    <li>Thank the auditee for their cooperation and openness</li>
+    <li>Restate the audit objectives, scope and criteria</li>
+    <li>Present the positive points first — what is working</li>
+    <li>Present the findings — Majors first, then Minors, then OFIs — each with its clause and evidence</li>
+    <li>State the audit conclusion (below)</li>
+    <li>Explain what happens next — corrective action requirements and timelines: root cause and corrective action plan for every NC; Major NCs must be corrected and verified closed before a certification decision</li>
+    <li>Confirm the report timeline</li>
+    <li>Remind them: the audit team <b>recommends</b>; the certification body <b>decides</b></li>
+    <li>Mention the appeals and complaints process</li>
+    <li>Questions — then thank them and close</li>
+  </ol>
+  <h3>The audit conclusion — Best Engineering</h3>
+  <div class="script">"Based on the evidence sampled, the energy management system is documented but <b>not effectively implemented</b>. We raised <b>25 findings: 3 Major nonconformities</b> — the energy review has never been properly documented (6.3), no energy baseline has been established (6.5), and evaluation of compliance has never been performed (9.1.2) — together with 16 Minor nonconformities and 6 opportunities for improvement. Because Major nonconformities are open, the audit team <b>cannot recommend certification</b> at this time. Once the Major nonconformities are corrected and the corrective actions are verified as effective, a follow-up audit can be arranged. The final certification decision rests with the certification body."</div>
+  <div class="tip"><b>If challenged on a finding:</b> answer with the formula — <b>requirement</b> (quote the clause) + <b>evidence</b> (what you saw) + <b>gap</b> (the difference between the two). Never argue from opinion.</div>
+</section>
+
+<footer>
+  Workshops 17 and 18 sheets were not in the photos sent — send them and they will be added here.<br>
+  Companion page: ISO 50001 Audit Checklist · Best Engineering Stage 1 Findings (25 findings with evidence photos)
+</footer>
+</div>
+</body>
+</html>
