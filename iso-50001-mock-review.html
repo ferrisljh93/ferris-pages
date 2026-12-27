@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specimen Mock — Marked + Model Answers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f8; color: #1c2733; font-size: 19px; line-height: 1.5; }
+  header { background: #7a1f1f; color: #fff; padding: 22px 18px 16px; text-align: center; }
+  header h1 { font-size: 29px; line-height: 1.25; }
+  header p { font-size: 18px; opacity: .92; margin-top: 6px; }
+  nav { position: sticky; top: 0; background: #7a1f1f; padding: 8px 6px 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; z-index: 10; }
+  nav button { background: #ffffff22; color: #fff; border: 1px solid #ffffff55; border-radius: 999px; padding: 7px 13px; font-size: 16px; cursor: pointer; }
+  main { max-width: 880px; margin: 0 auto; padding: 14px 12px 40px; }
+  .card { background: #fff; border-radius: 14px; padding: 16px; margin: 14px 0; box-shadow: 0 1px 4px #0002; }
+  .plan { background: #e8f3ec; border: 2px solid #0d4d2e; border-radius: 14px; padding: 14px 16px; margin: 14px 0; }
+  details { background: #fff; border-radius: 14px; margin: 12px 0; box-shadow: 0 1px 4px #0002; overflow: hidden; }
+  summary { padding: 16px; font-size: 20px; font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary .score { margin-left: auto; border-radius: 8px; padding: 3px 10px; font-size: 16px; white-space: nowrap; color: #fff; }
+  .good { background: #2e7d32; } .mid { background: #ef6c00; } .low { background: #c0392b; }
+  .body { padding: 0 16px 16px; }
+  .body p { margin: 8px 0; }
+  .body ul { margin: 6px 0 6px 22px; }
+  .q { color: #555; font-style: italic; }
+  .right { background: #e8f3ec; border-left: 5px solid #2e7d32; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+  .right b { color: #1b5e20; }
+  .wrong { background: #fdecec; border-left: 5px solid #c0392b; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+  .wrong b { color: #922b21; }
+  .model { background: #fff8e1; border-left: 5px solid #f2b705; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+  .model b { color: #8a6400; }
+  .tools { display: flex; gap: 8px; justify-content: center; margin: 10px 0 0; }
+  .tools button { background: #7a1f1f; color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-size: 17px; cursor: pointer; }
+  h2.sec { margin: 22px 0 4px; font-size: 24px; }
+  footer { text-align: center; color: #667; font-size: 15px; padding: 10px 14px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Specimen Mock — Marked + Model Answers</h1>
+  <p>Your score: about 47 / 90. Green = what you did right. Red = why marks were lost. Yellow = how to answer it right in the real exam.</p>
+</header>
+<nav id="chips"></nav>
+<main>
+
+<div class="plan">
+  <b>Real exam game plan (120 minutes):</b>
+  Section 1 → 15 min · Section 2 → 25 min · Section 3 → 35 min · Section 4 → 45 min.
+  <br><b>Three rules:</b> 1) Clause number on every answer. 2) Never leave a box blank — two lines earn marks, a blank earns zero. 3) In Section 4, the evidence box is worth 3 marks — copy the facts from the scenario into it.
+</div>
+
+<div class="tools">
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Open all</button>
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Close all</button>
+</div>
+
+<h2 class="sec">Section 1 — short answers (6 / 10)</h2>
+
+<details id="q11">
+  <summary>1.1 Action plan vs corrective action plan <span class="score mid">1.5 / 2</span></summary>
+  <div class="body">
+    <p class="q">Describe the difference between an action plan in an EnMS and a plan for corrective action.</p>
+    <div class="right"><b>You got right:</b> Action plan = planning stage, to hit objectives and targets. Corrective action = Act stage, after audit findings.</div>
+    <div class="wrong"><b>Why marks lost:</b> You never said the key word — <b>root cause</b>. A corrective action plan exists to remove the root cause of a nonconformity so it does not happen again. An action plan is not a reaction to a problem; it is planned before anything goes wrong.</div>
+    <div class="model"><b>Write this:</b> "An action plan (Clause 6.2) is prepared during planning to achieve the objectives and energy targets. It states what will be done, what resources are needed, who is responsible, when it will be completed and how results will be evaluated. A corrective action plan (Clause 10.1) is a reaction to a nonconformity that has already happened: correction of the problem, root cause analysis, and action to eliminate the root cause so the nonconformity does not recur."</div>
+  </div>
+</details>
+
+<details id="q12">
+  <summary>1.2 Two attributes of an energy policy <span class="score good">2 / 2</span></summary>
+  <div class="body">
+    <p class="q">Outline two attributes that an energy policy brings to an EnMS.</p>
+    <div class="right"><b>You got right:</b> Top management commitment and resources ✓. Legal compliance ✓. Full marks.</div>
+    <div class="wrong"><b>Small slip only:</b> There is no "Energy Management Act". The law is the <b>Energy Conservation Act</b>. EMA is the Energy Market Authority — the regulator, not the Act.</div>
+    <div class="model"><b>Other attributes you can use (Clause 5.2):</b> provides a framework for setting objectives and targets · commitment to continual improvement of energy performance · commitment to availability of information and resources · supports energy-efficient design and procurement.</div>
+  </div>
+</details>
+
+<details id="q13">
+  <summary>1.3 Audit scope and audit criteria <span class="score mid">1.5 / 2</span></summary>
+  <div class="body">
+    <p class="q">Explain in your own words the terms 'EnMS audit scope' and 'audit criteria' used in audit planning.</p>
+    <div class="right"><b>You got right:</b> Scope = the boundaries of the audit — which sites, processes and areas are covered. ✓</div>
+    <div class="wrong"><b>Why marks lost:</b> "EnPI &gt; EnB" is not audit criteria. EnPI and EnB are measures of performance. Criteria are the <b>requirements</b> the evidence is compared against.</div>
+    <div class="model"><b>Write this:</b> "Audit scope is the extent and boundaries of the audit — the locations, organisational units, processes and time period covered. Audit criteria are the set of requirements used as a reference against which objective evidence is compared: the clauses of ISO 50001, the organisation's own EnMS requirements, and applicable legal requirements."</div>
+  </div>
+</details>
+
+<details id="q14">
+  <summary>1.4 Normalisation <span class="score mid">1 / 2</span></summary>
+  <div class="body">
+    <p class="q">Explain the term 'normalisation'.</p>
+    <div class="right"><b>You got right:</b> You knew it is about adjusting data when variables change.</div>
+    <div class="wrong"><b>Why marks lost:</b> The "machine is down" example confused it. Normalisation is not about picking a nicer data set — it is a maths adjustment so two periods can be compared fairly.</div>
+    <div class="model"><b>Write this:</b> "Normalisation is the adjustment of energy consumption or EnPI values to account for changes in relevant variables — such as production output, weather or operating hours — so that energy performance in different periods can be compared on a like-for-like basis (Clauses 6.4 and 6.5)."</div>
+  </div>
+</details>
+
+<details id="q15">
+  <summary>1.5 Lamp efficiency order <span class="score low">0 / 2</span></summary>
+  <div class="body">
+    <p class="q">Place in order of efficiency, worst first: LED, incandescent, high-pressure sodium, fluorescent.</p>
+    <div class="wrong"><b>Why zero:</b> Your order had high-pressure sodium as worst and incandescent as best — both ends flipped. Incandescent is by far the worst: most of its energy becomes heat, not light.</div>
+    <div class="model"><b>Correct order (worst → best):</b> Incandescent → Fluorescent → High-pressure sodium → LED.
+    <br><b>Memory hook:</b> old bulb burns energy as heat (~15 lm/W) · fluorescent tube (~70) · sodium street light (~120) · LED (~150+). Newer technology = more light per watt.</div>
+  </div>
+</details>
+
+<h2 class="sec">Section 2 — audit practice (17 / 20)</h2>
+
+<details id="q21">
+  <summary>2.1 Paperless system — Clause 7.5 <span class="score good">5 / 5</span></summary>
+  <div class="body">
+    <p class="q">Auditing a fully electronic, paperless system: what issues do you consider when assessing whether Clause 7.5 is effectively managed?</p>
+    <div class="right"><b>Your best answer in the paper.</b> You covered 7.5.2 (identification, format, review and approval) and 7.5.3 (availability, protection, distribution, storage, change control, retention, disposal). Keep this structure.</div>
+    <div class="model"><b>Add these electronic extras next time:</b> who has edit access and passwords · backups if the server fails · old versions removed from shared drives so nobody uses them · documents still readable (file format not obsolete).</div>
+  </div>
+</details>
+
+<details id="q22">
+  <summary>2.2 The expensive gift <span class="score good">4 / 5</span></summary>
+  <div class="body">
+    <p class="q">The EnMS manager gives you an expensive leather laptop case as a gift during a Stage 1 audit. How do you respond?</p>
+    <div class="right"><b>You got right:</b> Thank them, politely reject, explain the audit stays unbiased, findings are to help them improve. ✓</div>
+    <div class="wrong"><b>Why one mark lost:</b> No mention of the certification body. An auditor follows the CB's code of conduct — a valuable gift must be declined and the attempt reported. The part about moving documents into your own bag drifted off the question.</div>
+    <div class="model"><b>Write this:</b> "Thank the manager and politely decline. Explain that auditors must remain impartial and independent (ISO 19011 principles of integrity and independence), and accepting a valuable gift could be seen as influencing the audit findings. Follow the certification body's code of conduct and inform the audit team leader / certification body of the offer. Then continue the audit professionally and without bias."</div>
+  </div>
+</details>
+
+<details id="q23">
+  <summary>2.3 Contacting the auditee before the visit <span class="score good">5 / 5</span></summary>
+  <div class="body">
+    <p class="q">a) Why contact the auditee before going on site? b) Three topics to discuss before the visit, and why.</p>
+    <div class="right"><b>Full marks.</b> Date/time, PPE, purpose of visit, visitor access forms, site policies — all practical, all correct.</div>
+    <div class="model"><b>Keep doing this:</b> short, numbered, real-world points. This is the style the markers reward.</div>
+  </div>
+</details>
+
+<details id="q24">
+  <summary>2.4 Audit running into the evening <span class="score mid">3 / 5</span></summary>
+  <div class="body">
+    <p class="q">Two-day audit, day one plan seriously behind, team leader insists on working into the evening until the plan is complete. What issues arise?</p>
+    <div class="right"><b>You got right:</b> Auditee staff may not be available in the evening — no interviews, no evidence, nobody to escort you.</div>
+    <div class="wrong"><b>Why marks lost:</b> You made that same point four different ways. The marker pays for <b>different</b> issues, not repeats.</div>
+    <div class="model"><b>Write this (five different issues):</b> 1) Auditee personnel unavailable — interviews and evidence cannot be obtained. 2) Auditor fatigue — quality of judgement drops and safety risk rises (including travelling home late). 3) The audit plan and working hours were agreed with the auditee — the team cannot extend them unilaterally. 4) Pressure damages the auditor–auditee relationship and cooperation on day two. 5) Correct action: stop, re-plan and prioritise the remaining scope with the team leader, and inform the certification body if more audit time is needed.</div>
+  </div>
+</details>
+
+<h2 class="sec">Section 3 — longer answers (18.5 / 30)</h2>
+
+<details id="q31">
+  <summary>3.1 Internal audit on continual improvement <span class="score mid">6 / 10</span></summary>
+  <div class="body">
+    <p class="q">a) How would you approach an internal audit focused on continual improvement of energy performance? (5) b) List five items of objective evidence you would seek, and why each matters. (5)</p>
+    <div class="right"><b>You got right (a):</b> Choose auditors, build a checklist from the ISO 50001 clauses, check objectives and targets, raise findings, root cause and corrective action.</div>
+    <div class="wrong"><b>Why marks lost:</b> In (b) you listed the <i>rules for setting objectives</i> (Clause 6.2). The question asked for <i>evidence that improvement is really happening</i>. Rules are paper; evidence is numbers and results.</div>
+    <div class="model"><b>Model (b) — evidence of continual improvement:</b> 1) EnPI values across several periods compared with the EnB — shows performance is actually improving, in numbers. 2) Completed action plans with measured and verified savings. 3) Updated energy reviews identifying new improvement opportunities (Clause 6.3). 4) Management review minutes with decisions and actions on improvement (Clause 9.3). 5) Previous internal audit findings closed with corrective action verified as effective (Clause 10.1). Each item proves improvement with objective evidence, not claims.</div>
+  </div>
+</details>
+
+<details id="q32">
+  <summary>3.2 Legal compliance <span class="score mid">6.5 / 10</span></summary>
+  <div class="body">
+    <p class="q">a) Eight sources of information to keep up to date with energy legislation. (4) b) Four documents you would access, with the clause for each. (4) c) Electricity use has exceeded regulatory limits for six months — four actions. (2)</p>
+    <div class="wrong"><b>(a) Why marks lost:</b> Company websites, other companies' certificates and "ask the auditee" are not legislation sources. <b>Use:</b> regulator websites (NEA, EMA) · Singapore Statutes Online · government gazette · legal update subscription services · industry associations · professional bodies · law firm / consultant alerts · seminars and conferences.</div>
+    <div class="wrong"><b>(b) One clause wrong:</b> EnMS scope and boundaries is <b>Clause 4.3</b>, not 5. Your other three were right: policy 5.2, objectives 6.2, EnPI 6.4. Strong picks for this question: legal register (4.2), compliance evaluation records (9.1.2), policy (5.2), scope (4.3).</div>
+    <div class="model"><b>(c) Model actions:</b> 1) Verify the data — check meter readings and whether the figures were normalised. 2) Ask the auditee whether their compliance evaluation (Clause 9.1.2) detected the breach — if not, their evaluation process has failed. 3) Check what corrective action they took (Clause 10.1). 4) Consider raising a nonconformity against 9.1.2 — a legal breach that went undetected for six months can be a major nonconformity.</div>
+  </div>
+</details>
+
+<details id="q33">
+  <summary>3.3 PDCA <span class="score mid">6 / 10</span></summary>
+  <div class="body">
+    <p class="q">a) In your own words, what is the PDCA cycle as applied to an EnMS? (4) b) Six activities, each matched to a PDCA segment, with clause references. (6)</p>
+    <div class="wrong"><b>(a) Why marks lost:</b> You only expanded the letters. The 4 marks pay for mapping PDCA onto the EnMS clauses.</div>
+    <div class="model"><b>Write this (a):</b> "Plan (Clauses 4–6): understand the organisation's context, set the energy policy, address risks, and plan — objectives, energy review, EnPIs, energy baseline and data collection. Do (Clauses 7–8): provide resources, competence, awareness and communication, and run the processes — operational control, design and procurement. Check (Clause 9): monitor and measure results, evaluate compliance, run internal audits and the management review. Act (Clause 10): correct nonconformities, remove root causes and continually improve — then the cycle repeats at a higher level of performance."</div>
+    <div class="wrong"><b>(b) Your activities were good</b> — data collection, training, communication, document control, internal audit, management review. But the clause numbers 7.2.5, 9.2.2 and 9.3.1 <b>do not exist</b>. Training = 7.2. Internal audit = 9.2. Management review = 9.3. Invented sub-numbers lose marks and hurt your credibility with the marker.</div>
+    <div class="model"><b>Safe clause list for (b):</b> energy review 6.3 (Plan) · data collection plan 6.6 (Plan) · competence 7.2 (Do) · communication 7.4 (Do) · operational control 8.1 (Do) · monitoring 9.1 (Check) · internal audit 9.2 (Check) · management review 9.3 (Check) · corrective action 10.1 (Act).</div>
+  </div>
+</details>
+
+<h2 class="sec">Section 4 — scenarios (5.5 / 30) — your biggest fix</h2>
+
+<details id="q41">
+  <summary>4.1 The unsigned energy policy <span class="score mid">5.5 / 10</span></summary>
+  <div class="body">
+    <p class="q">Energy policy displayed in reception: not signed, dated two years before the audit, written on the letterhead of the head office company in another country.</p>
+    <div class="right"><b>You got right:</b> Correct call — nonconformity. Correct clause — 5.2. Your description listed the three facts cleanly.</div>
+    <div class="wrong"><b>Why marks lost:</b> The evidence box was empty — that box alone is worth 3 marks. Also learn the nuance: ISO 50001 does not literally require a signature. The real failure is that there is no evidence this policy was <b>established and approved by this organisation's own top management</b> — it appears to be another company's policy, two years old.</div>
+    <div class="model"><b>Model evidence box:</b> "Energy policy displayed in reception, dated [two years before audit], unsigned, on the letterhead of [head office company, country]. Interview with the Energy Manager: no record of approval or adoption of the policy by this site's top management could be shown. No local policy document was available."</div>
+    <div class="model"><b>Model requirement line:</b> "Clause 5.2 — top management shall establish, implement and maintain an energy policy that is appropriate to the purpose of the organisation and provides a framework for setting objectives and energy targets."</div>
+  </div>
+</details>
+
+<details id="q42">
+  <summary>4.2 Equipment left running 24 hours <span class="score low">0 / 10 — not attempted</span></summary>
+  <div class="body">
+    <p class="q">Equipment was powered on 24 hours a day for an 8-day rush order two months ago. It is still running 24 hours a day. The energy bill is higher than expected even after allowing for the increased production.</p>
+    <div class="wrong"><b>What happened:</b> Blank page = zero, even though you know this one. In the real exam, write <i>something</i> in every box.</div>
+    <div class="model"><b>Model answer — nonconformity, Clause 8.1 (operational planning and control):</b>
+    <br><b>Description:</b> Production equipment continues to operate 24 hours per day, two months after the 8-day increased-production period ended. The normal operating pattern has not been restored, and energy consumption is higher than expected for the actual production level.
+    <br><b>Evidence:</b> Latest monthly energy bill compared with production output for the same period · facilities/production manager confirmed the equipment was to be powered for the relevant period only · observation of equipment running outside normal operating hours.
+    <br><b>Requirement:</b> Clause 8.1 — the organisation shall plan, implement and control the processes related to its SEUs, and operate them in accordance with the established operating criteria. (Clause 9.1 also applies: a significant deviation in energy performance must be investigated and responded to.)</div>
+  </div>
+</details>
+
+<details id="q43">
+  <summary>4.3 Training bought on price alone <span class="score low">0 / 10 — not attempted</span></summary>
+  <div class="body">
+    <p class="q">A training company was appointed to deliver energy awareness training (an EnMS objective). The purchasing manager chose them only because a client recommended them and the price was competitive. She does not know their energy policies, the training content, or whether the trainers are competent.</p>
+    <div class="wrong"><b>What happened:</b> Blank again. This scenario is a gift — it is the procurement clause wearing a name tag.</div>
+    <div class="model"><b>Model answer — nonconformity, Clause 8.3 (procurement):</b>
+    <br><b>Description:</b> Energy awareness training services — which directly affect an EnMS objective — were procured based only on a client recommendation and price. No energy performance criteria were established for the purchase, and the supplier was not informed that energy performance is an evaluation criterion. The competence of the trainers and the content of the training were never evaluated.
+    <br><b>Evidence:</b> Interview with the purchasing manager (statements above) · purchase documentation for the training contract showing no energy performance criteria.
+    <br><b>Requirement:</b> Clause 8.3 — when procuring services, equipment or energy that can impact energy performance, the organisation shall establish and implement criteria for evaluating energy performance over the planned operating life, and shall inform suppliers that energy performance is one of the evaluation criteria.</div>
+  </div>
+</details>
+
+<div class="card">
+  <b>Last word before the real exam:</b> your knowledge is fine — Sections 1 to 3 prove it. The mock was lost on time and two blank pages. In the real paper: watch the clock, fill every box, clause number on everything. You have got this.
+</div>
+
+</main>
+<footer>Specimen mock review · CQI/IRCA EnMS specimen paper, Nov 2018 · Marked by Muse — model answers are guidance, not the official key.</footer>
+<script>
+  const labels = [["q11","1.1"],["q12","1.2"],["q13","1.3"],["q14","1.4"],["q15","1.5"],["q21","2.1"],["q22","2.2"],["q23","2.3"],["q24","2.4"],["q31","3.1"],["q32","3.2"],["q33","3.3"],["q41","4.1"],["q42","4.2"],["q43","4.3"]];
+  const nav = document.getElementById('chips');
+  labels.forEach(([id, text]) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    b.onclick = () => { const d = document.getElementById(id); d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); };
+    nav.appendChild(b);
+  });
+</script>
+</body>
+</html>
