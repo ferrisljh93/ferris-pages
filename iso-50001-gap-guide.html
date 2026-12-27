@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 50001 Lead Auditor — Only the New Stuff</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f8; color: #1c2733; font-size: 19px; line-height: 1.5; }
+  header { background: #5b2a86; color: #fff; padding: 22px 18px 16px; text-align: center; }
+  header h1 { font-size: 29px; line-height: 1.25; }
+  header p { font-size: 18px; opacity: .92; margin-top: 6px; }
+  nav { position: sticky; top: 0; background: #5b2a86; padding: 8px 6px 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; z-index: 10; }
+  nav button { background: #ffffff22; color: #fff; border: 1px solid #ffffff55; border-radius: 999px; padding: 7px 13px; font-size: 16px; cursor: pointer; }
+  main { max-width: 880px; margin: 0 auto; padding: 14px 12px 40px; }
+  .card { background: #fff; border-radius: 14px; padding: 16px; margin: 14px 0; box-shadow: 0 1px 4px #0002; }
+  .skip { background: #eef1f4; border: 2px dashed #8a97a5; border-radius: 14px; padding: 14px 16px; margin: 14px 0; }
+  details { background: #fff; border-radius: 14px; margin: 12px 0; box-shadow: 0 1px 4px #0002; overflow: hidden; }
+  summary { padding: 16px; font-size: 21px; font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary .n { background: #5b2a86; color: #fff; border-radius: 50%; width: 34px; height: 34px; min-width: 34px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  summary .cl { margin-left: auto; background: #f1eaf9; color: #5b2a86; border-radius: 8px; padding: 3px 10px; font-size: 15px; white-space: nowrap; }
+  .body { padding: 0 16px 16px; }
+  .body p { margin: 8px 0; }
+  .body ul { margin: 6px 0 6px 22px; }
+  .exam { background: #fff8e1; border-left: 5px solid #f2b705; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+  .exam b { color: #8a6400; }
+  .key { background: #e8f3ec; border-left: 5px solid #0d4d2e; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+  .tools { display: flex; gap: 8px; justify-content: center; margin: 10px 0 0; }
+  .tools button { background: #5b2a86; color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-size: 17px; cursor: pointer; }
+  footer { text-align: center; color: #667; font-size: 15px; padding: 10px 14px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ISO 50001 Lead Auditor — Only the New Stuff</h1>
+  <p>SCEM already taught you the technical side. This guide skips all of that. Everything here is what the Lead Auditor course adds: the standard as audit law, and how auditing and certification work.</p>
+</header>
+<nav id="chips"></nav>
+<main>
+
+<div class="skip">
+  <b>Cut out on purpose — SCEM already covered these:</b> how boilers, chillers, air compressors, motors and lighting work · energy calculations and unit conversions · how to measure and survey a plant · energy-saving technology options · Energy Conservation Act basics. If a question is about machine physics, you already know it. The exam today tests the <b>system and the audit</b> — that is what follows.
+</div>
+
+<div class="tools">
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Open all</button>
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Close all</button>
+</div>
+
+<details id="g1">
+  <summary><span class="n">1</span> The standard is a management system, not a machine manual <span class="cl">Clauses 4–10</span></summary>
+  <div class="body">
+    <p>ISO 50001:2018 follows the <b>Annex SL</b> skeleton — the same Clauses 4–10 shape as ISO 9001, 14001 and 45001. That is why it can be integrated with them. SCEM never taught you this skeleton; the Lead Auditor exam lives on it.</p>
+    <ul>
+      <li><b>4 Context</b> — internal/external issues (4.1), interested parties (4.2), scope and boundaries (4.3), the EnMS itself (4.4).</li>
+      <li><b>5 Leadership</b> — top management accountability (5.1), energy policy (5.2), roles and the energy management team (5.3).</li>
+      <li><b>6 Planning</b> — risks and opportunities (6.1), objectives and action plans (6.2), energy review (6.3), EnPI (6.4), baseline (6.5), data collection plan (6.6).</li>
+      <li><b>7 Support</b> — resources, competence, awareness, communication, documented information.</li>
+      <li><b>8 Operation</b> — operational control (8.1), design (8.2), procurement (8.3).</li>
+      <li><b>9 Performance evaluation</b> — monitoring (9.1), compliance evaluation (9.1.2), internal audit (9.2), management review (9.3).</li>
+      <li><b>10 Improvement</b> — nonconformity and corrective action (10.1), continual improvement (10.2).</li>
+    </ul>
+    <div class="key"><b>New since 2024:</b> Amendment 1:2024 — Clauses 4.1 and 4.2 now require the organisation to determine whether <b>climate change</b> is a relevant issue, and interested parties may have climate-related requirements. Easy exam mark.</div>
+    <div class="exam"><b>Write this:</b> "ISO 50001 follows the Annex SL high-level structure, enabling integration with other management system standards, and is based on the Plan-Do-Check-Act continual improvement framework."</div>
+  </div>
+</details>
+
+<details id="g2">
+  <summary><span class="n">2</span> EnMS words that are audit criteria, not engineering <span class="cl">6.3 · 6.4 · 6.5 · 6.6</span></summary>
+  <div class="body">
+    <p>SCEM taught you to <i>do</i> an energy audit of a plant. Clause 6 teaches you to audit whether the company <i>runs the process</i>. Different job.</p>
+    <ul>
+      <li><b>Energy review (6.3)</b> — a documented, repeatable process: analyse use and consumption, identify SEUs, relevant variables, current performance, people affecting SEUs, prioritised opportunities. You audit the <i>process and its records</i>, not the boiler.</li>
+      <li><b>SEU</b> — significant energy use: substantial consumption and/or big improvement potential. The company chooses its own criteria — you check the criteria exist and are followed.</li>
+      <li><b>EnPI (6.4)</b> — the ruler. <b>EnB (6.5)</b> — the starting line. <b>Normalisation</b> — adjusting EnPI/EnB for variables like production volume or weather so comparisons are fair. SCEM used indicators; the standard makes them <i>requirements with rules for revision</i>.</li>
+      <li><b>Data collection plan (6.6)</b> — what data, how often, how measured, who collects it, accuracy and calibration of meters. No plan, or meters never calibrated = finding.</li>
+    </ul>
+    <div class="exam"><b>Write this:</b> "The energy review shall be updated at defined intervals and in response to major changes in facilities, equipment, systems or energy-using processes (Clause 6.3)."</div>
+  </div>
+</details>
+
+<details id="g3">
+  <summary><span class="n">3</span> Design + procurement are clauses, not common sense <span class="cl">8.2 · 8.3</span></summary>
+  <div class="body">
+    <p>SCEM says "buy efficient equipment". The standard turns that into two auditable duties:</p>
+    <ul>
+      <li><b>Design (8.2)</b> — for new, modified or renovated facilities, equipment and processes that can significantly affect energy performance, energy performance improvement and life-cycle operating cost must be considered, and results built into specifications.</li>
+      <li><b>Procurement (8.3)</b> — define and communicate energy performance criteria for purchases of energy, energy-using products, equipment and services; suppliers must be informed that energy performance is one of the evaluation criteria.</li>
+    </ul>
+    <div class="exam"><b>Write this:</b> "When procuring energy-using products and equipment that can have an impact on SEUs, the organisation shall inform suppliers that energy performance is one of the evaluation criteria (Clause 8.3)."</div>
+  </div>
+</details>
+
+<details id="g4">
+  <summary><span class="n">4</span> ISO 19011 — the auditing rulebook <span class="cl">Audit method</span></summary>
+  <div class="body">
+    <p>SCEM never taught audit method. This is pure Lead Auditor territory.</p>
+    <p><b>The 7 principles of auditing:</b> integrity, fair presentation, due professional care, confidentiality, independence, evidence-based approach, risk-based approach.</p>
+    <p><b>Audit programme vs audit plan:</b> the programme is the schedule of audits over time (managed by a programme manager, risk-based); the plan is for one single audit — scope, criteria, dates, team, timetable.</p>
+    <p><b>Opening meeting</b> — confirm scope, criteria, plan, methods, grading, confidentiality; agree logistics. <b>Closing meeting</b> — present findings and conclusions, agree follow-up, warn that sampling means some nonconformities may exist undetected.</p>
+    <p><b>Evidence:</b> triangulate — documents + observation + interviews must agree. Sampling is always a risk: say so. Follow <b>audit trails</b> (e.g. start from the EnPI, walk to the meter, the data, the review, the action plan).</p>
+    <div class="exam"><b>Write this:</b> "Auditing is based on the principles of integrity, fair presentation, due professional care, confidentiality, independence, and the evidence-based and risk-based approaches (ISO 19011)."</div>
+  </div>
+</details>
+
+<details id="g5">
+  <summary><span class="n">5</span> Findings — grading and writing them <span class="cl">Major · Minor · OFI</span></summary>
+  <div class="body">
+    <ul>
+      <li><b>Major NC</b> — a requirement is missing, or the system is broken, or there is significant doubt the EnMS can achieve its results. (Example: no energy baseline at all; compliance never evaluated.)</li>
+      <li><b>Minor NC</b> — a single lapse in a system that otherwise works. (Example: one meter calibration record missing.)</li>
+      <li><b>OFI</b> — opportunity for improvement: the requirement IS met, but it could be done better. Not a nonconformity.</li>
+    </ul>
+    <p><b>Every NCR needs 3 things:</b> the <b>requirement</b> (clause wording), the <b>evidence</b> (what you saw, exactly), and the <b>clause number</b>. No evidence = no finding. And a finding only stands if the evidence fails the clause's <i>exact</i> wording.</p>
+    <p><b>Correction vs corrective action:</b> correction fixes the one case now; corrective action removes the <b>root cause</b> so it never recurs. The auditee owns the root cause and the action — the auditor only writes the finding and later verifies effectiveness.</p>
+    <div class="exam"><b>Write this:</b> "A major nonconformity is the absence of, or failure to implement and maintain, one or more required elements of the EnMS, or a situation that raises significant doubt about the capability of the EnMS to achieve its intended results."</div>
+  </div>
+</details>
+
+<details id="g6">
+  <summary><span class="n">6</span> How certification actually works <span class="cl">ISO/IEC 17021-1</span></summary>
+  <div class="body">
+    <ul>
+      <li><b>Stage 1</b> — documentation review and readiness check: scope, policy, energy review, EnPIs, baselines, internal audit and management review done? Output: areas of concern, readiness for Stage 2.</li>
+      <li><b>Stage 2</b> — the full audit on site against every clause, with evidence. Output: findings and a <b>recommendation</b>.</li>
+      <li><b>The certification body decides</b> — an independent decision-maker at the CB grants or refuses certification. The audit team only recommends. Never promise a certificate.</li>
+      <li><b>Cycle</b> — certificate lasts 3 years: surveillance audits (usually yearly) and a recertification audit before expiry.</li>
+      <li><b>Accreditation</b> — CBs are themselves checked by an accreditation body (in Singapore, the Singapore Accreditation Council, SAC) against ISO/IEC 17021-1. Accreditation ≠ certification.</li>
+    </ul>
+    <div class="exam"><b>Write this:</b> "The audit team recommends; the certification decision is made by the certification body, by persons different from those who carried out the audit (ISO/IEC 17021-1)."</div>
+  </div>
+</details>
+
+<details id="g7">
+  <summary><span class="n">7</span> Auditor grades — the ladder you are entering <span class="cl">CQI · IRCA</span></summary>
+  <div class="body">
+    <ul>
+      <li><b>Associate Auditor</b> — what passing this course gives you.</li>
+      <li><b>Auditor</b> — at least 4 complete audits, 20 audit days total, at least 15 on site, all after the course.</li>
+      <li><b>Lead Auditor</b> — Auditor first, then at least 3 audits as team leader, 15 more days, at least 10 on site.</li>
+      <li>Each certification body must also witness and sign off your competence before you audit under its name (ISO/IEC 17021-1) — the grade alone is not a licence.</li>
+      <li>Conduct: no consulting for a client you audit, declare conflicts of interest, keep confidentiality, never accept gifts that could bias judgement.</li>
+    </ul>
+    <div class="exam"><b>Write this:</b> "Passing the lead auditor course qualifies the participant as an Associate Auditor; progression to Auditor and Lead Auditor grades requires logged audit experience verified by CQI and IRCA."</div>
+  </div>
+</details>
+
+<details id="g8">
+  <summary><span class="n">8</span> Exam-day mark winners <span class="cl">Do these every time</span></summary>
+  <div class="body">
+    <ul>
+      <li><b>Clause number on every answer.</b> No clause, lost marks.</li>
+      <li>Scenario answers: state the <b>finding → clause → evidence → grade</b>, in that order.</li>
+      <li>Watch for the <b>"no NC" trap</b>: if the evidence meets the clause's exact words, the answer is "no nonconformity" — say why.</li>
+      <li>"Documented information" is the standard's phrase — use it, not "records and documents".</li>
+      <li>Root cause and corrective action belong to the <b>auditee</b>. The auditor never writes them.</li>
+      <li>Energy performance must be <b>demonstrated to improve</b> for certification — an EnMS that only complies on paper is not enough (Clause 10.2 + the purpose of the standard).</li>
+    </ul>
+    <div class="key"><b>Full loop picture:</b> see the closed-loop diagram page — Policy → Review → EnPI/EnB → Objectives → Run → Monitor → Audit → Management Review → Fix → back to Policy. https://ferrisljh93.github.io/ferris-pages/iso-50001-closed-loop.html</div>
+  </div>
+</details>
+
+</main>
+<footer>ISO 50001 Lead Auditor gap guide — SCEM technical content removed on purpose · Built for Ferris · Exam day.</footer>
+<script>
+  const labels = [["g1","1 The skeleton"],["g2","2 EnMS words"],["g3","3 Design + buying"],["g4","4 Audit rulebook"],["g5","5 Findings"],["g6","6 Certification"],["g7","7 Auditor grades"],["g8","8 Mark winners"]];
+  const nav = document.getElementById('chips');
+  labels.forEach(([id, text]) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    b.onclick = () => { const d = document.getElementById(id); d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); };
+    nav.appendChild(b);
+  });
+</script>
+</body>
+</html>
